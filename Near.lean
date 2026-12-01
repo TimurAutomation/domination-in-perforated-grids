@@ -1,4 +1,8 @@
-import Counting
+module
+
+public import Counting
+
+@[expose] public section
 
 namespace M11Near
 open M11Geometry M11General M11Frontier M11Counting
@@ -612,3 +616,5 @@ theorem full_rectangle_exact (H : Finset Cell) (w h : Nat) (F : Frame H w h)
 #print axioms full_rectangle_exact
 
 end M11Near
+
+end

@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T09:22:11.142235+00:00",
-  "disposition": "OPEN",
-  "reason": "Windows solver teardown error after complete certificate log; replay-v1 is accepted independent evidence",
-  "next": "Use verified replay not failing process",
-  "result_sha256": "ff0394de6311be01c6fbe7ff5694f6c760550bce98097a0d5f46e14cad0b0533"
-}

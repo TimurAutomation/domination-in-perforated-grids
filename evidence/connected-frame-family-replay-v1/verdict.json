@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T15:17:27.871021+00:00",
-  "disposition": "KEEP",
-  "reason": "Relaxed lower RUP and negative truncated control passed; explicit family witnesses and cut geometry validated; analytic bound for all n",
-  "next": "Retain theorem; formalization not yet complete",
-  "result_sha256": "d0f6fc8aa93d996b9b58830cdc9a33f51005a590454137fd49deec9e6e85ad0e"
-}

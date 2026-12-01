@@ -1,1 +1,0 @@
-Frozen scientific inputs and output logs. run.json is a public-safe projection of the original run metadata; original inputs are byte-exact. Some host-specific files are omitted, so these are supplementary evidence, not a blanket claim of fresh replay. Use the proof replay for the main formal results.

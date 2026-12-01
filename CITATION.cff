@@ -1,8 +1,0 @@
-cff-version: 1.2.0
-message: "Please cite the research manuscript and exact proof snapshot."
-title: "Domination and minimum dominating-set counts in perforated grids: extensions of the Sierpiński carpet graph (OEIS A291775)"
-type: software
-authors:
-  - family-names: Bakhodirkhodzhaev
-    given-names: Timur
-version: "1.0.0"

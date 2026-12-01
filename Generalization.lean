@@ -1,4 +1,8 @@
-import Geometry
+module
+
+public import Geometry
+
+@[expose] public section
 
 namespace M11General
 open M11Geometry
@@ -1435,3 +1439,5 @@ theorem frame_exact_either (H : Finset Cell) (w h : Nat) (F : Frame H w h)
 #print axioms arbitrary_upper
 
 end M11General
+
+end

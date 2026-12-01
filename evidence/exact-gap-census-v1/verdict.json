@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T12:49:42.708975+00:00",
-  "disposition": "KEEP",
-  "reason": "All 533 free polyominoes through 8 exactly evaluated without SAT; first strict gap at 8, exactly three D4 classes; eight symmetry and two-copy product controls PASS",
-  "next": "Retain exact finite classification, no wider size ladder",
-  "result_sha256": "1634e2b2dc2fc19602d01a06a75a3f5ac0a74eaf47a7db26c4e620c501afe70e"
-}

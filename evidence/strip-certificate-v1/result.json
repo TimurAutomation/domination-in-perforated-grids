@@ -1,8 +1,0 @@
-{
-  "ended_utc": "2026-11-29T20:34:30.689239+00:00",
-  "process_status": "PASS",
-  "exit_code": 0,
-  "start_sha256": "f281aec3239ebe1bb55d8b3b7e70175d5b6d2e63d51e0aa38ab011937cc36bf9",
-  "log_sha256": "fe414503a1759c76556124db19970ae4ba89c3c02fac75f9270ea93fb09effac",
-  "inputs_unchanged": true
-}

@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-29T23:46:16.284702+00:00",
-  "disposition": "KEEP",
-  "reason": "Exact two independent all-state recurrences agree for w4 independent h1..9, full h8=h9 and terminal h7. Explicit P,A,B,Q seams plus equal-length injection and prior elongated lower prove exponential lower for ordinary all h>=8; 765 direct covers and bad-loop mutation PASS. Not Lean numeric or priority claim.",
-  "next": "Formalize small pumping certificate and fixed vector; E/G numeric kernel bottleneck remains; no wider enumeration until meaningful question.",
-  "result_sha256": "c37b5d4cd6de3332909cb9d1771e4b9e4619e90da178cc168d1feeabe7afa0e5"
-}

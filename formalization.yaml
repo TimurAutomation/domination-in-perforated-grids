@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: Exact domination of rectangular perforated block grids
+  description: >-
+    Replace each site of a complete w-by-h rectangular coarse lattice, w,h at
+    least 3, by the eight cells of a 3-by-3 block with its centre removed.
+    Adjacent vertices share a side. For the resulting finite graph the ordinary
+    and independent domination numbers are both 2wh+1 if |w-h| is at most 1,
+    and both 2wh+2 otherwise. The formal theorem gives a lower bound for every
+    dominating set and a matching independent dominating set. This is a
+    rectangular extension of the known finite Sierpinski carpet problem, not
+    a first-solution claim for OEIS A291775.
+  authors:
+  - Timur Bakhodirkhodzhaev
+  responsible_maintainers:
+  - Timur Bakhodirkhodzhaev
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+sources:
+- title: "Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)"
+  id: https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/structural-paper.tex
+  authors:
+  - Timur Bakhodirkhodzhaev
+  type: paper
+  relationship: formalizes
+  note: The exact rectangular dichotomy is the selected result.
+- title: OEIS A291775
+  id: https://oeis.org/A291775
+  type: web discussion
+  relationship: background
+  contributors:
+  - name: Allan Bickle
+    role: conjecture proposer and diagonal upper construction for the original carpet
+status:
+  scope: Only the rectangular minimum theorem is the result selected by this Comparator configuration.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    tool_setup: Substantial AI contribution to mathematical arguments, Lean formalization, verification, manuscript and module-system adaptation.
+review:
+  status: agent-reviewed
+  notes: Internal critical review and prior legacy kernel evidence; no independent human peer review or Palomar registration is claimed.
+fidelity:
+  divergences: The formal statement uses 2 times the cardinality of a full coarse rectangle, equal to 2wh, and states matching lower and independent upper witnesses rather than defining a minimum by optimization.
+alignment:
+  statements:
+  - source: Rectangular dichotomy in the structural manuscript
+    lean: M11RectSpec.main
+    module: SolutionRect
+    status: selected target

@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T11:49:58.842085+00:00",
-  "disposition": "KEEP",
-  "reason": "Direct original witness and 1290-step solver-free RUP refutation at same cap; truncated proof rejected",
-  "next": "Formal original graph target",
-  "result_sha256": "1ca6533c8a1f34b80a496aa4efa13b31557e670c8d8935557070dc2471ca10d1"
-}

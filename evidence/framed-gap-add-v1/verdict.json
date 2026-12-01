@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T14:15:14.757001+00:00",
-  "disposition": "KEEP",
-  "reason": "Direct vertex factors, independent of port CNF, both exact optima and no-double-use input accounting reproduced",
-  "next": "Kernel check grouped decision diagram certificates",
-  "result_sha256": "34f034fff420657f981b6c11afa744391da711773bb7bb6f0337163fbc44fdf6"
-}

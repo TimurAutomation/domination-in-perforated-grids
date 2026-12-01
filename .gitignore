@@ -1,6 +1,5 @@
-build/
 .lake/
-__pycache__/
 *.olean
+*.olean.*
 *.ilean
-*.ndjson
+*.trace

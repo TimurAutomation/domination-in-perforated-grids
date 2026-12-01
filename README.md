@@ -1,23 +1,38 @@
-# Domination and enumeration in perforated grids
+# Exact domination of rectangular perforated block grids
 
-**Timur Bakhodirkhodzhaev**
+This is a Palomar-format source snapshot of one result from
+[Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0).
+The main repository and its original verified release are unchanged.
 
-Research on domination and independent domination in perforated square-grid graphs, motivated by the finite Sierpinski carpet graph ([OEIS A291775](https://oeis.org/A291775)). The original carpet problem is already solved; this work studies its extensions.
+## Mathematical statement
 
-## Papers
+For a complete rectangular mask H of integer sites of width w and height h,
+replace each site by a disjoint 3-by-3 block with the centre removed.
+The vertices are the eight occupied cells of each block; two vertices are
+adjacent precisely when their cells share a side. A dominating set is a
+subset of vertices meeting every closed neighbourhood. An independent
+dominating set is also pairwise nonadjacent.
 
-| Paper | Main results | Read |
-|---|---|---|
-| Domination in perforated block grids | Exact rectangular minima, recognition criteria for framed masks, an exact algorithm, and a connected width-11 family with an unbounded gap between independent and ordinary domination. | [PDF](publication/structural-paper.pdf) · [TeX](publication/structural-paper.tex) |
-| Counting minimum dominating sets in perforated grids | Exact near-square counts, stabilization on narrow strips, and exponential growth at width four. | [PDF](publication/enumeration-paper.pdf) · [TeX](publication/enumeration-paper.tex) |
-| Domination and minimum dominating-set counts in a periodic perforated king graph | Both domination minima equal the strip height parameter plus one; exact optimum multiplicities. | [PDF](publication/king-paper.pdf) · [TeX](publication/king-paper.tex) |
+For every w,h >= 3, both minimum cardinalities equal 2wh+1 if the dimensions
+differ by at most one, and 2wh+2 otherwise. The result gives a sharp
+aspect-ratio dichotomy for this family rather than just a bound for one
+fractal carpet. The formal statement quantifies over all finite masks with
+the complete rectangular boundary and interior, proves a lower bound on
+every dominating set, and supplies a matching independent witness.
 
-[Detailed mathematical proofs](publication/README.md) · [Combined manuscript](publication/MANUSCRIPT.md) · [Related literature](PRIOR-ART-REVIEW.md)
+The precise statement is in ChallengeRect.lean, with Mathlib-only imports;
+SolutionRect.lean is the proof entrypoint. The seven source modules are the
+complete transitive local dependency closure. comparator.json selects
+M11RectSpec.main and permits only propext, Classical.choice and Quot.sound.
 
-## Formal proofs and reproducibility
+## Reproduction
 
-The main theorem statements are accompanied by Lean proofs and recorded independent kernel checks. See [the theorem index](publication/THEOREMS.md), [verification ledger](publication/VERIFICATION.md), and [reproduction instructions](verification/REPRODUCE.md). [Download the original proof exports (233 MB)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip) for independent kernel replay. These are not a claim of human peer review.
+Lean 4.36.0 and the exact Mathlib revision in lake-manifest.json are pinned.
 
-## Authorship and licenses
+    lake build
+    lake comparator --config comparator.json
 
-This work was carried out with the assistance of GPT-6.2. Original code and Lean sources: Apache-2.0. Original manuscript text: CC BY 4.0, subject to third-party rights. [Licensing](LICENSING.md) · [Third-party notices](THIRD-PARTY-NOTICES.md).
+The original finite carpet conjecture in OEIS A291775 is already publicly
+solved; the selected theorem concerns the rectangular extension. GPT-6.2
+substantially assisted the arguments and formalization. No independent
+human peer review or priority over all prior literature is claimed.
