@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeStripG4",
+  "solution_module": "SolutionStripG4",
+  "theorem_names": [
+    "M11StripSpec.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

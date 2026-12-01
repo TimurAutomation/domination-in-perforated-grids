@@ -1,0 +1,41 @@
+local balance cases=7; negative control and boundary transition PASS
+n=2 vertices=64 target=18 geometry+upper+side-membership PASS
+EXACT_COUNT 1 1 independent False minimum 3 count 8 transitions 71
+EXACT_COUNT 1 1 independent True minimum 3 count 8 transitions 21
+EXACT_COUNT 2 2 independent False minimum 9 count 4 transitions 10162
+EXACT_COUNT 2 2 independent True minimum 9 count 4 transitions 472
+EXACT_COUNT 3 3 independent False minimum 19 count 12 transitions 916632
+EXACT_COUNT 3 3 independent True minimum 19 count 12 transitions 6678
+EXACT_COUNT 3 4 independent False minimum 25 count 8 transitions 1340032
+EXACT_COUNT 3 4 independent True minimum 25 count 8 transitions 9748
+EXACT_COUNT 3 5 independent False minimum 32 count 5774 transitions 1763432
+EXACT_COUNT 3 5 independent True minimum 32 count 1060 transitions 12818
+EXACT_COUNT 3 6 independent False minimum 38 count 7036 transitions 2186832
+EXACT_COUNT 3 6 independent True minimum 38 count 1152 transitions 15888
+EXACT_COUNT 3 7 independent False minimum 44 count 7226 transitions 2610232
+EXACT_COUNT 3 7 independent True minimum 44 count 1152 transitions 18958
+EXACT_COUNT 3 8 independent False minimum 50 count 7130 transitions 3033632
+EXACT_COUNT 3 8 independent True minimum 50 count 1152 transitions 22028
+HOLE_COUNT 3 3 1 independent False minimum 18 count 162
+HOLE_COUNT 3 3 1 independent True minimum 18 count 18
+HOLE_COUNT 3 4 1 independent False minimum 24 count 470
+HOLE_COUNT 3 4 1 independent True minimum 24 count 78
+HOLE_COUNT 3 4 2 independent False minimum 24 count 470
+HOLE_COUNT 3 4 2 independent True minimum 24 count 78
+HOLE_COUNT 3 4 3 independent False minimum 22 count 162
+HOLE_COUNT 3 4 3 independent True minimum 22 count 18
+HOLE_COUNT 3 5 1 independent False minimum 30 count 828
+HOLE_COUNT 3 5 1 independent True minimum 30 count 150
+HOLE_COUNT 3 5 2 independent False minimum 30 count 1058
+HOLE_COUNT 3 5 2 independent True minimum 30 count 98
+HOLE_COUNT 3 5 3 independent False minimum 28 count 438
+HOLE_COUNT 3 5 3 independent True minimum 28 count 54
+HOLE_COUNT 3 5 4 independent False minimum 30 count 828
+HOLE_COUNT 3 5 4 independent True minimum 30 count 150
+HOLE_COUNT 3 5 5 independent False minimum 28 count 162
+HOLE_COUNT 3 5 5 independent True minimum 28 count 18
+HOLE_COUNT 3 5 6 independent False minimum 28 count 438
+HOLE_COUNT 3 5 6 independent True minimum 28 count 54
+HOLE_COUNT 3 5 7 independent False minimum 26 count 162
+HOLE_COUNT 3 5 7 independent True minimum 26 count 18
+EXACT_COUNT_PASS {"brute_subsets": 19683, "hole_counts": 22, "oracle_comparisons": 1024, "rectangle_counts": 16, "transpose_comparisons": 4}

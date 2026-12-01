@@ -1,0 +1,21 @@
+{
+  "id": "independent-classification-v1",
+  "started_utc": "2026-11-29T11:27:46.441901+00:00",
+  "hypothesis": "Independent +1 is forced monotone staircase with sink interval under unique extrema; full rectangle count exact",
+  "baseline": "Exponential seven-state decision and previous near-square witnesses",
+  "expect": "Enumerate all fine-graph optima and compare exact witnesses; agree with independent CSP",
+  "scope": "Finite regression of analytic proof; ordinary +1 general classification open",
+  "seed": "291775",
+  "inputs": {
+    "check.py": "95c7d48d8fd04e416f99d878c993ecc206e850803cca69e5ab07adc68c7ecd40"
+  },
+  "entry": "check.py",
+  "args": [
+    "--max-n",
+    "2",
+    "--independent-classification"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 115
+}

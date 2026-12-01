@@ -1,0 +1,21 @@
+{
+  "id": "equality-polyomino-replay-v1",
+  "started_utc": "2026-11-30T11:48:12.056014+00:00",
+  "hypothesis": "A 19-vertex ordinary cover exists and no independent cover of size <=19 exists",
+  "baseline": "Eight-block counterexample from equality-polyomino-v1",
+  "expect": "Direct original Manhattan witness and solver-free RUP refutation, truncated proof rejected",
+  "scope": "One explicit connected eight-cell coarse mask",
+  "seed": "291775",
+  "inputs": {
+    "verification/LeafPortProof.py": "679967704d0bb7ab2a29aaf6a53845e2c1e03be213884480e9ef31ab0c5d6574",
+    "evidence/equality-polyomino-v1/output.log": "efd9c4cad79ed4d486e21b7f23ce98caa9ac2ed845f7e36a7dd8ec75ead21344"
+  },
+  "entry": "verification/LeafPortProof.py",
+  "args": [
+    "--replay-equality-gap",
+    "evidence/equality-polyomino-v1/output.log"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 120
+}

@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-30T11:49:58.409223+00:00",
+  "disposition": "KEEP",
+  "reason": "Universal equality refuted by an explicit connected eight-block mask; independent proof checked and separate replay accepted",
+  "next": "Formalize strict gap and classify scope",
+  "result_sha256": "42c4304261ce427b0537843af16e94f40fa5b162d6c38c2a578ffc745a90aa52"
+}

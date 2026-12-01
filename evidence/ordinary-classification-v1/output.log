@@ -1,0 +1,3 @@
+local balance cases=7; negative control and boundary transition PASS
+n=2 vertices=64 target=18 geometry+upper+side-membership PASS
+ORDINARY_CLASSIFICATION_PASS {"local_binary_assignments": 4096, "ordinary_milp_comparisons": 101, "ordinary_milp_unknown": 15, "predicted_plus_one": 7, "predicted_plus_two": 109, "relaxed_three_edge_counterexamples": 32}

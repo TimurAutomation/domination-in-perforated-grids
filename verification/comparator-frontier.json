@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeFrontier",
+  "solution_module": "SolutionFrontier",
+  "theorem_names": [
+    "M11FSpec.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

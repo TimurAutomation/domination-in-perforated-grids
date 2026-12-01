@@ -1,0 +1,8 @@
+CONNECTED_FRAME_RELAXED_INDEPENDENT_75_LOWER_RUP 8507
+CONNECTED_FRAME_CONTROL {"n": 1, "blocks": 78, "ordinary_upper": 162, "independent_lower": 161, "gap_lower": -1}
+CONNECTED_FRAME_CONTROL {"n": 2, "blocks": 134, "ordinary_upper": 278, "independent_lower": 277, "gap_lower": -1}
+CONNECTED_FRAME_CONTROL {"n": 3, "blocks": 190, "ordinary_upper": 394, "independent_lower": 394, "gap_lower": 0}
+CONNECTED_FRAME_CONTROL {"n": 5, "blocks": 302, "ordinary_upper": 626, "independent_lower": 627, "gap_lower": 1}
+CONNECTED_FRAME_CONTROL {"n": 8, "blocks": 470, "ordinary_upper": 974, "independent_lower": 976, "gap_lower": 2}
+CONNECTED_FRAME_CONTROL {"n": 12, "blocks": 694, "ordinary_upper": 1438, "independent_lower": 1442, "gap_lower": 4}
+CONNECTED_FRAME_FAMILY_CERTIFICATE_PASS

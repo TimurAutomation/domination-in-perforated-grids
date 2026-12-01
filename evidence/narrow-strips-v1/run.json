@@ -1,0 +1,21 @@
+{
+  "id": "narrow-strips-v1",
+  "started_utc": "2026-11-29T20:59:49.227440+00:00",
+  "hypothesis": "Width 1 and 2 normalized vectors stabilize with exact optimum multiplicities",
+  "baseline": "Generic exact E transfer, prior-art comparison shared-vertex octagonal grids differ",
+  "expect": "Full integer vector equality for all four cases and mutation rejection",
+  "scope": "Full coarse rectangles with width 1 or 2; exact finite recurrence plus infinite induction",
+  "seed": "0",
+  "inputs": {
+    "check.py": "51c2fa1cc7ce7e5ae480a01b2418b8d8dd6761b809fd66270105ef55d8bdb28c"
+  },
+  "entry": "check.py",
+  "args": [
+    "--max-n",
+    "2",
+    "--narrow-strips"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 30
+}

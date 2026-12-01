@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-30T12:04:47.106474+00:00",
+  "disposition": "KEEP",
+  "reason": "Two independent G4 recurrences match all 27 phases and 765 original pumping witnesses, negative seam/count controls",
+  "next": "Finish numerical Lean proof",
+  "result_sha256": "2c7e4d805f99cc702f72f8edce17fb785fa901b5a6a0fffd295e35357c4fe528"
+}

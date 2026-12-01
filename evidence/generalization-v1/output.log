@@ -1,0 +1,18 @@
+local balance cases=7; negative control and boundary transition PASS
+n=2 vertices=64 target=18 geometry+upper+side-membership PASS
+GENERAL_MILP full-3x3 independent False status 0 primal 19 dual 19.0 analytic 19
+GENERAL_MILP ring-3x3 independent False status 0 primal 18 dual 18.000000000000085 analytic 18
+GENERAL_MILP ring-3x3 independent True status 0 primal 18 dual 18.000000000000007 analytic 18
+GENERAL_MILP ring-4x3 independent False status 0 primal 22 dual 21.999999999999993 analytic 22
+GENERAL_MILP ring-4x3 independent True status 0 primal 22 dual 22.0 analytic 22
+GENERAL_MILP ring-4x4 independent False status 0 primal 26 dual 26.0 analytic 26
+GENERAL_MILP ring-4x4 independent True status 0 primal 26 dual 26.000000000000004 analytic 26
+GENERAL_MILP ring-5x5 independent False status 0 primal 34 dual 34.0 analytic 34
+GENERAL_MILP ring-5x5 independent True status 0 primal 34 dual 34.0 analytic 34
+GENERAL_MILP ring-plus-island independent False status 0 primal 37 dual 37.0 analytic 37
+GENERAL_MILP ring-plus-island independent True status 0 primal 37 dual 37.0 analytic 37
+GENERAL_MILP odd-holes-5x5 independent False status 0 primal 44 dual 44.0 analytic 44
+GENERAL_MILP odd-holes-5x5 independent True status 0 primal 44 dual 44.0 analytic 44
+GENERAL_MILP two-holes-5x5 independent False status 0 primal 48 dual 47.99999999999991 analytic 48
+GENERAL_MILP two-holes-5x5 independent True status 0 primal 48 dual 48.000000000000384 analytic 48
+GENERALIZATION_PASS {"18_optima_masks": 183, "arbitrary_masks": 1257, "blocked_corner_masks": 451, "distinct_optimal_witnesses_checked": 3294, "exact_theorem_masks": 271, "framed_masks": 745, "general_independent_constructions": 2514, "larger_odd_hole_masks": 60, "milp_calls": 15, "milp_optimal": 15}

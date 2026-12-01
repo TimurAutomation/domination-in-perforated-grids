@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeMaskTransfer",
+  "solution_module": "SolutionMaskTransfer",
+  "theorem_names": [
+    "M11TransferSpec.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

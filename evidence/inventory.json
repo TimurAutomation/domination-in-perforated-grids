@@ -1,0 +1,33 @@
+{
+  "runs": [
+    "generalization-v1",
+    "exact-count-v1",
+    "independent-classification-v1",
+    "ordinary-classification-v1",
+    "residual-classification-v1",
+    "leaf-port-proof-v1",
+    "residual-witness-v1",
+    "equality-polyomino-v1",
+    "equality-polyomino-replay-v1",
+    "equality-gap-counts-v1",
+    "exact-gap-census-v1",
+    "framed-gap-exact-brackets-v1",
+    "framed-gap-exact-replay-v1",
+    "framed-gap-add-v1",
+    "connected-frame-family-replay-v1",
+    "connected-frame-interface-v1",
+    "residual-census-4x5-v1",
+    "residual-census-4x5-replay-v1",
+    "residual-census-5x5-v2",
+    "residual-census-5x5-replay-v1",
+    "narrow-strips-v1",
+    "strip-certificate-v1",
+    "strip-count-v1",
+    "width4-growth-v1",
+    "g4-adversarial-replay-v2",
+    "king-strip-v1",
+    "cross-layer-counterexamples-v1"
+  ],
+  "input_files": 43,
+  "omitted": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cross-layer-counterexamples-v1",
+  "started_utc": "2026-11-30T11:54:56.745262+00:00",
+  "hypothesis": "Attempt to refute A-D and F on all small masks and actual scoped frames, E/G on exact count recurrences, H on brute graph and long strips",
+  "baseline": "Accepted scoped theorems and new F strict gap",
+  "expect": "Original and cross-layer comparisons with explicit domain counts or a concrete failing mask",
+  "scope": "Original levels 2..5; all 512 3x3 coarse masks; framed widths3 heights3..6; exact independent strip/king tests",
+  "seed": "291775",
+  "inputs": {
+    "check.py": "2c504ba051fa7c098105db52a2496d9f8849bdb2e398543e0dc6661ac79bbc6f"
+  },
+  "entry": "check.py",
+  "args": [
+    "--max-n",
+    "5",
+    "--counterexample-campaign",
+    "--exact-count",
+    "--strip-certificate",
+    "--narrow-strips",
+    "--king-strip"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 1800
+}

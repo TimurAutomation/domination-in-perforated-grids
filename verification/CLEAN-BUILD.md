@@ -1,0 +1,7 @@
+# Independent source rebuild
+
+This optional reproduction exercise starts with an empty directory for the project modules, using an existing pinned mathlib dependency cache. It does not check the proofs of mathlib from scratch, discover new mathematical results, or change the original proof sources. The previously accepted exported proofs remain valid independently of this exercise.
+
+Completed 2026-12-01 00:06:14 UTC: 386/386 project modules, LEAN_BUILD_PASS, exit 0. The build began with an empty project output directory; a controlled continuation validated 352 completed objects and compiled the remaining 34. A subsequent read-only resume plan validated all 386 source, dependency and object hashes; zero modules remained. See [sanitized build receipt](CLEAN-BUILD-RECEIPT.json). The original receipt is retained separately, SHA-256 d6cb15d38a8dee5bfac8556f178ce2db4217275191599e9b3c3e6fa1323bbc29. No fresh Comparator invocation is claimed for this build; historical E has a composite acceptance record.
+
+The packaged leaf certificate replayed successfully (752 RUP additions and a direct independent witness of size 159 on the 624-vertex graph). The companion archive contains 65 byte-verified exports; the portable archive consumer checked both E and connected F. A reader can inspect the theorems and replay the preserved proof exports without a full source rebuild. A venue may separately require a particular reproduction method.

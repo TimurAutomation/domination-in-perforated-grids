@@ -1,0 +1,16 @@
+{
+    "challenge_module":  "ChallengeFrameGap",
+    "solution_module":  "SolutionFrameGap",
+    "theorem_names":  [
+                          "M11FrameSpec.main"
+                      ],
+    "definition_names":  [
+
+                         ],
+    "permitted_axioms":  [
+                             "propext",
+                             "Quot.sound",
+                             "Classical.choice"
+                         ],
+    "enable_nanoda":  true
+}

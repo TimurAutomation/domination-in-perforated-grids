@@ -1,0 +1,21 @@
+{
+  "id": "strip-certificate-v1",
+  "started_utc": "2026-11-29T20:34:25.551724+00:00",
+  "hypothesis": "Independent shortest-cost and tight-edge counting reproduces both fixed vectors",
+  "baseline": "strip-count-v2, full vector equality h7=h8 and h9=h10",
+  "expect": "1152/7098 and vector equality; mutation rejects same-cost wrong count",
+  "scope": "Exact finite width-three certificates and generic induction, not full graph Lean proof",
+  "seed": "0",
+  "inputs": {
+    "check.py": "1dadd61ae2a696fd85308559e0e861a677de20578236fea47a0cecac691ddb6f"
+  },
+  "entry": "check.py",
+  "args": [
+    "--max-n",
+    "2",
+    "--strip-certificate"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 100
+}

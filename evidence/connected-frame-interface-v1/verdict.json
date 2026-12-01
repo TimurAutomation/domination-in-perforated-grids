@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-30T15:17:27.329008+00:00",
+  "disposition": "KEEP",
+  "reason": "Frozen relaxed independent lower refutation accepted by standalone RUP replay; direct original witness checked",
+  "next": "Retain exact finite lemma",
+  "result_sha256": "f13aae31acd47bea4ad13b2797befd47809840f11cc614400294fb62158d9bf8"
+}

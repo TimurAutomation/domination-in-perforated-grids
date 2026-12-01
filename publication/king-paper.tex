@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\title{Domination and minimum dominating-set counts in a periodic perforated king graph}
+\author{Timur Bakhodirkhodzhaev}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+
+This work was carried out with the assistance of GPT-6.2. No independent human peer review is claimed.
+\begin{abstract}
+For the three-column king graph of height $3h$, with the center of every $3$-by-$3$ block deleted, we prove for all integers $h\geq 1$ that the ordinary and independent domination numbers equal $h+1$. Exactly $\max(2,h)$ minimum dominating subsets exist, and every such subset is independent. The proof uses side-column coverage and the structure of the gap sequence of selected rows. A separate Lean 4.36 challenge and solution passed both exported kernels and the Comparator. This adjacency model is distinct from ordinary perforated grid graphs.
+\end{abstract}
+\section*{1. A periodic perforated king graph}
+Let $K_h$ contain columns x=0,1,2 and rows $0\leq y<3h$, deleting (1,3j+1) for $0\leq j<h$, with king adjacency (Chebyshev distance one), $h\geq1$. Then
+
+\[
+\gamma(K_h)=i(K_h)=h+1,\qquad c_o=c_i=\max(2,h).
+\]
+and every minimum dominating set is independent.
+
+Each side column has 3h vertices, requiring at least h selected vertices horizontally eligible to cover it. Equality forces disjoint intervals of three rows centered at rows 3j+1; those middle-column vertices are absent. A cover of size h is impossible. A middle-column cover with h+1 vertices exists. For $h\geq2$ the side inequalities and the deleted centers force all minimum selected vertices into the middle column. The first and last selected rows are 0 and 3h-1; the h consecutive gaps sum to 3h-1 and each is at most three. Exactly one gap has length two and all others three. Every choice of the short gap is independent and dominates. For h=1 the two possibilities are the top/bottom middle cells or the two side midpoints.
+
+The complete proof is available in the accompanying research repository. This is a separate graph definition, not an unrestricted extension to other lattices.
+
+\section*{2. Formal evidence and reproducibility}
+The \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/SolutionKing.lean}{formal proof of the king-strip theorem} has a separately specified \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/ChallengeKing.lean}{statement}. The source uses Lean 4.36.0 and \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{the pinned mathlib revision}; the challenge is not imported into the solution. Both exported kernels and the Comparator accepted the exact statement. The verification package records the proof and controls. The proof sources and reproducibility records are available in the \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{public research repository}.
+\section*{3. Related work and scope}
+Mertens, \emph{Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph}, JIS 27 (2024), \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html}{article 24.7.6}, \url{https://arxiv.org/abs/2408.08053}, studies domination counts in unperforated king graphs. Our periodic deleted-center graph is a different graph. See also OEIS A291775, \url{https://oeis.org/A291775}, for the distinct ordinary Sierpinski carpet graph that motivated this extension. The bounded literature review did not identify an exact matching deleted-center strip theorem; it does not establish worldwide priority.
+\end{document}

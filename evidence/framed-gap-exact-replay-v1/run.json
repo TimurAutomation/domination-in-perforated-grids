@@ -1,0 +1,23 @@
+{
+  "id": "framed-gap-exact-replay-v1",
+  "started_utc": "2026-11-30T12:44:56.585513+00:00",
+  "hypothesis": "Exact gamma74/i75 with frame and connectivity, independent certificate check",
+  "baseline": "Two original witnesses and two frozen RUP refutations",
+  "expect": "Direct geometry plus 1741 and 10481 RUP additions, negative truncated controls",
+  "scope": "Exact connected complete-frame 7x8 mask, 35 blocks",
+  "seed": "291775",
+  "inputs": {
+    "verification/LeafPortProof.py": "99a3f246e16d41c5c82ba8ce47ddac6eead19c3dc980d0b0104a8993f562ff18",
+    "evidence/equality-framed-corridor-v1/output.log": "5e18b331179f957931051dd37cc8b2b2bb545114402d4461898ab1619e681784",
+    "evidence/framed-gap-exact-brackets-v1/output.log": "4d411c75d868ec42ce2a7ca0854e44fd76ae2c4b0b54d12b1222ee1081c7bdac"
+  },
+  "entry": "verification/LeafPortProof.py",
+  "args": [
+    "--replay-gap-brackets",
+    "evidence/equality-framed-corridor-v1/output.log",
+    "evidence/framed-gap-exact-brackets-v1/output.log"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 1200
+}

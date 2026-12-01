@@ -1,0 +1,19 @@
+{
+  "id": "connected-frame-interface-v1",
+  "started_utc": "2026-11-30T15:13:41.513948+00:00",
+  "hypothesis": "Relaxing the noncorner west interface still excludes independent covers with at most 74 vertices",
+  "baseline": "Original 35-block exact 74/75 and local direct ADD and MILP interface checks",
+  "expect": "RUP proof of relaxed lower 75",
+  "scope": "Fixed 280-vertex module with 3 relaxed interface vertices; 300000 conflict cap",
+  "seed": "291775",
+  "inputs": {
+    "verification/LeafPortProof.py": "343b3ce8ee226e581ceba888a2ab4b78d97ac1c462c42ecaf79eefc9063e0023"
+  },
+  "entry": "verification/LeafPortProof.py",
+  "args": [
+    "--connected-frame-prove"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 1200
+}

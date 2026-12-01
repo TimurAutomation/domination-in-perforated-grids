@@ -1,0 +1,21 @@
+{
+  "id": "exact-gap-census-v1",
+  "started_utc": "2026-11-30T12:38:29.325246+00:00",
+  "hypothesis": "Determine smallest connected strict-gap mask and classify all eight-block masks using exact original-row DP",
+  "baseline": "164 smaller free polyominoes screened by SAT; eight-block strict gap formally proved",
+  "expect": "Exact min/count of every shape through eight cells, all symmetries and additive count product",
+  "scope": "533 free connected coarse polyominoes of sizes 1..8; no solver UNSAT dependency",
+  "seed": "291775",
+  "inputs": {
+    "verification/LeafPortProof.py": "d040879bc481f0c37ec8cfd25d3d0a440c78d893cd46f53b84181a93ebb45c42",
+    "check.py": "2c504ba051fa7c098105db52a2496d9f8849bdb2e398543e0dc6661ac79bbc6f"
+  },
+  "entry": "verification/LeafPortProof.py",
+  "args": [
+    "--exact-gap-census",
+    "8"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 1200
+}

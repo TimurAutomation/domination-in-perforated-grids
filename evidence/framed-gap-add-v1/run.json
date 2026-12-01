@@ -1,0 +1,21 @@
+{
+  "id": "framed-gap-add-v1",
+  "started_utc": "2026-11-30T14:15:12.163713+00:00",
+  "hypothesis": "Direct fine-vertex decision diagram factor elimination independently yields 74 and 75",
+  "baseline": "Original witnesses and two independent SAT refutations",
+  "expect": "Exact min74/75, complete one-use leaf accounting",
+  "scope": "Fixed 280-vertex frame graph; deterministic min-fill, no new masks",
+  "seed": "291775",
+  "inputs": {
+    "verification/LeafPortProof.py": "2228a1892d9cae6fcbea6bb6231f24cfef56f05f7181d1c66594f3da9489c2b4",
+    "evidence/equality-framed-corridor-v1/output.log": "5e18b331179f957931051dd37cc8b2b2bb545114402d4461898ab1619e681784"
+  },
+  "entry": "verification/LeafPortProof.py",
+  "args": [
+    "--frame-add",
+    "evidence/equality-framed-corridor-v1/output.log"
+  ],
+  "engine": "python",
+  "engine_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "timeout_seconds": 120
+}
