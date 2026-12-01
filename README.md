@@ -16,7 +16,7 @@ Research on domination and independent domination in perforated square-grid grap
 
 ## Formal proofs and reproducibility
 
-The main theorem statements are accompanied by Lean proofs and recorded independent kernel checks. See [the theorem index](publication/THEOREMS.md), [verification ledger](publication/VERIFICATION.md), and [reproduction instructions](verification/REPRODUCE.md). These are not a claim of human peer review.
+The main theorem statements are accompanied by Lean proofs and recorded independent kernel checks. See [the theorem index](publication/THEOREMS.md), [verification ledger](publication/VERIFICATION.md), and [reproduction instructions](verification/REPRODUCE.md). [Download the original proof exports (233 MB)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip) for independent kernel replay. These are not a claim of human peer review.
 
 ## Authorship and licenses
 

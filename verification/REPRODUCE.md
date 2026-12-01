@@ -14,4 +14,4 @@ The replay script supports selecting individual targets, resuming validated chec
 
 The recorded clean build compiled all 386 project modules. The main formal targets have recorded kernel acceptance, with a composite receipt for the width-three enumeration theorem and combined acceptance for the count/family targets. See the [verification ledger](../publication/VERIFICATION.md) for precise scope.
 
-The historical export archive is documented in [EXPORT-ARCHIVE.md](EXPORT-ARCHIVE.md), but not attached to the public release.
+The historical export archive is available as [proof-exports.zip](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip); see [EXPORT-ARCHIVE.md](EXPORT-ARCHIVE.md).
