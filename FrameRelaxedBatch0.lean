@@ -1,6 +1,11 @@
-import FrameADDRBase
-import DecisionElimRel
-import FrameRelI60
+module
+
+public import FrameADDRBase
+public import DecisionElimRel
+public import FrameRelI60
+
+@[expose] public section
+
 namespace M11FrameADDR
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -299,3 +304,5 @@ def relSum39_4 : Cert (base vs cs) := Cert.plusRel relSum39_3 (input 567) M11Fra
 def relSum39_5 : Cert (base vs cs) := Cert.plusRel relSum39_4 (input 569) M11FrameADDI.tr2475 M11FrameADDI.rrel1441
 def g39 : Cert (base vs cs) := Cert.minRel 39 relSum39_5 M11FrameADDI.tr2469 M11FrameADDI.tr2474 M11FrameADDI.tr2484 (by rfl) M11FrameADDI.rrel1453
 end M11FrameADDR
+
+end

@@ -1,4 +1,8 @@
-import MaskGlobal
+module
+
+public import MaskGlobal
+
+@[expose] public section
 
 namespace M11MaskSpec
 open M11Geometry
@@ -47,3 +51,5 @@ theorem main (H : Finset Cell) (w h : Nat)
   exact M11MaskClassifier.all_extrema_exact H w h F e
 #print axioms main
 end M11MaskSpec
+
+end

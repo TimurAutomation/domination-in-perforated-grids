@@ -1,4 +1,9 @@
-import MaskGap
+module
+
+public import MaskGap
+
+@[expose] public section
+
 namespace M11MaskGapOrdinary
 open M11Geometry M11General M11MaskTransfer M11Strip M11StripTable M11StripRows M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripHistory M11MaskGap
 set_option maxRecDepth 32768
@@ -742,3 +747,5 @@ theorem exactOrdinary : (∃ D : Finset Cell,D⊆block H ∧ dominatesMask H D �
 #print axioms ordValue
 #print axioms exactOrdinary
 end M11MaskGapOrdinary
+
+end

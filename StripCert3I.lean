@@ -1,27 +1,32 @@
-import StripCert3IStep0
-import StripCert3IStep1
-import StripCert3IStep2
-import StripCert3IStep3
-import StripCert3IStep4
-import StripCert3IStep5
-import StripCert3IStep6
-import StripCert3IStep7
-import StripCert3IStep8
-import StripCert3IStep9
-import StripCert3IStep10
-import StripCert3IStep11
-import StripCert3IStep12
-import StripCert3IStep13
-import StripCert3IStep14
-import StripCert3IStep15
-import StripCert3IStep16
-import StripCert3IStep17
-import StripCert3IStep18
-import StripCert3IStep19
-import StripCert3IStep20
-import StripCert3IStep21
-import StripCert3IStep22
-import StripCert3IStep23
+module
+
+public import StripCert3IStep0
+public import StripCert3IStep1
+public import StripCert3IStep2
+public import StripCert3IStep3
+public import StripCert3IStep4
+public import StripCert3IStep5
+public import StripCert3IStep6
+public import StripCert3IStep7
+public import StripCert3IStep8
+public import StripCert3IStep9
+public import StripCert3IStep10
+public import StripCert3IStep11
+public import StripCert3IStep12
+public import StripCert3IStep13
+public import StripCert3IStep14
+public import StripCert3IStep15
+public import StripCert3IStep16
+public import StripCert3IStep17
+public import StripCert3IStep18
+public import StripCert3IStep19
+public import StripCert3IStep20
+public import StripCert3IStep21
+public import StripCert3IStep22
+public import StripCert3IStep23
+
+@[expose] public section
+
 namespace M11StripCert3I
 open M11StripBuckets M11StripPrecompute M11StripEnum M11StripResults M11Geometry
 set_option maxRecDepth 32768
@@ -74,3 +79,5 @@ theorem wrong : observe (groupedRun 3 true 7) ≠ some (2,1153) := by rw [value]
 #print axioms original
 #print axioms wrong
 end M11StripCert3I
+
+end

@@ -1,4 +1,8 @@
-import DecisionElimGraph
+module
+
+public import DecisionElimGraph
+
+@[expose] public section
 
 namespace M11DecisionElim
 open M11Geometry M11General
@@ -80,3 +84,5 @@ theorem relaxed_lower (vs : List Cell) (H R : Finset Cell) (ind : Bool)
 
 #print axioms relaxed_lower
 end M11DecisionElim
+
+end

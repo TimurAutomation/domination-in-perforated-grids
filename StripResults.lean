@@ -1,7 +1,11 @@
-import StripFinal
-import StripPlainNumeric
-import StripPlainOrdinary
-import StripWidthTwo
+module
+
+public import StripFinal
+public import StripPlainNumeric
+public import StripPlainOrdinary
+public import StripWidthTwo
+
+@[expose] public section
 
 namespace M11StripResults
 open M11Geometry M11General M11StripFinal M11StripInverse M11StripGraph M11StripEnum
@@ -66,3 +70,5 @@ theorem width_two_independent (H : Finset Cell) (h : Nat) (hh:5≤h)
 #print axioms width_one_ordinary
 #print axioms width_two_independent
 end M11StripResults
+
+end

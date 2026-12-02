@@ -1,5 +1,9 @@
-import StripGraph
-import Init.Data.List.OfFn
+module
+
+public import StripGraph
+public import Init.Data.List.OfFn
+
+@[expose] public section
 
 namespace M11StripInverse
 open M11Geometry M11General M11Strip M11StripRows M11StripDP M11StripBridge M11StripTrace M11StripBits M11StripHistory M11StripIndex M11StripEdgeProof M11StripGraph M11StripTable
@@ -214,3 +218,5 @@ theorem pathCover_inj (w h : Nat) (ind : Bool) (a b : List Edge)
 #print axioms pathCover_coverEdges
 #print axioms pathCover_inj
 end M11StripInverse
+
+end

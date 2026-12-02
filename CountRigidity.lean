@@ -1,4 +1,8 @@
-import Near
+module
+
+public import Near
+
+@[expose] public section
 
 namespace M11CountRigidity
 open M11Geometry M11General M11Frontier M11Counting M11Near
@@ -404,3 +408,5 @@ theorem path_ports_threshold (H D : Finset Cell) (w h : Nat) (F : Frame H w h)
 #print axioms path_ports_threshold
 
 end M11CountRigidity
+
+end

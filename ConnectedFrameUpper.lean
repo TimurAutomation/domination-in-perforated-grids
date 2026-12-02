@@ -1,5 +1,9 @@
-import ConnectedFramePieces
-import ConnectedFrameCard
+module
+
+public import ConnectedFramePieces
+public import ConnectedFrameCard
+
+@[expose] public section
 
 namespace M11ConnectedFrame
 open M11Geometry M11General
@@ -183,3 +187,5 @@ theorem family_upper (n : Nat) : ∃ D : Finset Cell,D⊆block (family n) ∧
 
 #print axioms family_upper
 end M11ConnectedFrame
+
+end

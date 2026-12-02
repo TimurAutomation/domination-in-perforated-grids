@@ -1,4 +1,9 @@
-import FrameADDO0
+module
+
+public import FrameADDO0
+
+@[expose] public section
+
 namespace M11FrameADDO
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -66,3 +71,5 @@ def tr1454 : Tree := .node 88 tr1453 tr2
 def tr1455 : Tree := .node 28 tr1454 tr1200
 def g19 : Cert (base vs cs) := Cert.group 19 [input 19,input 282,g0] tr1455 (by decide +kernel)
 end M11FrameADDO
+
+end

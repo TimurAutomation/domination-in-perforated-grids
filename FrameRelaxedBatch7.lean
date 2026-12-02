@@ -1,4 +1,9 @@
-import FrameRelaxedBatch6
+module
+
+public import FrameRelaxedBatch6
+
+@[expose] public section
+
 namespace M11FrameADDR
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -9,3 +14,5 @@ def relSum280_0 : Cert (base vs cs) := Cert.plusRel relZero (g37) M11FrameADDI.t
 def relSum280_1 : Cert (base vs cs) := Cert.plusRel relSum280_0 (g279) M11FrameADDI.tr18939 M11FrameADDI.rrel57160
 def g280 := relSum280_1
 end M11FrameADDR
+
+end

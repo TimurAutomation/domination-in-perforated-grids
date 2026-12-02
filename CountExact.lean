@@ -1,4 +1,8 @@
-import MaskGlobal
+module
+
+public import MaskGlobal
+
+@[expose] public section
 
 namespace M11CountExact
 open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
@@ -227,3 +231,5 @@ theorem normalized_cover_complete (H D : Finset Cell) (w h : Nat) (F : Frame H w
 
 #print axioms normalized_cover_complete
 end M11CountExact
+
+end

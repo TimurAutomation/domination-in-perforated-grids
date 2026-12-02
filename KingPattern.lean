@@ -1,4 +1,8 @@
-import KingStructure
+module
+
+public import KingStructure
+
+@[expose] public section
 
 namespace M11King
 open M11Geometry
@@ -228,3 +232,5 @@ theorem middle_pattern (h : Nat) (hh:0<h) (D : Finset Cell) (sub:D⊆V h)
 #print axioms pattern_indep
 #print axioms middle_pattern
 end M11King
+
+end

@@ -1,4 +1,8 @@
-import StripTable
+module
+
+public import StripTable
+
+@[expose] public section
 
 namespace M11StripReplay
 open M11Strip M11StripDP M11StripRows M11StripTable M11StripBits
@@ -96,3 +100,5 @@ def M11StripReplay.replayAll : IO Unit := do
   M11StripReplay.replay 2 false 7 139 992
   M11StripReplay.replay 3 true 7 325 1152
   M11StripReplay.replay 3 false 9 1490 7098
+
+end

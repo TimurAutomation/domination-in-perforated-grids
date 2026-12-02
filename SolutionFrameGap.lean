@@ -1,4 +1,8 @@
-import FrameGapExact
+module
+
+public import FrameGapExact
+
+@[expose] public section
 
 namespace M11FrameSpec
 open M11Geometry
@@ -13,3 +17,5 @@ theorem main :
   exact M11FrameGap.exact_minima
 #print axioms main
 end M11FrameSpec
+
+end

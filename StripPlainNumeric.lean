@@ -1,4 +1,9 @@
-import StripPlain
+module
+
+public import StripPlain
+
+@[expose] public section
+
 namespace M11StripPlainNumeric
 open M11StripEnum
 set_option maxRecDepth 16384 in
@@ -22,3 +27,5 @@ theorem wrong1 : observe (run 1 true 4)≠some (2,19) := by
 #print axioms all1
 #print axioms wrong1
 end M11StripPlainNumeric
+
+end

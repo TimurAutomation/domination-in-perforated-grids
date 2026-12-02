@@ -1,4 +1,8 @@
-import Generalization
+module
+
+public import Generalization
+
+@[expose] public section
 
 namespace M11DecisionElim
 open M11Geometry M11General
@@ -183,3 +187,5 @@ def Cert.group {base : Nat→Tree} (v : Nat) (cs : List (Cert base)) (t : Tree)
 #print axioms Cert.group
 #print axioms Cert.result
 end M11DecisionElim
+
+end

@@ -1,8 +1,12 @@
-import StripResults
-import StripCert2O
-import StripPump
+module
 
-namespace M11StripSpec
+public import StripResults
+public import StripCert2O
+public import StripPump
+
+@[expose] public section
+
+namespace M11StripSpecG
 open M11Geometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
@@ -42,4 +46,6 @@ theorem main :
   rw [←eq]
   exact M11StripPump.growth h hh
 #print axioms main
-end M11StripSpec
+end M11StripSpecG
+
+end

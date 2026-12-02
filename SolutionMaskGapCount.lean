@@ -1,4 +1,8 @@
-import MaskGapOrdinary
+module
+
+public import MaskGapOrdinary
+
+@[expose] public section
 
 namespace M11GapCountSpec
 set_option maxRecDepth 8192
@@ -30,3 +34,5 @@ theorem main :
   exact ⟨⟨D,hs,hd,hi rfl,by omega⟩,fun E hs hd hi=>by have z:=low E hs hd (fun _=>hi); omega,c'⟩
 #print axioms main
 end M11GapCountSpec
+
+end

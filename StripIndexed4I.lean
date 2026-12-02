@@ -1,30 +1,35 @@
-import StripIndexed4IStep0
-import StripIndexed4IStep1
-import StripIndexed4IStep2
-import StripIndexed4IStep3
-import StripIndexed4IStep4
-import StripIndexed4IStep5
-import StripIndexed4IStep6
-import StripIndexed4IStep7
-import StripIndexed4IStep8
-import StripIndexed4IStep9
-import StripIndexed4IStep10
-import StripIndexed4IStep11
-import StripIndexed4IStep12
-import StripIndexed4IStep13
-import StripIndexed4IStep14
-import StripIndexed4IStep15
-import StripIndexed4IStep16
-import StripIndexed4IStep17
-import StripIndexed4IStep18
-import StripIndexed4IStep19
-import StripIndexed4IStep20
-import StripIndexed4IStep21
-import StripIndexed4IStep22
-import StripIndexed4IStep23
-import StripIndexed4IStep24
-import StripIndexed4IStep25
-import StripIndexed4IStep26
+module
+
+public import StripIndexed4IStep0
+public import StripIndexed4IStep1
+public import StripIndexed4IStep2
+public import StripIndexed4IStep3
+public import StripIndexed4IStep4
+public import StripIndexed4IStep5
+public import StripIndexed4IStep6
+public import StripIndexed4IStep7
+public import StripIndexed4IStep8
+public import StripIndexed4IStep9
+public import StripIndexed4IStep10
+public import StripIndexed4IStep11
+public import StripIndexed4IStep12
+public import StripIndexed4IStep13
+public import StripIndexed4IStep14
+public import StripIndexed4IStep15
+public import StripIndexed4IStep16
+public import StripIndexed4IStep17
+public import StripIndexed4IStep18
+public import StripIndexed4IStep19
+public import StripIndexed4IStep20
+public import StripIndexed4IStep21
+public import StripIndexed4IStep22
+public import StripIndexed4IStep23
+public import StripIndexed4IStep24
+public import StripIndexed4IStep25
+public import StripIndexed4IStep26
+
+@[expose] public section
+
 namespace M11StripIndexed4I
 open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
 set_option maxRecDepth 32768
@@ -84,3 +89,5 @@ theorem wrong : observe (run 4 true 8) ≠ some (2,4609) := by rw [value]; decid
 #print axioms original
 #print axioms wrong
 end M11StripIndexed4I
+
+end

@@ -1,5 +1,9 @@
-import ConnectedFrameAssembly
-import FrameGapWitnessChunked
+module
+
+public import ConnectedFrameAssembly
+public import FrameGapWitnessChunked
+
+@[expose] public section
 
 namespace M11ConnectedFrame
 open M11Geometry M11General
@@ -130,3 +134,5 @@ theorem family_frame (n : Nat) (hn:1≤n) : Frame (family n) 11 (height n) := by
     omega
 
 end M11ConnectedFrame
+
+end

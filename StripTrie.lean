@@ -1,4 +1,8 @@
-import StripResults
+module
+
+public import StripResults
+
+@[expose] public section
 
 namespace M11StripTrie
 open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripPlain
@@ -136,3 +140,5 @@ theorem future (w : Nat) (ind : Bool) (b : Nat)
 #print axioms fastRun_exact
 #print axioms future
 end M11StripTrie
+
+end

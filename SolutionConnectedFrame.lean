@@ -1,4 +1,8 @@
-import ConnectedFrameFinal
+module
+
+public import ConnectedFrameFinal
+
+@[expose] public section
 
 namespace M11ConnectedFrame
 open M11Geometry M11General
@@ -11,3 +15,5 @@ theorem main (n : Nat) (hn:1≤n) :
       independent D → 117*n+44-n/2≤D.card) := connected_family n hn
 #print axioms main
 end M11ConnectedFrame
+
+end

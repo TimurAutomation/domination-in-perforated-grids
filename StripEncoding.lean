@@ -1,5 +1,9 @@
-import StripBits
-import Mathlib.Data.Finset.Range
+module
+
+public import StripBits
+public import Mathlib.Data.Finset.Range
+
+@[expose] public section
 
 namespace M11StripBits
 open M11StripRows
@@ -118,3 +122,5 @@ theorem midMask_bound (w : Nat) : midMask w<2^(3*w) := by
 #print axioms midMask_bit
 #print axioms midMask_bound
 end M11StripBits
+
+end

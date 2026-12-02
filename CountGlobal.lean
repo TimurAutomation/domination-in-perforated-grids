@@ -1,4 +1,8 @@
-import CountCard
+module
+
+public import CountCard
+
+@[expose] public section
 
 namespace M11CountExact
 open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
@@ -181,3 +185,5 @@ theorem full_count (H : Finset Cell) (w h : Nat) (F : Frame H w h) (full : Full 
 
 #print axioms full_count
 end M11CountExact
+
+end

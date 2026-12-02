@@ -1,5 +1,9 @@
-import StripTrace
-import Init.Data.Nat.Bitwise.Lemmas
+module
+
+public import StripTrace
+public import Init.Data.Nat.Bitwise.Lemmas
+
+@[expose] public section
 
 namespace M11StripBits
 open M11StripRows M11StripTrace
@@ -187,3 +191,5 @@ theorem transition_bits (W row next prev need cur : Nat) (ind : Bool)
 #print axioms unmet_exact
 #print axioms transition_bits
 end M11StripBits
+
+end

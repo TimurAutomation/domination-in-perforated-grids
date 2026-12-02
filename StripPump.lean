@@ -1,5 +1,9 @@
-import StripResults
-import Init.Data.List.OfFn
+module
+
+public import StripResults
+public import Init.Data.List.OfFn
+
+@[expose] public section
 
 namespace M11StripPump
 open M11Geometry M11General M11StripRows M11StripHistory M11StripIndex M11StripGraph M11StripInverse M11StripFinal M11StripEnum M11StripTable
@@ -227,3 +231,5 @@ theorem growth (h : Nat) (hh:8≤h) :
 #print axioms history_weight
 #print axioms growth
 end M11StripPump
+
+end

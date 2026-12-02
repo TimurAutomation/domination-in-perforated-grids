@@ -1,4 +1,8 @@
-import StripRows
+module
+
+public import StripRows
+
+@[expose] public section
 
 namespace M11StripDP
 open M11Strip M11Geometry M11General M11StripRows
@@ -187,3 +191,5 @@ theorem row_local_ind (D : Finset Cell) :
 #print axioms row_local_dom
 #print axioms row_local_ind
 end M11StripDP
+
+end

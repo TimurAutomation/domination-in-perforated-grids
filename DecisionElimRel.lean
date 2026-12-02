@@ -1,4 +1,8 @@
-import DecisionElim
+module
+
+public import DecisionElim
+
+@[expose] public section
 
 namespace M11DecisionElim
 
@@ -75,3 +79,5 @@ def Cert.minRel {base : Nat → Tree} (v : Nat) (s : Cert base) (l r u : Tree)
 #print axioms Cert.plusRel
 #print axioms Cert.minRel
 end M11DecisionElim
+
+end

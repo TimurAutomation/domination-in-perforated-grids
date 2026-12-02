@@ -1,6 +1,10 @@
-import ConnectedFrameLower
-import ConnectedFrameUpper
-import ConnectedFramePaths
+module
+
+public import ConnectedFrameLower
+public import ConnectedFrameUpper
+public import ConnectedFramePaths
+
+@[expose] public section
 
 namespace M11ConnectedFrame
 open M11Geometry M11General
@@ -54,3 +58,5 @@ theorem connected_family (n : Nat) (hn:1≤n) :
 
 #print axioms connected_family
 end M11ConnectedFrame
+
+end

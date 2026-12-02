@@ -1,4 +1,8 @@
-import CountRigidity
+module
+
+public import CountRigidity
+
+@[expose] public section
 
 namespace M11MaskClassifier
 open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity
@@ -513,3 +517,5 @@ theorem coverAt_independent (H : Finset Cell) (k : Nat) (path : pathCell k∈H) 
 #print axioms coverAt_independent
 
 end M11MaskClassifier
+
+end

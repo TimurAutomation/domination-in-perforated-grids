@@ -1,4 +1,65 @@
-import Generalization
+module
+
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Image
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! Statement of record. Definitions describe the graph or exact counting model. Deliberate theorem placeholders are only for Comparator; the Solution is compiled separately. -/
+
+@[expose] public section
+
+namespace M11Geometry
+
+/-- Integer lattice coordinates. -/
+abbrev Cell := Int × Int
+
+/-- The eight cells of a 3 by 3 block with its centre removed. -/
+def offsets : Finset Cell :=
+  {(0,0),(1,0),(2,0),(2,1),(2,2),(1,2),(0,2),(0,1)}
+
+/-- Embed one offset in its coarse block. -/
+def refineCell (p : Cell × Cell) : Cell :=
+  (3*p.1.1+p.2.1,3*p.1.2+p.2.2)
+
+/-- Ordinary nearest-neighbour adjacency, equivalently Manhattan distance one. -/
+def adjacent (p q : Cell) : Prop :=
+  (p.2=q.2 ∧ (p.1+1=q.1 ∨ q.1+1=p.1)) ∨
+  (p.1=q.1 ∧ (p.2+1=q.2 ∨ q.2+1=p.2))
+
+/-- A set of vertices containing no adjacent pair. -/
+def independent (D : Finset Cell) : Prop :=
+  ∀ p ∈ D, ∀ q ∈ D, ¬ adjacent p q
+
+/-- Membership in the closed neighbourhood of the second vertex. -/
+def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
+
+end M11Geometry
+
+namespace M11General
+open M11Geometry
+
+/-- Refine each coarse coordinate by the supplied set of offsets. -/
+def layer (H T : Finset Cell) : Finset Cell := (H ×ˢ T).image refineCell
+
+/-- Vertices of the perforated graph associated with the coarse mask. -/
+def block (H : Finset Cell) := layer H offsets
+
+/-- Every refined vertex is hit by a chosen vertex; containment in the graph is stated separately. -/
+def dominatesMask (H D : Finset Cell) : Prop :=
+  ∀ p∈block H, ∃ q∈D, hit p q
+
+/-- A finite mask in a rectangle of coarse width and height at least three, containing every boundary block. -/
+structure Frame (H : Finset Cell) (w h : Nat) : Prop where
+  wide : 3≤w
+  tall : 3≤h
+  bounded : ∀ x y : Int, (x,y)∈H → 0≤x ∧ x<(w:Int) ∧ 0≤y ∧ y<(h:Int)
+  border : ∀ x y : Int, 0≤x → x<(w:Int) → 0≤y → y<(h:Int) →
+    (x=0 ∨ x=(w:Int)-1 ∨ y=0 ∨ y=(h:Int)-1) → (x,y)∈H
+
+end M11General
 
 namespace M11FrameGap
 open M11Geometry
@@ -35,3 +96,5 @@ theorem main (n : Nat) (hn:1≤n) :
       independent D → 117*n+44-n/2≤D.card) := by
   sorry -- statement-only challenge
 end M11ConnectedFrame
+
+end

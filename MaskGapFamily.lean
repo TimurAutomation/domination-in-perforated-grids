@@ -1,5 +1,10 @@
-import MaskComponents
-import MaskGapOrdinary
+module
+
+public import MaskComponents
+public import MaskGapOrdinary
+
+@[expose] public section
+
 namespace M11MaskComponents
 open M11Geometry M11General M11MaskTransfer
 def shiftCell (d : Int) (p : Cell) : Cell := (p.1+d,p.2)
@@ -203,3 +208,5 @@ theorem exact_family (n : Nat) :
 #print axioms gap_unbounded
 
 end M11MaskComponents
+
+end

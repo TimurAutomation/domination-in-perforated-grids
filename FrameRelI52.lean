@@ -1,4 +1,9 @@
-import FrameRelI51
+module
+
+public import FrameRelI51
+
+@[expose] public section
+
 namespace M11FrameADDI
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -1533,3 +1538,5 @@ theorem rrel47024 : Rel true tr17164 tr17079 tr17208 := relBoth true 261 tr17163
 theorem rrel47025 : Rel true tr17193 tr17195 tr17209 := relBoth true 260 tr17192 tr17164 tr17007 tr17079 tr17204 tr17208 rrel46999 rrel47024
 def g259 : Cert (base vs cs) := Cert.minRel 259 relSum259_1 tr17193 tr17195 tr17209 (by rfl) rrel47025
 end M11FrameADDI
+
+end

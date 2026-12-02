@@ -1,4 +1,9 @@
-import FrameRelO16
+module
+
+public import FrameRelO16
+
+@[expose] public section
+
 namespace M11FrameADDO
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -13,3 +18,5 @@ def relSum280_4 : Cert (base vs cs) := Cert.plusRel relSum280_3 (g278) tr0 rrel0
 def relSum280_5 : Cert (base vs cs) := Cert.plusRel relSum280_4 (g279) tr16876 rrel21517
 def g280 := relSum280_5
 end M11FrameADDO
+
+end

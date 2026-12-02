@@ -1,4 +1,9 @@
-import ConnectedFrameGeometry
+module
+
+public import ConnectedFrameGeometry
+
+@[expose] public section
+
 namespace M11ConnectedFrame
 open M11Geometry M11General
 set_option maxHeartbeats 60000
@@ -43,3 +48,5 @@ theorem fine_split (n : Nat) (p : Cell) (hp:p∈block (family n)) :
 
 
 end M11ConnectedFrame
+
+end

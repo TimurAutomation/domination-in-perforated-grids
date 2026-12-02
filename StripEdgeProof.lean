@@ -1,4 +1,8 @@
-import StripPlain
+module
+
+public import StripPlain
+
+@[expose] public section
 
 namespace M11StripEdgeProof
 open M11Strip M11StripRows M11StripTable M11StripBits M11StripTrace M11StripEnum
@@ -63,3 +67,5 @@ theorem edge_legal (W row next : Nat) (ind : Bool) (norm : Int) (p q : Key) (c :
 #print axioms edge_choice_nodup
 #print axioms edge_legal
 end M11StripEdgeProof
+
+end

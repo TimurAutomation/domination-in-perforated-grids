@@ -1,4 +1,8 @@
-import ConnectedFrameGeometry
+module
+
+public import ConnectedFrameGeometry
+
+@[expose] public section
 
 namespace M11ConnectedFrame
 open M11Geometry M11General
@@ -173,3 +177,5 @@ theorem family_connected (n : Nat) (p : Cell) (hp:p∈family n) :
 
 #print axioms family_connected
 end M11ConnectedFrame
+
+end

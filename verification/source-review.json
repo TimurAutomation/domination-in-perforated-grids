@@ -1,8 +1,0 @@
-{
-  "modules": 386,
-  "packets": 18,
-  "frozen_manifest_entries_checked": 160,
-  "files_over_10000_lines": [],
-  "without_module_header": 386,
-  "source_only": true
-}

@@ -1,4 +1,8 @@
-import Generalization
+module
+
+public import Generalization
+
+@[expose] public section
 
 namespace M11Frontier
 open M11Geometry M11General
@@ -729,3 +733,5 @@ theorem frame_elongated_odd_holes (H : Finset Cell) (w h : Nat) (F : Frame H w h
 #print axioms route_prefix
 #print axioms aspect
 end M11Frontier
+
+end

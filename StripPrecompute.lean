@@ -1,4 +1,8 @@
-import StripTrie
+module
+
+public import StripTrie
+
+@[expose] public section
 
 namespace M11StripPrecompute
 open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripTrie
@@ -79,3 +83,5 @@ theorem optFuture (w : Nat) (ind : Bool) (b : Nat)
 #print axioms optRun_exact
 #print axioms optFuture
 end M11StripPrecompute
+
+end

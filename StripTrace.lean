@@ -1,4 +1,8 @@
-import StripBridge
+module
+
+public import StripBridge
+
+@[expose] public section
 
 namespace M11StripTrace
 open M11Geometry M11StripDP M11StripBridge M11StripRows
@@ -120,3 +124,5 @@ theorem graph_trace_exact (n : Nat) (V : Finset Cell) (R : Nat→Row) (ind : Boo
 #print axioms last_pending_empty
 #print axioms graph_trace_exact
 end M11StripTrace
+
+end

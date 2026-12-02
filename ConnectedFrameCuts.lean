@@ -1,4 +1,9 @@
-import ConnectedFramePieces
+module
+
+public import ConnectedFramePieces
+
+@[expose] public section
+
 namespace M11ConnectedFrame
 open M11Geometry M11General
 set_option maxHeartbeats 60000
@@ -104,3 +109,5 @@ theorem port_covered_inside (n : Nat) (D : Finset Cell)
 
 
 end M11ConnectedFrame
+
+end

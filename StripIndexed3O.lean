@@ -1,33 +1,38 @@
-import StripIndexed3OStep0
-import StripIndexed3OStep1
-import StripIndexed3OStep2
-import StripIndexed3OStep3
-import StripIndexed3OStep4
-import StripIndexed3OStep5
-import StripIndexed3OStep6
-import StripIndexed3OStep7
-import StripIndexed3OStep8
-import StripIndexed3OStep9
-import StripIndexed3OStep10
-import StripIndexed3OStep11
-import StripIndexed3OStep12
-import StripIndexed3OStep13
-import StripIndexed3OStep14
-import StripIndexed3OStep15
-import StripIndexed3OStep16
-import StripIndexed3OStep17
-import StripIndexed3OStep18
-import StripIndexed3OStep19
-import StripIndexed3OStep20
-import StripIndexed3OStep21
-import StripIndexed3OStep22
-import StripIndexed3OStep23
-import StripIndexed3OStep24
-import StripIndexed3OStep25
-import StripIndexed3OStep26
-import StripIndexed3OStep27
-import StripIndexed3OStep28
-import StripIndexed3OStep29
+module
+
+public import StripIndexed3OStep0
+public import StripIndexed3OStep1
+public import StripIndexed3OStep2
+public import StripIndexed3OStep3
+public import StripIndexed3OStep4
+public import StripIndexed3OStep5
+public import StripIndexed3OStep6
+public import StripIndexed3OStep7
+public import StripIndexed3OStep8
+public import StripIndexed3OStep9
+public import StripIndexed3OStep10
+public import StripIndexed3OStep11
+public import StripIndexed3OStep12
+public import StripIndexed3OStep13
+public import StripIndexed3OStep14
+public import StripIndexed3OStep15
+public import StripIndexed3OStep16
+public import StripIndexed3OStep17
+public import StripIndexed3OStep18
+public import StripIndexed3OStep19
+public import StripIndexed3OStep20
+public import StripIndexed3OStep21
+public import StripIndexed3OStep22
+public import StripIndexed3OStep23
+public import StripIndexed3OStep24
+public import StripIndexed3OStep25
+public import StripIndexed3OStep26
+public import StripIndexed3OStep27
+public import StripIndexed3OStep28
+public import StripIndexed3OStep29
+
+@[expose] public section
+
 namespace M11StripIndexed3O
 open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
 set_option maxRecDepth 32768
@@ -86,3 +91,5 @@ theorem wrong : observe (run 3 false 9) ≠ some (2,7099) := by rw [value]; deci
 #print axioms original
 #print axioms wrong
 end M11StripIndexed3O
+
+end

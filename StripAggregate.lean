@@ -1,4 +1,8 @@
-import StripEdgeProof
+module
+
+public import StripEdgeProof
+
+@[expose] public section
 
 namespace M11StripAggregate
 open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum
@@ -198,3 +202,5 @@ theorem run_observe_exact (w : Nat) (ind : Bool) (h : Nat) :
 #print axioms step_compress_perm
 #print axioms run_observe_exact
 end M11StripAggregate
+
+end

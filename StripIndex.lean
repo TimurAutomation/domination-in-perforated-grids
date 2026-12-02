@@ -1,4 +1,8 @@
-import StripHistory
+module
+
+public import StripHistory
+
+@[expose] public section
 
 namespace M11StripIndex
 open M11Strip M11StripRows M11StripHistory
@@ -148,3 +152,5 @@ theorem accepted_iff (w : Nat) (ind : Bool) (h : Nat) (es : List Edge) (hh:0<h) 
 #print axioms schedule_at
 #print axioms accepted_iff
 end M11StripIndex
+
+end

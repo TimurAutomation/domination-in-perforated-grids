@@ -1,4 +1,8 @@
-import Geometry
+module
+
+public import Geometry
+
+@[expose] public section
 
 namespace OMA.S_oeis_a291775
 
@@ -10,9 +14,8 @@ def offsets : Finset Cell :=
 def refineCell (p : Cell × Cell) : Cell :=
   (3*p.1.1+p.2.1,3*p.1.2+p.2.2)
 
-def cells : ℕ → Finset Cell
-  | 0 => {(0,0)}
-  | n+1 => ((cells n) ×ˢ offsets).image refineCell
+def cells (n : ℕ) : Finset Cell :=
+  Nat.rec {(0,0)} (fun _ prev => (prev ×ˢ offsets).image refineCell) n
 
 def adjacent (p q : Cell) : Prop :=
   (p.2=q.2 ∧ (p.1+1=q.1 ∨ q.1+1=p.1)) ∨
@@ -31,7 +34,11 @@ def exactMinimum (n k : ℕ) : Prop :=
 theorem cells_eq (n : ℕ) : cells n = M11Geometry.cells n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [cells,M11Geometry.cells,ih] <;> rfl
+  | succ n ih =>
+    change ((cells n) ×ˢ offsets).image refineCell =
+      ((M11Geometry.cells n) ×ˢ M11Geometry.offsets).image M11Geometry.refineCell
+    rw [ih]
+    rfl
 
 theorem dominates_eq (n : ℕ) (D : Finset Cell) :
     dominates n D ↔ M11Geometry.dominates n D := by
@@ -50,3 +57,5 @@ theorem main : ∀ n : ℕ, 2 ≤ n → exactMinimum n (2^(3*n-2)+2) := by
 end OMA.S_oeis_a291775
 
 #print axioms OMA.S_oeis_a291775.main
+
+end

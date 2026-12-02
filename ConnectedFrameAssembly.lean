@@ -1,4 +1,8 @@
-import Generalization
+module
+
+public import Generalization
+
+@[expose] public section
 
 namespace M11ConnectedAssembly
 open M11Geometry M11General
@@ -90,3 +94,5 @@ theorem assembly_lower (n : Nat) (S D X : Finset Cell) (A : Nat→Finset Cell)
 #print axioms remainder_bound
 #print axioms assembly_lower
 end M11ConnectedAssembly
+
+end

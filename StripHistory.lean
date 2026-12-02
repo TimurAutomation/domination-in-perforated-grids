@@ -1,5 +1,9 @@
-import StripAggregate
-import Mathlib.Data.List.Nodup
+module
+
+public import StripAggregate
+public import Mathlib.Data.List.Nodup
+
+@[expose] public section
 
 namespace M11StripHistory
 open M11Strip M11StripRows M11StripDP M11StripTable M11StripEnum M11StripAggregate M11StripEdgeProof
@@ -216,3 +220,5 @@ theorem observe_histories (w : Nat) (ind : Bool) (h : Nat) :
 #print axioms rawRun_histories
 #print axioms observe_histories
 end M11StripHistory
+
+end

@@ -1,4 +1,8 @@
-import Near
+module
+
+public import Near
+
+@[expose] public section
 
 namespace M11RectSpec
 open M11Geometry
@@ -14,3 +18,5 @@ theorem main (H : Finset Cell) (w h : Nat)
   exact M11Near.full_rectangle_exact H w h ⟨hw,hh,bounds,fun x y hx hx' hy hy' _=>full x y hx hx' hy hy'⟩ full
 #print axioms main
 end M11RectSpec
+
+end

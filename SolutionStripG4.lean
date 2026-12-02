@@ -1,6 +1,10 @@
-import StripIndexed4I
+module
 
-namespace M11StripSpec
+public import StripIndexed4I
+
+@[expose] public section
+
+namespace M11StripSpecG4
 open M11Geometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
@@ -20,4 +24,6 @@ theorem main (H : Finset Cell) (h : Nat) (shape : full H 4 h) (hh : 7≤h) :
     exactCount H true (8*h+2) 4608 := by
   exact M11StripIndexed4I.original H h hh shape
 #print axioms main
-end M11StripSpec
+end M11StripSpecG4
+
+end

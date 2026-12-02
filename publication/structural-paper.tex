@@ -1,15 +1,15 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[margin=24mm]{geometry}
+\usepackage[margin=23mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{3em}
 \title{Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)}
 \author{Timur Bakhodirkhodzhaev}
-\date{30 November 2026}
+\date{30 November 2026; revised 3 December 2026}
 \begin{document}
 \maketitle
 
@@ -19,27 +19,50 @@ This work was carried out with the assistance of GPT-6.2, which contributed subs
 We study finite induced lattice graphs obtained by replacing occupied coarse lattice points with disjoint eight-vertex rings of 3-by-3 squares with their centers removed. The finite Sierpinski carpet is a special case. We prove general port-incidence bounds, an exact aspect-ratio dichotomy for full rectangles, and a staircase criterion for framed masks with unique diagonal extrema. We give an exact algorithm for arbitrary masks and construct examples separating ordinary and independent domination. A connected full-frame family of fixed coarse width 11 has an unbounded difference between the two domination numbers. The proof combines structural arguments with exact finite certificates linked to original-graph semantics in Lean. The original OEIS A291775 conjecture is already publicly solved; this paper concerns extensions.
 \end{abstract}
 \section*{1. Definitions and scope}
-For a finite coarse mask $H\subseteq\mathbb Z^2$, let $B=|H|$. Replace each $(a,b)\in H$ by the eight points $(3a+u,3b+v)$, where $u,v\in\{0,1,2\}$ and $(u,v)\ne(1,1)$. Write $G(H)$ for the induced graph on these $8B$ vertices, with adjacency at Manhattan distance one. Coarse blocks are disjoint; adjacent coarse blocks have three fine edges across a common side. This is not a shared-vertex octagon graph or a Sierpinski product with a single inter-copy edge.
+Let \(T=\{0,1,2\}^{2}\setminus\{(1,1)\}\). For a finite set \(H\subseteq\mathbb Z^2\) of coarse cells, set \(B=|H|\) and
+\[
+ V(H)=\{(3a+u,3b+v):(a,b)\in H,\ (u,v)\in T\}.
+\]
+The graph \(G(H)\) has vertex set \(V(H)\), with two distinct vertices adjacent precisely when their Manhattan distance is one. Coordinates increase eastwards and southwards. Each block contains eight vertices; adjacent coarse blocks share no vertices and have three fine edges across their common side.
 
-Let $\gamma(G)$ and $i(G)$ denote ordinary and independent domination numbers. A dominating set meets every closed neighborhood. An independent dominating set additionally contains no adjacent vertices. Write $c_o$ and $c_i$ for the number of minimum sets in each mode, counted as distinct vertex subsets, not symmetry orbits or proof derivations. A port is one of the four side midpoints in a block.
+For a finite graph \(G=(V,E)\), let \(N[v]\) denote the closed neighborhood of \(v\). A set \(D\subseteq V\) dominates \(G\) when \(N[v]\cap D\ne\varnothing\) for every \(v\in V\). It is independent when no two of its vertices are adjacent. Define
+\[
+ \gamma(G)=\min_{D\text{ dominating}}|D|,
+ \qquad i(G)=\min_{D\text{ independent dominating}}|D|.
+\]
+Write \(c_o(G)\), \(c_i(G)\) for the numbers of subsets attaining these respective minima, not symmetry orbits. A port is a side midpoint in a block. A framed mask is a subset of \(R_{w,h}=\{0,\ldots,w-1\}\times\{0,\ldots,h-1\}\) containing its entire boundary; a full rectangle is \(H=R_{w,h}\). Unless otherwise stated, a framed mask has \(w,h\ge3\). A source has neither a west nor a north neighbor in \(H\); a sink has neither an east nor a south neighbor. Let \(s,t\) count sources and sinks, and \(s',t'\) count them after reflecting one coordinate.
 
-A complete frame of dimensions $w,h$ contains every boundary coarse cell of $[0,w-1]\times[0,h-1]$ and no outside cells. Unless stated otherwise, $w,h\geq3$. A full rectangle contains all $wh$ cells. In the positive diagonal orientation, s and t count blocks lacking both predecessors (west,north) and both successors (east,south), respectively. Reflecting one coordinate gives the other orientation with counts s',t'.
-
-For the original carpet at level $k\geq2$, the coarse mask is the level-(k-1) carpet, and $\gamma=i=2\cdot8^{k-1}+2$. At k=1 the graph is C8 and its minimum is 3. The known original result serves as a baseline, not a new priority claim.
+The original carpet at level \(k\ge2\) has \(\gamma=i=2\cdot8^{k-1}+2\); the level-one graph is the eight-cycle \(C_8\), of minimum size \(3\). This already solved special case is a baseline, not a new priority claim.
 
 \section*{2. Proof methods}
 The initial finite optimizations suggested a simple diagonal construction but did not prove an infinite theorem. A fractional relaxation at larger carpet levels was too weak, and solver timeouts did not establish infeasibility. The decisive step was to count incidences between selected vertices and ports rather than enumerate all dominating sets.
 
-For every dominating set D contained in G(H), let P denote the set of its graph's ports. Define the defect $A=\sum_{q\in D}(2-|N[q]\cap P|)$ and the surplus $E=\sum_{p\in P}(|N[p]\cap D|-1)$. Equivalently, A counts selected side-midpoints whose opposing port is absent from the graph (not merely absent from D). Every selected vertex covers two ports except for selected exposed side-midpoints, which cover one. Thus
-
+Let \(\mathcal P\) be the set of all \(4B\) ports. For a dominating set \(D\), define
 \[
-2|D|-4B=A+E.
+ a(D)=\sum_{q\in D}(2-|N[q]\cap\mathcal P|),\quad
+ e(D)=\sum_{p\in\mathcal P}(|N[p]\cap D|-1).
 \]
-Both terms are nonnegative. Four outer sides of a complete frame each require a defect or surplus witness. A deficiency can pay for two sides only at an extreme corner, whereas a surplus can pay for at most one. A tight budget $|D|\leq2B+1$ therefore forces exactly two deficiencies at opposite corners and no port surplus.
+Every corner covers two ports. A selected midpoint covers itself and its facing midpoint in the neighboring block, if that block exists. Thus \(a(D)\) counts selected exposed midpoints, not midpoints whose facing vertex merely happens to be unselected. Both terms are nonnegative. Double-counting selected-vertex/port incidences gives
+\[
+ 2|D|-4B=a(D)+e(D).
+\]
+In particular \(|D|\ge2B\).
 
-In that regime the four port equations of each block imply balance: the two opposite north/south face bits sum to the same value as east/west. Three active sides of a complete coarse square are impossible because four excluded fine corners would require four selected ports but only three are available. Propagating these constraints forces a staircase. This yields lower bounds and explicit independent witnesses. Tests exposed that raw staircase existence alone is insufficient on masks with extra extrema; the restricted criterion and an explicit leaf obstruction replaced that overly broad conjecture.
+For a complete frame the following boundary argument strengthens the bound. On the top side, if there is neither an exposed selected port (including the perpendicular ports at the two extreme corners) nor a port covered at least twice in the top-side seam strip, each top block has exactly one selected top corner. The first block must select its left corner and the last its right corner. At a left-to-right change, neither facing corner at the seam is selected, so both facing midpoints immediately below must be selected. This covers a port twice, a contradiction. Reflect or transpose for the other three sides. A selected exposed midpoint witnesses at most two sides, and two only at an extreme corner. The four surplus-support sets are disjoint (top and bottom seam strips at fine rows \(1,3h-2\), with columns \(2,\ldots,3w-3\) not congruent to \(1\) modulo three; the left and right strips are their transposes, with the corresponding exterior midpoints). Hence \(4\le 2a(D)+e(D)\). The defect sum is even, giving \(|D|\ge2B+1\). If equality holds, \(a(D)=2\) and \(e(D)=0\), and the two exposed midpoints lie at opposite extreme corners.
 
-For counts outside the tight-budget regime, we used exact row-frontier transfer. A state retains the last selected row and its undominated vertices; all earlier rows are already covered. The next selection must cover the pending vertices and respect occupancy, plus independence when requested. The state stores the smallest cost and the number of prefixes with that cost. On equal cost, counts are added rather than discarded. Each selected subset corresponds to exactly one legal row sequence with empty final pending mask. Consequently the method computes both the minimum and its multiplicity.
+To describe the resulting rigidity, write \(z_N,z_E,z_S,z_W\) for the selection totals on a port and its facing port, with an absent endpoint contributing zero. In the tight case each port is dominated exactly once, so each \(z\) is a bit. Summing the four port equations in opposite pairs yields
+\[
+ z_N+z_S=z_E+z_W.
+\]
+A complete coarse square cannot have exactly three active shared faces: its four excluded fine corners would require four selected ports but only three are available. These constraints propagate the forced boundary stubs into an alternating staircase. The precise hypotheses and switch interval appear in Section 3.
+
+For the occupied fine row \(U_r\subseteq\{0,\ldots,3w-1\}\), let \(S_r\subseteq U_r\) be the chosen columns. Put \(S_{-1}=P_{-1}=\varnothing\), and let \(P_r\) contain columns still undominated after selecting through row \(r\). A transition from \((S_{r-1},P_{r-1})\) chooses \(S_r\) with \(P_{r-1}\subseteq S_r\) and
+\[
+ P_r=U_r\setminus(S_{r-1}\cup S_r\cup(S_r-1)\cup(S_r+1)).
+\]
+Here \(S\pm1=\{x\pm1:x\in S\}\). In independent mode also require \(S_r\cap(S_r+1)=\varnothing\) and \(S_r\cap S_{r-1}=\varnothing\). Pending columns must exist in the following occupied row; at the last row require \(P_r=\varnothing\).
+
+A state stores the least prefix cardinality and the number of prefixes of that cardinality. A legal transition adds \(|S_r|\) to the cost; on ties sum the multiplicities. More expensive prefixes with the same state cannot improve any continuation. Every selected vertex subset determines one row sequence, and the pending-row condition is equivalent to domination. Thus terminal minimization and summation count exactly the optimum subsets, without counting one subset twice.
 
 For finite separation examples, we combined direct original-graph witnesses, integer optimization, a port-budget SAT encoding with independently checked RUP refutations, and exact min-sum decision-diagram elimination. The formal elimination certificate proves local factor identities and accounts for every original factor exactly once; its semantic bridge proves the lower bound for actual selected vertex sets. Solver success alone is not used as a proof of an advertised infinite statement.
 
@@ -47,21 +70,21 @@ The formal proof follows the mathematical structure: geometric residue lemmas, p
 
 \section*{3. Structural classification}
 \subsection*{General bounds and exact framed families}
-For every finite H,
+\textbf{Theorem 1 (general bounds).} For every finite \(H\),
 
 \[
 2B\leq\gamma(G(H))\leq i(G(H))\leq 2B+\min(s+t,s'+t').
 \]
 The lower bound follows because there are 4B ports and every selected vertex covers at most two of them. For the upper bound select the two diagonal corners (0,2),(2,0) per block. Add (0,0) at each source and (2,2) at each sink in that orientation. The only initially uncovered corners are precisely those lacking the corresponding predecessor or successor. Added corners have no selected neighbor, so the cover is independent. Reflection gives the second upper bound.
 
-For a complete frame, $\gamma\geq 2B+1$. If both pairs of opposite extreme corners contain a blocked corner (the inward diagonal block is missing), $\gamma\geq 2B+2$. Indeed the tight budget forces opposite corner deficiencies; at a blocked corner, the adjacent block's port-balance equation cannot hold with the required zero side bits. When min(s+t,s'+t')=2, the independent construction matches the lower bound, giving $\gamma=i=2B+2$.
+\textbf{Theorem 2 (framed bounds).} For a complete frame, \(\gamma\ge2B+1\). If both pairs of opposite extreme corners contain a blocked corner (the inward diagonal block is missing), $\gamma\geq 2B+2$. Normalize a deficient blocked corner to the origin with its west port selected. Then \(z_W=1,z_N=0\) forces \(z_S=1,z_E=0\). In the block immediately below, \(z_N=1\) while both west and east faces have absent neighbors. Selecting a port on either would create a third exposed selected midpoint, so \(z_W=z_E=0\), contradicting balance. When min(s+t,s'+t')=2, the independent construction matches the lower bound, giving $\gamma=i=2B+2$.
 
-Example: odd-by-odd frames of dimensions 2r+1 and 2s+1, $r,s\geq2$, with a subset of odd-odd interior cells deleted including the two specified adjacent-corner blockers, give a nonrecursive family of exact masks. The $2^{rs-2}$ mask count is an elementary combinatorial corollary (not a separately advertised kernel-count theorem). On a 5-by-5 mask deleting all four odd-odd cells the optimum is 44; deleting only the two top blockers gives 48.
+Example: odd-by-odd frames of dimensions 2r+1 and 2s+1, $r,s\geq2$, with a subset of odd-odd interior cells deleted including \((1,1)\) and \((w-2,1)\), give a nonrecursive family of exact masks. The $2^{rs-2}$ mask count is an elementary combinatorial corollary (not a separately advertised kernel-count theorem). On a 5-by-5 mask deleting all four odd-odd cells the optimum is 44; deleting only the two top blockers gives 48.
 
 The exact framed theorem, with its explicit hypotheses, is formalized in \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/SolutionGeneral.lean}{the accompanying proof}.
 
 \subsection*{All full rectangles}
-For all full coarse rectangles $w,h\geq3$,
+\textbf{Theorem 3 (rectangles).} For all full coarse rectangles \(w,h\ge3\),
 
 \[
 \gamma=i=\begin{cases}2wh+1,& |w-h|\leq 1,\\2wh+2,&\text{otherwise}.\end{cases}
@@ -73,9 +96,26 @@ Examples: $3\times3\mapsto19$, $3\times4\mapsto25$, $3\times5\mapsto32$, $4\time
 The complete rectangle proof is available in the accompanying research repository.
 
 \subsection*{Exact framed-mask recognition with unique extrema}
-Suppose a complete frame has exactly one source and one sink in each diagonal orientation. The minimum is either 2B+1 or 2B+2, and ordinary and independent minima coincide. The smaller value occurs if and only if one of the four normalized staircase orientations is admissible.
+\textbf{Theorem 4 (staircase criterion).} Suppose a complete frame has exactly one source and one sink in each diagonal orientation. The minimum is either 2B+1 or 2B+2, and ordinary and independent minima coincide. The smaller value occurs if and only if one of the four normalized staircase orientations is admissible.
 
-In an admissible orientation h=w or h=w+1, and all alternating path cells A\_j=(j,j), B\_j=(j,j+1) must exist. Number the consecutive path blocks 0,...,L-1. Exactly one switching block selects two active ports, while each other path block selects one. A missing before-support forces the switch index k to be at least that block's index; a missing after-support forces k to be at most that index. Thus an integer k exists precisely when the maximum lower requirement is no larger than the minimum upper requirement. The converse construction retains diagonal corners off the path and chooses the incoming/outgoing port pattern on the path; unique extrema guarantee all remaining off-path corners are covered. It is independent. If all orientations fail, the matching +2 upper and lower bounds apply.
+Test the identity, reflection of one coordinate, transposition, and their composition (with coordinates renormalized into the bounding rectangle). In each orientation require \(h=w\) or \(h=w+1\). Put \(L=w+h-1\), and let \(P_{2j}=(j,j)\), \(P_{2j+1}=(j,j+1)\), for indices in \(0,\ldots,L-1\). Every \(P_\ell\) must belong to \(H\). Define its before and after supports by
+\[
+\begin{array}{c|cc}
+ & b_\ell & a_\ell\\ \hline
+ P_{2j}   & (j,j-1)&(j+1,j)\\
+ P_{2j+1} & (j-1,j+1)&(j,j+2)
+\end{array}
+\]
+and
+\[
+ \ell_-=\max(\{0\}\cup\{\ell:0\le\ell<L,\ b_\ell\notin H\}),\quad
+ \ell_+=\min(\{L-1\}\cup\{\ell:0\le\ell<L,\ a_\ell\notin H\}).
+\]
+The orientation succeeds precisely when \(\ell_-\le\ell_+\).
+
+For necessity, normalize the selected top corner port to the west port of \(P_0\). The balance and three-active-face obstruction force west/south active on even blocks and north/east active on odd blocks, successively along the staircase. Absent blocks have no active incident face because the two exterior defects have already been spent. Each internal path edge has exactly one selected endpoint; each path block must select at least one of its two active ports. Thus there is exactly one block \(P_k\) selecting both, with incoming ports selected for indices \(\ell\le k\) and outgoing ports for \(\ell\ge k\). Missing before support requires the incoming choice; missing after support requires the outgoing choice. This gives the two inequalities defining the interval.
+
+Conversely choose any \(k\in[\ell_-,\ell_+]\). Select northeast and southwest corners in every off-path block, the northeast corner in even path blocks and the southwest corner in odd path blocks. Add the prescribed incoming/outgoing ports on the path. On each path block the local choices cover the corners except those requiring a neighboring path port or the specified support; the switch conditions provide that support. Off the path, the unique source and sink condition ensures every other northwest or southeast corner has a predecessor or successor. Removing a baseline corner on a path block can affect only another path block, so off-path coverage is preserved. Across a path seam only one midpoint is selected, off-path diagonal corners are independent, and the retained corner in each path block is opposite its active ports. There are two selected vertices per block except three at \(P_k\). Undo the coordinate transformation. If every orientation fails, necessity rules out \(2B+1\) and the diagonal construction gives an independent cover of size \(2B+2\).
 
 Testing the four orientations takes O(B) expected hash-set operations on valid input, not a worst-case bit-complexity claim. Enumerating all witnesses has additional output cost. The full-rectangle theorem is a special case.
 
@@ -83,36 +123,48 @@ The complete framed-mask proof is available in the accompanying research reposit
 
 \section*{4. Arbitrary masks, counterexamples and unbounded separation}
 \subsection*{Beyond unique extrema}
-In a complete frame, a good orientation (one source and one sink) with a feasible raw threshold implies $\gamma=i=2B+1$. If all four raw thresholds fail and at least one good orientation exists, $\gamma=i=2B+2$. An interior block missing its north, west and east neighbors prohibits the tight budget. These results extend the framed-mask recognition theorem without claiming a complete structural formula for arbitrary holes. The raw criterion without its hypotheses fails: the 9x9 mask excluding (6,1),(5,2),(7,2) has B=78 and gamma=i=159; its exact finite RUP lower and original independent witness are computer-certified, not a separate pure Lean theorem. The general port-budget reduction and exact replay are described in arbitrary masks and unbounded separation.
+In a complete frame, a good orientation (one source and one sink) with a feasible raw threshold implies $\gamma=i=2B+1$. If all four raw thresholds fail and at least one good orientation exists, $\gamma=i=2B+2$. An interior block missing its north, west and east neighbors prohibits the tight budget. These results extend the framed-mask recognition theorem without claiming a complete structural formula for arbitrary holes. The raw criterion without its hypotheses fails: the 9x9 mask excluding (6,1),(5,2),(7,2) has B=78 and gamma=i=159; its exact finite RUP lower and original independent witness are computer-certified, not a separate pure Lean theorem. The finite refutation is checked independently of the SAT solver.
 
 \subsection*{Exact finite algorithm}
-For every finite coarse mask in a nonnegative w-by-h box with $h>0$, the executable row transfer returns a pair (k,c), where k is the exact minimum and c is the number of minimizing original-graph subsets, for ordinary or independent mode. No frame or connectivity assumption is required. The semantic theorem proves witness existence, a lower bound against all feasible sets, and exact cardinality of the optimum family. This is an exact algorithm, not a universal closed-form expression or a polynomial-time claim for varying width.
+\textbf{Theorem 5 (exact transfer).} For every finite coarse mask in a nonnegative \(w\)-by-\(h\) box with \(h>0\), the executable row transfer returns a pair (k,c), where k is the exact minimum and c is the number of minimizing original-graph subsets, for ordinary or independent mode. No frame or connectivity assumption is required. The semantic theorem proves witness existence, a lower bound against all feasible sets, and exact cardinality of the optimum family. This is an exact algorithm, not a universal closed-form expression or a polynomial-time claim for varying width.
 
 The algorithm and its original-graph semantics are verified in \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/SolutionMaskTransfer.lean}{the formal proof}.
 
 \subsection*{An eight-block separation}
-Let H be the eight coarse points \{(0,0),(0,1),(1,1),(1,2),(2,0),(2,1),(2,2),(3,1)\}. Its induced graph has 64 vertices. Exactly
+Let H be the eight coarse points \{(0,0),(0,1),(1,1),(1,2),(2,0),(2,1),(2,2),(3,1)\}. Its induced graph has 64 vertices. Figure~1 displays the exact mask, not a selected dominating set.
+\begin{figure}[htbp]\centering
+\setlength{\unitlength}{1mm}\begin{picture}(48,36)
+\put(0,24){\framebox(11.5,11.5){\(0,0\)}}
+\put(0,12){\framebox(11.5,11.5){\(0,1\)}}
+\put(12,12){\framebox(11.5,11.5){\(1,1\)}}
+\put(12,0){\framebox(11.5,11.5){\(1,2\)}}
+\put(24,24){\framebox(11.5,11.5){\(2,0\)}}
+\put(24,12){\framebox(11.5,11.5){\(2,1\)}}
+\put(24,0){\framebox(11.5,11.5){\(2,2\)}}
+\put(36,12){\framebox(11.5,11.5){\(3,1\)}}
+\end{picture}\caption{The exact eight-block separation mask, with coarse coordinates. Each square represents eight fine vertices; blanks are absent blocks.}\end{figure}
+Exactly
 
 \[
 \gamma=19,\quad c_o=147;\qquad i=20,\quad c_i=3834.
 \]
 The formal exact transfer computes the two optimum pairs; the graph bridge excludes any smaller feasible set. A disjoint union of n separated translated copies has gamma=19n and i=20n, by component additivity. This latter consequence is routine once the finite example is established.
 
-Sources: MaskGap, MaskGapOrdinary, MaskComponents, MaskGapFamily. Targets: ChallengeMaskGapCount and ChallengeMaskFamily.
+The formal statements are \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/ChallengeMaskGapCount.lean}{the finite separation and counts} and \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/ChallengeMaskFamily.lean}{the repeated-copy family}.
 
-The supplementary finite census examined all 533 free connected polyominoes through eight cells (up to translation, rotation and reflection): none through seven exhibited a gap; three eight-cell shapes did. This minimality statement is based on exact finite enumeration and independent replays, not a separately formalized exhaustive enumeration theorem. See Sections 4 and 5.
+The supplementary finite census examined all 533 free connected polyominoes through eight cells (up to translation, rotation and reflection): none through seven exhibited a gap; three eight-cell shapes did. This minimality statement is based on exact finite enumeration and independent replays, not a separately formalized exhaustive enumeration theorem.
 
 \subsection*{Separation with a complete frame}
 Let M be the complete coarse 7x8 perimeter plus nine cells \{(1,2), (2,2), (2,4), (3,2), (3,3), (3,4), (3,5), (4,3), (4,4)\}. This connected mask has 35 blocks and 280 fine vertices. Exactly $\gamma=74$ and $i=75$.
 
 Explicit dominating witnesses establish the upper bounds; formal decision-diagram elimination establishes the lower bounds. The semantic certificate uses costs, domination clauses and (for independent mode) adjacency exclusions on original vertices. The local identities are composed with exact one-use factor accounting. Independent RUP/LRAT and direct optimization give additional finite checks, not substitutes for the formal proof.
 
-Lean: FrameGapExact, FrameGapWitnessChunked, DecisionElimGraph, DecisionElimRel and generated proof modules. Exact target: ChallengeFrameGap.
+The lower bound and witnesses are linked to \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/ChallengeFrameGap.lean}{the independent framed-separation statement}.
 
 \subsection*{Connected fixed-width family with unbounded gap}
-For $n\geq1$, use the complete frame of [0,10] x [0,10n+1]. Place the copy M\_j=M+(2,2+10j) for j=0,...,n-1 and add connector (1,3+10j). The resulting mask $H_n$ is connected, has width 11 and height 10n+2, and contains 56n+22 blocks. Each module has exactly one coarse adjacency to its exterior, across the west face of its block (0,1).
+\textbf{Theorem 6 (unbounded gap at fixed width).} For \(n\ge1\), use the complete frame of [0,10] x [0,10n+1]. Place the copy M\_j=M+(2,2+10j) for j=0,...,n-1 and add connector (1,3+10j). The resulting coarse mask \(H_n\) is connected, has width \(11\), height \(10n+2\), and \(56n+22\) blocks. Its fine graph has width \(33\) and height \(3(10n+2)\). Each module has exactly one coarse adjacency to its exterior, across the west face of its block (0,1).
 
-A finite interface lemma states that any independent subset of M dominating every vertex except possibly R=\{(0,3),(0,4),(0,5)\} must have size at least 75. This allows arbitrary external assistance on the interface. An ordinary cover of size 74 containing (0,5) exists. Both facts have original-graph Lean proofs.
+A finite interface lemma states that any independent subset \(D\subseteq V(M)\) dominating every fine vertex of \(G(M)\) except possibly R=\{(0,3),(0,4),(0,5)\} must have size at least 75. This allows arbitrary external assistance on the interface. An ordinary cover of size 74 containing (0,5) exists. Both facts have original-graph Lean proofs.
 
 For the ordinary upper bound, choose two diagonal corners per frame block and two extreme exceptions; place the 74-vertex witness in every module and two diagonal corners in every connector. The two remaining connector corners are covered by the frame and the module. The count is
 
@@ -134,13 +186,13 @@ For every complete-frame 3-by-h mask with $h\geq3$, both diagonal orientations h
 All 16 framed 4x4 masks and all 64 framed 4x5 masks are connected and have exact minima recorded. Of the 512 framed 5x5 masks, 496 are connected; the other 16 consist of a frame component and an isolated central C8. The only possible disconnected coarse cell is (2,2), with all four axial neighbors deleted. Removing it gives one of the classified connected masks; additivity supplies the extra minimum 3 for both modes. These results concern exact minimum sizes, not complete optimum-count enumeration. The recorded finite certificates and analytic deductions are separate from the independently exported theorem targets.
 
 \section*{5. Formal verification}
-The main structural theorem targets are checked by Lean 4.36.0, NanoDa and the exported default kernel, using \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{the pinned mathlib revision}. The final connected-family theorem passed a complete Comparator invocation. Its independent challenge and solution are \nolinkurl{ChallengeConnectedFrame.lean} and SolutionConnectedFrame.lean. Allowed axioms are propext, Classical.choice and Quot.sound. Wrong-statement and admitted-proof rejection tests are recorded where performed. The source and certificates are prepared as a separate reproducibility package; the fresh source rebuild is a separate exercise. The formal proofs are available in the \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{public research repository}. No independent human peer review is claimed.
+The main structural theorem targets are checked by Lean 4.36.0, NanoDa and the exported default kernel, using \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{the pinned mathlib revision}. The final connected-family theorem passed a complete Comparator invocation. Its independent challenge and solution are \nolinkurl{ChallengeConnectedFrame.lean} and SolutionConnectedFrame.lean. Allowed axioms are propext, Classical.choice and Quot.sound. Wrong-statement and admitted-proof rejection tests are recorded where performed. The 386-source clean reproduction completed. On 2 December 2026 a distinct unified module port of the 17 main formal targets was accepted by integrated Comparator, Con-Leche, Con-Ron and Lean4Lean on the frozen port export. The inner Comparator process returned success after both kernels accepted; an outer receipt-read error did not change that verdict. This does not identify the port export with the older published release bytes. The formal proofs are available in the \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{public research repository}. No independent human peer review is claimed.
 \section*{6. Related work, novelty and limitations}
 Allan Bickle's OEIS A291775 conjecture (2024) and independent diagonal construction are the starting point: \url{https://oeis.org/A291775}. The original exact theorem has already been publicly solved. See Is It Solved? IIS:2611.00403, submitted 2026-11-29, \url{https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph}, and Left to Solve merged PR \url{https://github.com/lefttosolve2/open-math-agents/pull/77207}. Its port-incidence and corner-hole reasoning closely overlaps the original foundation. No first-solution or exclusive-priority claim is made for that theorem.
 
 Relevant comparison literature includes domination of ordinary unperforated grids (Goncalves et al., \href{https://doi.org/10.1137/11082574}{DOI 10.1137/11082574}), independent domination of grids (Crevals and Ostergard, \href{https://doi.org/10.1016/j.disc.2015.02.015}{DOI 10.1016/j.disc.2015.02.015}), Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, JIS 27 (2024), \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html}{article 24.7.6}, and octagonal chains/grids with shared vertices (Mihajlov Carevic, \href{https://doi.org/10.3842/umzh.v76i12.7995}{DOI 10.3842/umzh.v76i12.7995}). Those geometries or objectives differ. Transfer matrices, SAT certificates, component additivity and decision diagrams are established methods, not inventions of this research.
 
-The bounded source review found no exact match for several extension statements, but not all relevant full texts were accessible; priority is unresolved. The main candidate contributions are the exact rectangular/staircase characterization and separation on connected full-frame fixed-width graphs. No claim is made of a universal closed form for arbitrary masks.
+The literature comparison was refreshed on 3 December 2026. Hung and coauthors, \href{https://doi.org/10.3390/a15110402}{Domination and Independent Domination in Extended Supergrid Graphs} (2022), study general grid-related graph classes and complexity, rather than the centre-deleted block family considered here. The \href{https://mathworld.wolfram.com/PerforatedBlockGridGraph.html}{MathWorld entry on perforated block grids} describes this preprint and is not independent proof or peer review. The bounded source review found no earlier exact match for the scoped extensions; unavailable and unindexed literature prevent a global priority claim. The main candidate contributions are the exact rectangular/staircase characterization and separation on connected full-frame fixed-width graphs. No claim is made of a universal closed form for arbitrary masks.
 
 \section*{7. Conclusion}
 Ordinary and independent domination agree on several structured classes but not on arbitrary masks, even for connected graphs with a complete exterior frame and fixed width. The structural proofs and finite certificates establish this distinction without claiming priority for the known original carpet formula.

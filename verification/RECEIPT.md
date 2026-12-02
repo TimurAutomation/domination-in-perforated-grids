@@ -1,3 +1,0 @@
-# Receipt index
-
-The checked mathematical targets are listed in build-order.json and the Comparator configurations. Logs are retained by target. Original: positive-check.log; A: general-check.log and frontier-check.log; B: rect-check.log; C: mask-check.log; D: count-check.log; E: strip-e-check.log and strip-e-default-replay.log; F: residual, mask-transfer, mask-gap, f-remaining, frame-gap and connected-frame check logs; G: strip-g and strip-g4; H: king-check.log. Negative logs record rejection of deliberately wrong statements or inadmissible proofs. The original export manifests record historical bytes. See [verification record](../publication/VERIFICATION.md).

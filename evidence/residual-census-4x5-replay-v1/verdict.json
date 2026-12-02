@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T09:09:16.919705+00:00",
-  "disposition": "KEEP",
-  "reason": "Complete residual orbit coverage and 4547 independently checked RUP additions plus original witnesses; 8 new exact cases",
-  "next": "Exact 5x5 residual census; no universal inference",
-  "result_sha256": "3837ecefbf83d4396b6135f9ef5a439e5a1b48b9a15a25f569e178b1fb2c70d1"
-}

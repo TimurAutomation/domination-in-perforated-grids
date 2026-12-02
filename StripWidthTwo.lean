@@ -1,4 +1,8 @@
-import StripAggregate
+module
+
+public import StripAggregate
+
+@[expose] public section
 
 namespace M11StripWidthTwo
 open M11StripEnum M11StripPlain
@@ -28,3 +32,5 @@ theorem wrong : observe (run 2 true 5)≠some (2,129) := by
 #print axioms explicit_paths
 #print axioms wrong
 end M11StripWidthTwo
+
+end

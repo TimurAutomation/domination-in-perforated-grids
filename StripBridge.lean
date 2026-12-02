@@ -1,5 +1,9 @@
-import StripDP
-import Mathlib.Data.Finset.Sigma
+module
+
+public import StripDP
+public import Mathlib.Data.Finset.Sigma
+
+@[expose] public section
 
 namespace M11StripBridge
 open M11Geometry M11General M11StripDP M11Strip M11StripRows
@@ -165,3 +169,5 @@ theorem decode_injective (n : Nat) : Function.Injective (decode n) := by
 #print axioms decode_encode
 #print axioms decode_injective
 end M11StripBridge
+
+end

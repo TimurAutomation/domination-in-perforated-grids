@@ -1,5 +1,9 @@
-import StripIndexed4IData17
-import StripIndexed4IData18
+module
+
+public import StripIndexed4IData17
+public import StripIndexed4IData18
+
+@[expose] public section
 
 namespace M11StripIndexed4I
 open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
@@ -166,3 +170,5 @@ theorem step17 (q:M11StripRows.Key) : get (step 12 4095 4095 true 8 s17) q=get s
   exact h.symm
 #print axioms step17
 end M11StripIndexed4I
+
+end

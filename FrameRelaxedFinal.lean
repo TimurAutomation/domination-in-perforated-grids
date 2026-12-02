@@ -1,4 +1,9 @@
-import FrameRelaxedBatch7
+module
+
+public import FrameRelaxedBatch7
+
+@[expose] public section
+
 namespace M11FrameADDR
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -33,3 +38,5 @@ theorem lower : ∀ D : Finset Cell,D⊆block H → dominatesExcept H D R →
   relaxed_lower vs H R true nd graphEq cs valid g280 75 numeric accounting
 #print axioms lower
 end M11FrameADDR
+
+end

@@ -1,4 +1,8 @@
-import MaskGap
+module
+
+public import MaskGap
+
+@[expose] public section
 
 namespace M11GapSpec
 open M11Geometry
@@ -15,3 +19,5 @@ theorem main :
   exact M11MaskGap.strictGap
 #print axioms main
 end M11GapSpec
+
+end

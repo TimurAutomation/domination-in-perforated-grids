@@ -1,6 +1,10 @@
-import StripFinal
-import StripIndexed
-import Mathlib.Data.Finset.Max
+module
+
+public import StripFinal
+public import StripIndexed
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 namespace M11MaskTransfer
 open M11Geometry M11General M11Strip M11StripRows M11StripDP M11StripBridge M11StripTrace M11StripBits M11StripHistory M11StripIndex M11StripEdgeProof M11StripTable M11StripEnum M11StripAggregate M11StripGraph M11StripInverse M11StripFinal M11StripIndexed M11StripTrie
@@ -746,3 +750,5 @@ theorem maskExact (H : Finset Cell) (w h : Nat) (hh:0<h)
 #print axioms maskExact
 
 end M11MaskTransfer
+
+end

@@ -1,6 +1,10 @@
-build/
 .lake/
-__pycache__/
 *.olean
 *.ilean
+*.ir
+*.c
+*.log
+*.aux
+*.xdv
+*.toc
 *.ndjson

@@ -1,5 +1,209 @@
-import StripFinal
-import StripIndexed
+module
+
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Image
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Powerset
+
+/-! Independent specification of the exact row-transfer algorithm for arbitrary finite perforated masks. Algorithm definitions are extracted verbatim from the frozen proof library. -/
+
+@[expose] public section
+
+namespace M11Geometry
+
+/-- Integer lattice coordinates. -/
+abbrev Cell := Int × Int
+
+/-- The eight cells of a 3 by 3 block with its centre removed. -/
+def offsets : Finset Cell :=
+  {(0,0),(1,0),(2,0),(2,1),(2,2),(1,2),(0,2),(0,1)}
+
+/-- Embed one offset in its coarse block. -/
+def refineCell (p : Cell × Cell) : Cell :=
+  (3*p.1.1+p.2.1,3*p.1.2+p.2.2)
+
+/-- Ordinary nearest-neighbour adjacency, equivalently Manhattan distance one. -/
+def adjacent (p q : Cell) : Prop :=
+  (p.2=q.2 ∧ (p.1+1=q.1 ∨ q.1+1=p.1)) ∨
+  (p.1=q.1 ∧ (p.2+1=q.2 ∨ q.2+1=p.2))
+
+/-- A set of vertices containing no adjacent pair. -/
+def independent (D : Finset Cell) : Prop :=
+  ∀ p ∈ D, ∀ q ∈ D, ¬ adjacent p q
+
+/-- Membership in the closed neighbourhood of the second vertex. -/
+def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
+
+end M11Geometry
+
+namespace M11Strip
+
+/-- A minimum cost and its number of attaining choices, or no feasible choice. -/
+abbrev Score := Option (Int × Nat)
+
+/-- Combine two independent collections by keeping the smaller cost and adding multiplicities on a tie. -/
+def merge (a b : Score) : Score :=
+  match a,b with
+  | none,b => b
+  | a,none => a
+  | some (x,n),some (y,m) =>
+    if x<y then some (x,n) else if y<x then some (y,m) else some (x,n+m)
+
+end M11Strip
+
+namespace M11StripRows
+
+/-- State: previous selected row and vertices that still require coverage. -/
+abbrev Key := Nat × Nat
+
+/-- The cost and number of attaining choices for one state. -/
+abbrev Val := Int × Nat
+
+/-- Count selected columns in the width-bit row mask. -/
+def countBits (width mask : Nat) : Nat :=
+  (List.range width).foldl (fun n x => n + (if mask.testBit x then 1 else 0)) 0
+
+end M11StripRows
+
+namespace M11StripTable
+open M11StripRows
+
+/-- A dynamic-programming state paired with its minimum cost and count. -/
+abbrev Entry := Key × Val
+
+end M11StripTable
+
+namespace M11StripDP
+open M11Strip M11Geometry
+
+/-- Aggregate a list of candidate scores using exact min/count merge. -/
+def mergeAll : List Score → Score
+  | [] => none
+  | a::as => merge a (mergeAll as)
+
+/-- The set of horizontal coordinates of vertices on the specified row. -/
+def rowOf (D : Finset Cell) (y : Int) : Finset Int :=
+  (D.filter (fun p=>p.2=y)).image Prod.fst
+
+end M11StripDP
+
+namespace M11StripBits
+
+/-- Vertices of this row not covered by the current or previous selected row, including horizontal neighbours. -/
+def unmetMask (row prev cur : Nat) : Nat :=
+  row ^^^ (row &&& (cur ||| (cur<<<1) ||| (cur>>>1) ||| prev))
+
+end M11StripBits
+
+namespace M11StripEnum
+open M11Strip M11StripRows M11StripTable M11StripDP
+
+/-- Sparse list of state entries. -/
+abbrev Plain := List Entry
+
+/-- Insert or merge an entry with an identical state key. -/
+def add (t : Plain) (a : Entry) : Plain :=
+  match t with
+  | [] => [a]
+  | b::bs => if a.1=b.1 then
+      match merge (some b.2) (some a.2) with
+      | some v => (b.1,v)::bs
+      | none => b::bs
+    else b::add bs a
+
+/-- Initial empty row state of cost zero and one choice. -/
+def start : Plain := [((0,0),(0,1))]
+
+/-- Merge the terminal scores with no remaining coverage obligation. -/
+def observe (t : Plain) : Score :=
+  mergeAll (t.map (fun (k,v)=>if k.2=0 then some v else none))
+
+end M11StripEnum
+
+namespace M11StripTrie
+open M11StripRows M11StripTable M11StripEnum
+
+/-- Binary trie for collecting entries by their encoded state. -/
+inductive Trie where
+  | empty
+  | leaf (xs : Plain)
+  | fork (left right : Trie)
+  deriving Inhabited
+
+/-- Read the sparse entries from the trie. -/
+def flatten : Trie → Plain
+  | .empty => []
+  | .leaf xs => xs
+  | .fork l r => flatten l ++ flatten r
+
+/-- Insert an entry through the bits of its state code, merging equal keys at the leaf. -/
+def insert : Nat → Nat → Trie → Entry → Trie
+  | 0, _, t, a => .leaf (add (flatten t) a)
+  | n+1, code, t, a =>
+    let (l,r) := match t with
+      | .fork l r => (l,r)
+      | _ => (t,.empty)
+    if code%2=0 then .fork (insert n (code/2) l a) r
+    else .fork l (insert n (code/2) r a)
+
+/-- Encode the pair of row masks as one natural number. -/
+def code (W : Nat) (k : Key) : Nat := k.1+2^W*k.2
+
+/-- Insert one state using a fixed twice-width bit depth. -/
+def pushTrie (W : Nat) (t : Trie) (a : Entry) : Trie :=
+  insert (2*W) (code W a.1) t a
+
+/-- Group candidate entries by state using the binary trie. -/
+def pack (W : Nat) (xs : Plain) : Plain :=
+  flatten (xs.foldl (pushTrie W) .empty)
+
+end M11StripTrie
+
+namespace M11StripHistory
+
+/-- One row transition: width, current and next row masks, independence flag and cost normalization. -/
+structure Phase where
+  width : Nat
+  row : Nat
+  next : Nat
+  ind : Bool
+  norm : Int
+  deriving DecidableEq
+
+end M11StripHistory
+
+namespace M11StripPrecompute
+open M11StripRows M11StripTable M11StripEnum M11StripTrie
+
+/-- A row selection lies inside available vertices and, when requested, has no horizontal adjacent pair. -/
+def allowed (row : Nat) (ind : Bool) (cur : Nat) : Bool :=
+  cur &&& row == cur && (!ind || cur &&& (cur <<< 1) == 0)
+
+/-- Enumerate allowed selections with their cardinalities. -/
+def opts (W row : Nat) (ind : Bool) : List (Nat × Nat) :=
+  ((List.range (2^W)).filter (allowed row ind)).map (fun c=>(c,countBits W c))
+
+/-- Check inherited coverage and independence, then produce next state and cost. -/
+def edgeOpt (row next : Nat) (ind : Bool) (norm : Int) (p : Key) (o : Nat × Nat) : Option (Key × Int) :=
+  let cur:=o.1
+  if p.2 &&& cur == p.2 && (!ind || p.1 &&& cur == 0) then
+    let u:=M11StripBits.unmetMask row p.1 cur
+    if u &&& next == u then some ((cur,u),(o.2:Int)-norm) else none
+  else none
+
+/-- Enumerate contributions from one current entry across allowed row selections. -/
+def optContribution (row next : Nat) (ind : Bool) (norm : Int) (options : List (Nat × Nat)) (a : Entry) : Plain :=
+  ((options.filterMap (edgeOpt row next ind norm a.1))).map (fun e=>(e.1,(a.2.1+e.2,a.2.2)))
+
+/-- Perform one optimized row transition with exact min/count aggregation. -/
+def optStep (W row next : Nat) (ind : Bool) (norm : Int) (t : Plain) : Plain :=
+  let os:=opts W row ind
+  pack W (t.flatMap (optContribution row next ind norm os))
+
+end M11StripPrecompute
 
 namespace M11TransferSpec
 open M11Geometry M11StripDP M11StripEnum M11StripHistory M11StripPrecompute M11StripTable M11StripRows M11Strip
@@ -29,3 +233,5 @@ theorem main (H : Finset Cell) (w h : Nat) (hh:0<h)
       (minima H ind k).card=n := by
   sorry -- independent challenge
 end M11TransferSpec
+
+end

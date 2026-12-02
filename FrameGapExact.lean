@@ -1,6 +1,10 @@
-import FrameGapWitnessChunked
-import FrameRelOFinal
-import FrameRelIFinal
+module
+
+public import FrameGapWitnessChunked
+public import FrameRelOFinal
+public import FrameRelIFinal
+
+@[expose] public section
 
 namespace M11FrameGap
 open M11Geometry M11General
@@ -22,3 +26,5 @@ theorem exact_minima :
 
 #print axioms exact_minima
 end M11FrameGap
+
+end

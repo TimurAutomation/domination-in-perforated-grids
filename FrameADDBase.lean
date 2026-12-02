@@ -1,4 +1,9 @@
-import DecisionElimGraph
+module
+
+public import DecisionElimGraph
+
+@[expose] public section
+
 namespace M11FrameADD
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -26,3 +31,5 @@ theorem graphEq : vs.toFinset=block H := by
     exact List.mem_flatMap.mpr ⟨b,List.mem_toFinset.mp hb,List.mem_map.mpr ⟨o,by rw [←offEq] at ho; exact List.mem_toFinset.mp ho,he⟩⟩
 #print axioms graphEq
 end M11FrameADD
+
+end

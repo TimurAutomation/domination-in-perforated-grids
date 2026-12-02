@@ -1,4 +1,8 @@
-import StripReplay
+module
+
+public import StripReplay
+
+@[expose] public section
 
 namespace M11StripEnum
 open M11Strip M11StripRows M11StripTable M11StripBits M11StripTrace M11StripDP
@@ -118,3 +122,5 @@ def equal (a b : Plain) : Bool :=
 #print axioms edges_exact
 #print axioms fold_add_get
 end M11StripEnum
+
+end

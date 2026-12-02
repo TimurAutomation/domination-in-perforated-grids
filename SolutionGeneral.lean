@@ -1,4 +1,8 @@
-import Generalization
+module
+
+public import Generalization
+
+@[expose] public section
 
 namespace M11GSpec
 open M11Geometry
@@ -29,3 +33,5 @@ theorem main (H : Finset Cell) (w h : Nat)
 
 #print axioms main
 end M11GSpec
+
+end

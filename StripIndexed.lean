@@ -1,5 +1,9 @@
-import StripBuckets
-import Init.Data.List.Sort.Lemmas
+module
+
+public import StripBuckets
+public import Init.Data.List.Sort.Lemmas
+
+@[expose] public section
 
 namespace M11StripIndexed
 open M11Strip M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripTrie M11StripPrecompute M11StripBuckets
@@ -150,3 +154,5 @@ theorem compact_exact_pack (W row next : Nat) (ind : Bool) (norm : Int) (gs : Gr
 #print axioms compact_exact
 #print axioms compact_exact_pack
 end M11StripIndexed
+
+end

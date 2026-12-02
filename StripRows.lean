@@ -1,6 +1,10 @@
-import StripAlgebra
-import Frontier
-import Std.Data.HashMap
+module
+
+public import StripAlgebra
+public import Frontier
+public import Std.Data.HashMap
+
+@[expose] public section
 
 namespace M11StripRows
 open M11Geometry M11General M11Frontier M11Strip
@@ -156,3 +160,5 @@ def main (args : List String) : IO Unit := do
   else
     M11StripRows.check 3 true 7 8 325 1152
     M11StripRows.check 3 false 9 10 1490 7098
+
+end

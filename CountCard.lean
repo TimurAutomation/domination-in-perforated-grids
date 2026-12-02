@@ -1,5 +1,9 @@
-import CountExact
-import Mathlib.Data.Finset.Powerset
+module
+
+public import CountExact
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 namespace M11CountExact
 open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
@@ -108,3 +112,5 @@ theorem normalized_count (H : Finset Cell) (w h : Nat) (F : Frame H w h)
 
 #print axioms normalized_count
 end M11CountExact
+
+end

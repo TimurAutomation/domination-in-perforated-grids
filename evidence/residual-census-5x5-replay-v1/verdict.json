@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T09:22:10.791606+00:00",
-  "disposition": "KEEP",
-  "reason": "Solver-free RUP and original witnesses replayed; complete canonical residual orbit coverage and no unknowns",
-  "next": "Consolidate finite connected framed classes; arbitrary-mask theorem remains open",
-  "result_sha256": "65f142d343bd28bf0a426fc88436d08b8fb4c20cf3c193fac34a6e3958ea207c"
-}

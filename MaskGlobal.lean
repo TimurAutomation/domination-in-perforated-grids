@@ -1,4 +1,8 @@
-import MaskExact
+module
+
+public import MaskExact
+
+@[expose] public section
 
 namespace M11MaskClassifier
 open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity
@@ -175,3 +179,5 @@ theorem extrema_count_two (H : Finset Cell) (w h : Nat) (F : Frame H w h)
 #print axioms extrema_count_two
 
 end M11MaskClassifier
+
+end

@@ -1,6 +1,11 @@
-import ConnectedFrameCuts
-import ConnectedFrameCard
-import FrameRelaxedFinal
+module
+
+public import ConnectedFrameCuts
+public import ConnectedFrameCard
+public import FrameRelaxedFinal
+
+@[expose] public section
+
 namespace M11ConnectedFrame
 open M11Geometry M11General M11DecisionElim M11ConnectedAssembly
 set_option maxHeartbeats 120000
@@ -87,3 +92,5 @@ theorem family_lower (n : Nat) (D : Finset Cell) (hs:D⊆block (family n))
 
 #print axioms family_lower
 end M11ConnectedFrame
+
+end

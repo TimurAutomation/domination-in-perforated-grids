@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T11:49:59.268256+00:00",
-  "disposition": "KEEP",
-  "reason": "Separate exact row DP returns 19/147 and 20/3834",
-  "next": "Kernel formalization of numerical result",
-  "result_sha256": "f4268ed928b907db89334645bd8a7dbf91d4da578e83dafbe709a6dfa7580870"
-}

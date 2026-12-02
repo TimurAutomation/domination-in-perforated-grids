@@ -1,5 +1,9 @@
-import KingPattern
-import Mathlib.Data.Finset.Powerset
+module
+
+public import KingPattern
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 namespace M11King
 open M11Geometry
@@ -183,3 +187,5 @@ theorem exact_king (h : Nat) (hh:0<h) :
 #print axioms minima_count
 #print axioms exact_king
 end M11King
+
+end

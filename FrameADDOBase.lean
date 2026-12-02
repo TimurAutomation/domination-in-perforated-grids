@@ -1,4 +1,9 @@
-import FrameADDBase
+module
+
+public import FrameADDBase
+
+@[expose] public section
+
 namespace M11FrameADDO
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -75,3 +80,5 @@ theorem valid : ∀ c∈cs,validConstraint vs false c := by
 def input (i : Nat) : Cert (base vs cs) := Cert.input _ i
 #print axioms valid
 end M11FrameADDO
+
+end

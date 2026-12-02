@@ -1,4 +1,8 @@
-import StripPrecompute
+module
+
+public import StripPrecompute
+
+@[expose] public section
 
 namespace M11StripBuckets
 open M11Strip M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripTrie M11StripPrecompute
@@ -107,3 +111,5 @@ theorem groupedFuture (w : Nat) (ind : Bool) (b : Nat)
 #print axioms groupedRun_exact
 #print axioms groupedFuture
 end M11StripBuckets
+
+end

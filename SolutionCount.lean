@@ -1,4 +1,8 @@
-import CountGlobal
+module
+
+public import CountGlobal
+
+@[expose] public section
 
 namespace M11CountSpec
 open M11Geometry
@@ -16,3 +20,5 @@ theorem main (H : Finset Cell) (w h : Nat)
   exact M11CountExact.full_count H w h ⟨hw,hh,bounds,fun x y hx hx' hy hy' _=>full x y hx hx' hy hy'⟩ full
 #print axioms main
 end M11CountSpec
+
+end

@@ -1,0 +1,220 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Domination and enumeration in perforated grids",
+    "description": "Formal development for graph domination in square grids made from centre-deleted 3-by-3 blocks. It proves exact minima for framed and rectangular masks, staircase recognition, separations between ordinary and independent domination including a connected width-11 family, counts of optimal dominating sets in fixed-width strips, and a separate periodic king-adjacency result. The original finite Sierpinski carpet formula is a known baseline, not a first-solution claim.",
+    "authors": [
+      "Timur Bakhodirkhodzhaev"
+    ],
+    "responsible_maintainers": [
+      "Timur Bakhodirkhodzhaev"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C69",
+      "05C85"
+    ]
+  },
+  "sources": [
+    {
+      "title": "OEIS A291775",
+      "id": "https://oeis.org/A291775",
+      "type": "web discussion",
+      "relationship": "independently-proves",
+      "note": "Known original carpet formula; extensions are distinct.",
+      "contributors": [
+        {
+          "name": "Allan Bickle",
+          "role": "problem proposer and diagonal construction"
+        }
+      ]
+    },
+    {
+      "title": "Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)",
+      "id": "https://hexagonmath.org/2612.00045v1",
+      "type": "paper",
+      "relationship": "formalizes",
+      "note": "Public structural v1, exact source at GitHub release commit 77a728125d2816c929018b99f188ec740039b09d.",
+      "authors": [
+        "Timur Bakhodirkhodzhaev"
+      ]
+    },
+    {
+      "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
+      "id": "https://doi.org/10.5281/zenodo.24699663",
+      "type": "paper",
+      "relationship": "formalizes",
+      "note": "Enumeration article, version DOI only; not the king paper.",
+      "authors": [
+        "Timur Bakhodirkhodzhaev"
+      ]
+    },
+    {
+      "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
+      "id": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/king-paper.tex",
+      "type": "paper",
+      "relationship": "formalizes",
+      "authors": [
+        "Timur Bakhodirkhodzhaev"
+      ]
+    }
+  ],
+  "status": {
+    "scope": "The original published main targets and the unified 17-target module port are distinct. All 17 exact unified targets were accepted by integrated Comparator (successful inner process; later outer receipt-read error) on 2 December 2026. Con-Leche, Con-Ron and Lean4Lean accepted the same frozen solution export. Finite censuses and analytic corollaries have separate evidence levels. Palomar registration is not yet confirmed.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "GPT-6.2"
+        ],
+        "tool_setup": "AI-assisted mathematical arguments, computational certificates, Lean formalization, manuscript and code adaptation."
+      }
+    ],
+    "notes": "No exact global cost or time provenance reconstructed. Human responsibility and final author declarations must be confirmed before submission."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "Agent-reviewed formal statements and exact kernel acceptance evidence, with all requested supplementary checks completed 2 December 2026. No independent human peer review or Palomar registration claimed. Human author/maintainer confirmation required before submission."
+  },
+  "fidelity": {
+    "divergences": "Original carpet theorem known. Some corollaries and finite censuses are not selected Lean targets. King adjacency is a different graph. Source changes require rechecking affected proof dependencies."
+  },
+  "alignment": {
+    "statements": [
+      {
+        "source": "comparator.json",
+        "lean": "M11ConnectedFrame.main",
+        "module": "SolutionConnectedFrame",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11CountSpec.main",
+        "module": "SolutionCount",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11FrameSpec.main",
+        "module": "SolutionFrameGap",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11FSpec.main",
+        "module": "SolutionFrontier",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11GSpec.main",
+        "module": "SolutionGeneral",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11KingSpec.main",
+        "module": "SolutionKing",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11FamilySpec.main",
+        "module": "SolutionMaskFamily",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11GapCountSpec.main",
+        "module": "SolutionMaskGapCount",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11GapSpec.main",
+        "module": "SolutionMaskGap",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11TransferSpec.main",
+        "module": "SolutionMaskTransfer",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11MaskSpec.main",
+        "module": "SolutionMask",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11RectSpec.main",
+        "module": "SolutionRect",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11ResidualSpec.main",
+        "module": "SolutionResidual",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11StripSpecE.main",
+        "module": "SolutionStripE",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11StripSpecG.main",
+        "module": "SolutionStripG",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "M11StripSpecG4.main",
+        "module": "SolutionStripG4",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      },
+      {
+        "source": "comparator.json",
+        "lean": "OMA.S_oeis_a291775.main",
+        "module": "Solution",
+        "status": "Unified Comparator accepted; external registration not confirmed",
+        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
+      }
+    ]
+  },
+  "acknowledgements": "Lean, Mathlib, Comparator, NanoDa; GPT-6.2 assistance. Allan Bickle for the original OEIS construction."
+}

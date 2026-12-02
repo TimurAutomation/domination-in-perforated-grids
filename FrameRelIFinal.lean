@@ -1,4 +1,9 @@
-import FrameRelI60
+module
+
+public import FrameRelI60
+
+@[expose] public section
+
 namespace M11FrameADDI
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -33,3 +38,5 @@ theorem lower : ∀ D : Finset Cell,D⊆block H → dominatesMask H D →
   graph_lower vs H true nd graphEq cs valid g280 75 numeric accounting
 #print axioms lower
 end M11FrameADDI
+
+end

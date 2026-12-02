@@ -1,7 +1,11 @@
-import StripIndexed3O
-import StripCert3I
+module
 
-namespace M11StripSpec
+public import StripIndexed3O
+public import StripCert3I
+
+@[expose] public section
+
+namespace M11StripSpecE
 open M11Geometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
@@ -22,4 +26,6 @@ theorem main (H : Finset Cell) (h : Nat) (shape : full H 3 h) :
     (6≤h → exactCount H true (6*h+2) 1152) := by
   exact ⟨fun hh=>M11StripIndexed3O.original H h hh shape,fun hh=>M11StripCert3I.original H h hh shape⟩
 #print axioms main
-end M11StripSpec
+end M11StripSpecE
+
+end

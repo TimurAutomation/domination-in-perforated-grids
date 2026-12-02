@@ -1,5 +1,9 @@
-import StripIndexed3OData10
-import StripIndexed3OData11
+module
+
+public import StripIndexed3OData10
+public import StripIndexed3OData11
+
+@[expose] public section
 
 namespace M11StripIndexed3O
 open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
@@ -46,3 +50,5 @@ theorem step10 (q:M11StripRows.Key) : get (step 9 365 511 false 0 s10) q=get s11
   exact h.symm
 #print axioms step10
 end M11StripIndexed3O
+
+end

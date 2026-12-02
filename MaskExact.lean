@@ -1,4 +1,8 @@
-import MaskWitness
+module
+
+public import MaskWitness
+
+@[expose] public section
 
 namespace M11MaskClassifier
 open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity
@@ -165,3 +169,5 @@ theorem threshold_iff_normalized (H : Finset Cell) (w h : Nat) (F : Frame H w h)
 
 #print axioms threshold_iff_normalized
 end M11MaskClassifier
+
+end

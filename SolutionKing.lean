@@ -1,4 +1,8 @@
-import KingExact
+module
+
+public import KingExact
+
+@[expose] public section
 
 namespace M11KingSpec
 open M11Geometry
@@ -24,3 +28,5 @@ theorem main (h : Nat) (hh:0<h) (G : Finset Cell)
   exact M11King.exact_king h hh
 #print axioms main
 end M11KingSpec
+
+end

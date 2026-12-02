@@ -1,4 +1,9 @@
-import MaskTransfer
+module
+
+public import MaskTransfer
+
+@[expose] public section
+
 namespace M11MaskGap
 open M11Geometry M11General M11MaskTransfer M11Strip M11StripTable M11StripRows M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripHistory
 set_option maxRecDepth 32768
@@ -355,3 +360,5 @@ theorem strictGap : (∃ D : Finset Cell,D⊆block H ∧ dominatesMask H D ∧ D
 #print axioms witness
 #print axioms strictGap
 end M11MaskGap
+
+end

@@ -1,4 +1,8 @@
-import MaskGap
+module
+
+public import MaskGap
+
+@[expose] public section
 
 namespace M11MaskComponents
 open M11Geometry M11General M11MaskTransfer
@@ -118,3 +122,5 @@ theorem strict_gap_union (V W : Finset Cell) (g i k l : Nat)
 #print axioms block_union
 #print axioms strict_gap_union
 end M11MaskComponents
+
+end

@@ -1,4 +1,9 @@
-import StripEnum
+module
+
+public import StripEnum
+
+@[expose] public section
+
 namespace M11StripPlain
 open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum
 
@@ -165,3 +170,5 @@ theorem future (w : Nat) (ind : Bool) (b : Nat) (fix:equal (run w ind b) (run w 
 #print axioms distinct_get_perm
 #print axioms future
 end M11StripPlain
+
+end

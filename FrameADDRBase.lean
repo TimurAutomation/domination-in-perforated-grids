@@ -1,5 +1,10 @@
-import FrameADDBase
-import DecisionElimRelaxed
+module
+
+public import FrameADDBase
+public import DecisionElimRelaxed
+
+@[expose] public section
+
 namespace M11FrameADDR
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -155,3 +160,5 @@ theorem valid : ∀ c∈cs,validRelaxed vs true R c := by
 def input (i : Nat) : Cert (base vs cs) := Cert.input _ i
 #print axioms valid
 end M11FrameADDR
+
+end

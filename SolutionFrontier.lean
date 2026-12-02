@@ -1,4 +1,8 @@
-import Frontier
+module
+
+public import Frontier
+
+@[expose] public section
 
 namespace M11FSpec
 open M11Geometry
@@ -27,3 +31,5 @@ theorem main (H : Finset Cell) (w h : Nat)
 
 #print axioms main
 end M11FSpec
+
+end

@@ -1,4 +1,8 @@
-import StripGraph
+module
+
+public import StripGraph
+
+@[expose] public section
 
 namespace M11King
 open M11Geometry M11StripGraph
@@ -154,3 +158,5 @@ theorem king_lower (h : Nat) (hh:0<h) (D : Finset Cell) (sub:D⊆V h) (hd:dom h 
 #print axioms side_tight_all
 #print axioms king_lower
 end M11King
+
+end

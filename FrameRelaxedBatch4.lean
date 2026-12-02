@@ -1,4 +1,9 @@
-import FrameRelaxedBatch3
+module
+
+public import FrameRelaxedBatch3
+
+@[expose] public section
+
 namespace M11FrameADDR
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -4683,3 +4688,5 @@ theorem rrel3547 : Rel true tr21224 M11FrameADDI.tr11692 tr21234 := relLeft true
 theorem rrel3548 : Rel true tr21225 M11FrameADDI.tr11693 tr21235 := relBoth true 200 tr21223 tr21224 M11FrameADDI.tr11691 M11FrameADDI.tr11692 tr21230 tr21234 rrel3543 rrel3547
 def g199 : Cert (base vs cs) := Cert.minRel 199 relSum199_1 tr21225 M11FrameADDI.tr11693 tr21235 (by rfl) rrel3548
 end M11FrameADDR
+
+end

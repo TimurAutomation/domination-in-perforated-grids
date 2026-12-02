@@ -1,4 +1,8 @@
-import KingLower
+module
+
+public import KingLower
+
+@[expose] public section
 
 namespace M11King
 open M11Geometry
@@ -169,3 +173,5 @@ theorem one_double (h : Nat) (D : Finset Cell) (sub:D⊆V h) (hd:dom h D)
 #print axioms middle_split
 #print axioms one_double
 end M11King
+
+end

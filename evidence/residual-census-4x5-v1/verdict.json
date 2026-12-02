@@ -1,7 +1,0 @@
-{
-  "recorded_utc": "2026-11-30T09:09:17.422116+00:00",
-  "disposition": "OPEN",
-  "reason": "Windows solver teardown exit 3221226505; complete log preserved and independently validated by replay-v1",
-  "next": "Use successful replay-v1 as accepted evidence",
-  "result_sha256": "0795565f9a823d67b792c0fd1a1d0faa039c9b95ae3d078944264e2720422fe4"
-}

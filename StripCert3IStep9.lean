@@ -1,4 +1,8 @@
-import StripCert3IData
+module
+
+public import StripCert3IData
+
+@[expose] public section
 
 namespace M11StripCert3I
 open M11StripBuckets M11StripPrecompute M11StripEnum M11StripResults M11Geometry
@@ -50,3 +54,5 @@ theorem step9 : groupedStep 9 511 365 true 0 s9 = s10 := by
   exact out_eq9
 #print axioms step9
 end M11StripCert3I
+
+end

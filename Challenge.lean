@@ -1,6 +1,12 @@
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Image
+module
+
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Image
+
+/-! Statement of record. Definitions describe the graph or exact counting model. Deliberate theorem placeholders are only for Comparator; the Solution is compiled separately. -/
+
+@[expose] public section
 
 namespace OMA.S_oeis_a291775
 
@@ -34,3 +40,5 @@ theorem main : ∀ n : ℕ, 2 ≤ n → exactMinimum n (2^(3*n-2)+2) := by
   sorry -- intentional statement-only challenge; never imported into Solution
 
 end OMA.S_oeis_a291775
+
+end

@@ -1,5 +1,9 @@
-import StripInverse
-import Mathlib.Data.Finset.Powerset
+module
+
+public import StripInverse
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 namespace M11StripFinal
 open M11Geometry M11General M11Strip M11StripRows M11StripDP M11StripBridge M11StripTrace M11StripBits M11StripHistory M11StripIndex M11StripEdgeProof M11StripGraph M11StripInverse M11StripTable M11StripEnum
@@ -171,3 +175,5 @@ theorem graph_optimum (w h : Nat) (ind : Bool) (hh:0<h) (c : Int) (n : Nat)
 #print axioms graph_score_exact
 #print axioms graph_optimum
 end M11StripFinal
+
+end

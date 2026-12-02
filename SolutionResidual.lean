@@ -1,4 +1,8 @@
-import Residual
+module
+
+public import Residual
+
+@[expose] public section
 
 namespace M11ResidualSpec
 open M11Geometry
@@ -61,3 +65,5 @@ theorem main (H : Finset Cell) (w h : Nat)
     exact M11Residual.leaf_north_excludes H D w h F hs hd x y hx hx' hy hy' hp hn hl hr
 #print axioms main
 end M11ResidualSpec
+
+end

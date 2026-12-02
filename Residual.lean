@@ -1,4 +1,8 @@
-import MaskGlobal
+module
+
+public import MaskGlobal
+
+@[expose] public section
 
 namespace M11Residual
 open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
@@ -139,3 +143,5 @@ theorem leaf_north_excludes (H D : Finset Cell) (w h : Nat) (F : Frame H w h)
 #print axioms leaf_north_excludes
 
 end M11Residual
+
+end

@@ -1,4 +1,8 @@
-import Frontier
+module
+
+public import Frontier
+
+@[expose] public section
 
 namespace M11Counting
 open M11Geometry M11General M11Frontier
@@ -245,3 +249,5 @@ theorem full_independent_routing_unique
 #print axioms full_independent_routing_unique
 
 end M11Counting
+
+end

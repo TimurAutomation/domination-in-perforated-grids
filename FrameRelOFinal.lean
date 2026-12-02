@@ -1,4 +1,9 @@
-import FrameRelO17
+module
+
+public import FrameRelO17
+
+@[expose] public section
+
 namespace M11FrameADDO
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -12,3 +17,5 @@ theorem lower : ∀ D : Finset Cell,D⊆block H → dominatesMask H D →
   graph_lower vs H false nd graphEq cs valid g280 74 numeric accounting
 #print axioms lower
 end M11FrameADDO
+
+end

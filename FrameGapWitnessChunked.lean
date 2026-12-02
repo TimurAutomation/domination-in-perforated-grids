@@ -1,4 +1,9 @@
-import FrameADDBase
+module
+
+public import FrameADDBase
+
+@[expose] public section
+
 namespace M11FrameGap
 open M11Geometry M11General
 set_option maxHeartbeats 18000000
@@ -239,3 +244,5 @@ theorem independent_witness :
 #print axioms ordinary_witness
 #print axioms independent_witness
 end M11FrameGap
+
+end

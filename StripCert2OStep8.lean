@@ -1,4 +1,8 @@
-import StripCert2OData
+module
+
+public import StripCert2OData
+
+@[expose] public section
 
 namespace M11StripCert2O
 open M11StripBuckets M11StripPrecompute M11StripEnum M11StripResults M11Geometry
@@ -38,3 +42,5 @@ theorem step8 : groupedStep 6 63 63 false 4 s8 = s9 := by
   exact out_eq8
 #print axioms step8
 end M11StripCert2O
+
+end

@@ -1,4 +1,8 @@
-import DecisionElim
+module
+
+public import DecisionElim
+
+@[expose] public section
 
 namespace M11DecisionElim
 open M11Geometry M11General
@@ -174,3 +178,5 @@ theorem graph_lower (vs : List Cell) (H : Finset Cell) (ind : Bool)
 
 #print axioms graph_lower
 end M11DecisionElim
+
+end

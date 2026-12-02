@@ -1,4 +1,8 @@
-import MaskTransfer
+module
+
+public import MaskTransfer
+
+@[expose] public section
 
 namespace M11TransferSpec
 open M11Geometry M11StripDP M11StripEnum M11StripHistory M11StripPrecompute M11StripTable M11StripRows M11Strip
@@ -47,3 +51,5 @@ theorem main (H : Finset Cell) (w h : Nat) (hh:0<h)
   exact M11MaskTransfer.maskExact H w h hh bounds ind
 #print axioms main
 end M11TransferSpec
+
+end

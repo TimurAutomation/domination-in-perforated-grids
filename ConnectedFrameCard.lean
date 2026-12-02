@@ -1,4 +1,8 @@
-import ConnectedFrameGeometry
+module
+
+public import ConnectedFrameGeometry
+
+@[expose] public section
 
 namespace M11ConnectedFrame
 open M11Geometry M11General M11DecisionElim M11ConnectedAssembly
@@ -71,3 +75,5 @@ theorem remainder_card (n : Nat) : (remainder n).card=21*n+22 := by
 
 
 end M11ConnectedFrame
+
+end

@@ -1,4 +1,9 @@
-import FrameRelO3
+module
+
+public import FrameRelO3
+
+@[expose] public section
+
 namespace M11FrameADDO
 open M11Geometry M11General M11DecisionElim
 set_option maxRecDepth 32768
@@ -1834,3 +1839,5 @@ theorem rrel7284 : Rel true tr14160 tr14190 tr14234 := relBoth true 236 tr14043 
 theorem rrel7285 : Rel true tr14161 tr14191 tr14235 := relBoth true 235 tr14159 tr14160 tr14189 tr14190 tr14227 tr14234 rrel7269 rrel7284
 def g234 : Cert (base vs cs) := Cert.minRel 234 relSum234_1 tr14161 tr14191 tr14235 (by rfl) rrel7285
 end M11FrameADDO
+
+end
