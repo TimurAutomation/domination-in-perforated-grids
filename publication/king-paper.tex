@@ -1,11 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[margin=24mm]{geometry}
+\usepackage[left=24mm,right=24mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{3em}
 \title{Domination and minimum dominating-set counts in a periodic perforated king graph}
 \author{Timur Bakhodirkhodzhaev}
@@ -39,7 +39,7 @@ Order the \(h+1\) selected middle-column rows as \(y_0<\cdots<y_h\). Since rows 
 \]
 All these rows are present, the gaps guarantee domination and independence, and the position of the short gap distinguishes the sets. Thus there are exactly \(h\) minima when \(h\ge2\).
 
-For \(h=1\), if \(a=c=0\) then the middle-column endpoints at rows \(0,2\) are forced. Otherwise one side equality gives \(b=0\), hence \(a=c=1\), both at row \(1\). Both sets are independent and dominating. This proves the claimed count \(\max(2,h)\) in every case.
+For \(h=1\), if \(a=c=0\) then the middle-column endpoints at rows \(0,2\) are forced. Otherwise one side equality gives \(b=0\), hence \(a=c=1\), both at row \(1\). Both sets are independent and dominating. This proves the claimed count \(\max(2,h)\) in every case. Figure~\ref{fig:king} illustrates one of the three optima at height $h=3$.
 
 \begin{figure}[htbp]\centering
 \setlength{\unitlength}{1mm}\begin{picture}(24,56)
@@ -67,10 +67,10 @@ For \(h=1\), if \(a=c=0\) then the middle-column endpoints at rows \(0,2\) are f
 \put(4,4){\makebox(0,0){$\circ$}}
 \put(12,4){\makebox(0,0){$\bullet$}}
 \put(20,4){\makebox(0,0){$\circ$}}
-\end{picture}\caption{A minimum independent dominating set for \(h=3\). Filled circles select the middle-column rows \(0,2,5,8\); absent centers are not vertices. Rows increase downwards.}\end{figure}
+\end{picture}\caption{A minimum independent dominating set for \(h=3\). Filled circles select the middle-column rows \(0,2,5,8\); absent centers are not vertices. Rows increase downwards.}\label{fig:king}\end{figure}
 
 \section*{2. Formal evidence and reproducibility}
-The \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/SolutionKing.lean}{formal proof of the king-strip theorem} has a separately specified \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/ChallengeKing.lean}{statement}. The source uses Lean 4.36.0 and \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{the pinned mathlib revision}; the challenge is not imported into the solution. Both exported kernels and the Comparator accepted the exact statement. The verification package records the proof and controls. On 2 December 2026 a distinct unified module port of the 17 main formal targets was accepted by integrated Comparator, Con-Leche, Con-Ron and Lean4Lean on the frozen port export. The inner Comparator process returned success after both kernels accepted; an outer receipt-read error did not change that verdict. This does not identify the port export with the older published release bytes. The proof sources and reproducibility records are available in the \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{public research repository}.
+The \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/SolutionKing.lean}{formal proof of the king-strip theorem} has a separately specified \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.0.0/ChallengeKing.lean}{statement}. The source uses Lean 4.36.0 and \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{the pinned mathlib revision}; the challenge is not imported into the solution. Both exported kernels and the Comparator accepted the exact statement. The verification package records the proof and controls. On 2 December 2026 a distinct unified module port of the 17 main formal targets was accepted by integrated Comparator, Con-Leche, Con-Ron and Lean4Lean on the frozen port export. The inner Comparator process returned success after both kernels accepted; an outer receipt-read error did not change that verdict. This does not identify the port export with the older published release bytes. In the revised unified snapshot, \texttt{M11KingSpec.main} in \texttt{ChallengeAll.lean} states both the optimum value and the exact count, together with independence of every ordinary minimizer. The source lock and verification supplement identify the accepted export. The original proof sources and reproducibility records remain available in the \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{public research repository}.
 \section*{3. Related work and scope}
 Mertens, \emph{Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph}, JIS 27 (2024), \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html}{article 24.7.6}, \url{https://arxiv.org/abs/2408.08053}, studies domination counts in unperforated king graphs. Our periodic deleted-center graph is a different graph. See also OEIS A291775, \url{https://oeis.org/A291775}, for the distinct ordinary Sierpinski carpet graph that motivated this extension. The bounded literature review did not identify an exact matching deleted-center strip theorem; it does not establish worldwide priority.
 \end{document}

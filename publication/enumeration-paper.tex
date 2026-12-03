@@ -1,11 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[left=23mm,right=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage[left=21mm,right=21mm,top=18mm,bottom=18mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3.5pt}
+\setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{3em}
 \title{Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph}
 \author{Timur Bakhodirkhodzhaev}
@@ -51,11 +51,11 @@ At fixed coarse width \(w\), the fine occupancy repeats in triples of rows (full
 \section*{3. Exact independent optimum multiplicities}
 \textbf{Theorem 1 (near-square counts).} For a full \(m\)-by-\(m\) rectangle, \(m\ge3\), \(c_i=8m-12\). For \(m\)-by-\((m+1)\), \(m\ge3\), \(c_i=4m-4\). These counts refer to optimum subsets of size 2wh+1.
 
-Independence gives even parity of active edges on complete coarse squares. Together with boundary bits and balance, this determines the staircase uniquely for each normalized orientation. Inactive shared faces propagate the corner orientation throughout the off-path segments. Let \(L=w+h-1\) be the number of path blocks. In a full rectangle the before/after supports restrict the switching index to \(1\le k\le L-2\). All remaining freedom is this index. There are four allowed orientations for a square and two for a near-square; their opposite boundary-stub choices are distinct. Each admissible orientation has \(L-2=w+h-3\) choices. The resulting families are disjoint because they have different exposed corner-port pairs; within one family the incoming-port selections identify \(k\). Hence \(4(2m-3)\) and \(2(2m-2)\), respectively.
+Independence gives even parity of active edges on complete coarse squares. Together with the boundary bits and balance, this determines the staircase uniquely for each normalized orientation. In particular the rigidity lemma for independent covers excludes additional active components; the alternating-path argument for ordinary domination by itself only forces the path. Inactive shared faces propagate the corner orientation throughout the off-path segments. Let \(L=w+h-1\) be the number of path blocks. Writing \(I_\ell,O_\ell\) for the incoming and outgoing port selections on path block \(\ell\), the two boundary bits are one, the seam equations are \(O_\ell+I_{\ell+1}=1\), and local domination gives \(I_\ell+O_\ell\ge1\). Their sum is \(L+1\), so there is exactly one double-selection block. Once \(I_\ell=0\) the next incoming selection must be zero, hence the double-selection index specifies all path-port choices. In a full rectangle the before/after supports restrict the switching index to \(1\le k\le L-2\). All remaining freedom is this index. There are four allowed orientations for a square and two for a near-square; their opposite boundary-stub choices are distinct. Each admissible orientation has \(L-2=w+h-3\) choices. The resulting families are disjoint because they have different exposed corner-port pairs; within one family the incoming-port selections identify \(k\). Hence \(4(2m-3)\) and \(2(2m-2)\), respectively.
 
 For elongated rectangles no independent cover of size 2wh+1 exists. The zero count concerns sets of size $2wh+1$; it does not count the minimum sets of size $2wh+2$. No formula for all ordinary near-square optimum counts is claimed here.
 
-The complete counting proof is available in the accompanying research repository.
+The count uses the independent-cover rigidity, not just the existence of the staircase construction: the formal proof in \texttt{CountRigidity.lean}, \texttt{CountExact.lean}, \texttt{CountCard.lean} and \texttt{CountGlobal.lean} identifies the entire family of independent subsets at the tight size. The exact exported statement is \texttt{M11CountSpec.main}. These are the source interfaces for the parity and uniqueness assertions used above.
 
 \subsection*{Stabilization of minimum-set counts at coarse width three}
 \textbf{Theorem 2 (width three).} For a full \(3\)-by-\(h\) rectangle,
@@ -105,7 +105,9 @@ For reproducibility, the following lists give the actual chosen fine-row masks, 
 The transition rule checks each word against the periodic occupied rows. The prefix reaches \(s\), both loops return to \(s\), and the suffix ends with zero pending columns. The exceptional counts and full stabilization certificate tables accompany the article in the proof repository. The formal targets for the narrow strips and the width-four independent count are stated in ChallengeStripG and ChallengeStripG4; StripPump and StripResults contain the associated construction and results. The finite exceptional counts are distinguished from the stabilized theorem.
 
 \section*{5. Formal evidence and reproducibility}
-Separate formal statements and proofs cover near-square rectangles and the width-three, narrow-strip and width-four theorems. Lean 4.36.0 and \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{the pinned mathlib revision} are pinned. The named targets passed Lean, NanoDa and the exported default kernel, with complete Comparator receipts for near-square counting and the other strip results. On 2 December 2026 a distinct unified module port of the 17 main formal targets was accepted by integrated Comparator, Con-Leche, Con-Ron and Lean4Lean on the frozen port export. The inner Comparator process returned success after both kernels accepted; an outer receipt-read error did not change that verdict. This does not identify the port export with the older published release bytes. Wrong-target and admitted-proof rejection tests are recorded in the accompanying verification package. The paper does not claim all ordinary counts at width four or a globally novel transfer algorithm. The proof sources and reproducibility records are available in the \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{public research repository}.
+\begin{sloppypar}
+The exact enumeration targets in \texttt{ChallengeAll.lean} are \texttt{M11CountSpec.main}, \texttt{M11StripSpecE.main}, \texttt{M11StripSpecG.main}, and \texttt{M11StripSpecG4.main}. Lean 4.36.0 and \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{the pinned mathlib revision} are used. The original targets passed the independent exported kernels and Comparator. On 2 December 2026 the distinct unified port of 17 main targets passed Comparator (both kernels, inner exit zero; later outer receipt-read error), Con-Leche, Con-Ron and Lean4Lean. The source lock and verification supplement record exact export identity and rejection controls. These are not the older published export bytes. The original proof sources remain at the \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{public release}.
+\end{sloppypar}
 \section*{6. Related work, novelty and limitations}
 Allan Bickle's OEIS A291775 conjecture (2024) and independent diagonal construction are the starting point: \url{https://oeis.org/A291775}. The original exact theorem has already been publicly solved. See Is It Solved? IIS:2611.00403, submitted 2026-11-29, \url{https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph}, and Left to Solve merged PR \url{https://github.com/lefttosolve2/open-math-agents/pull/77207}. Its port-incidence and corner-hole reasoning closely overlaps the original foundation. No first-solution or exclusive-priority claim is made for that theorem.
 
