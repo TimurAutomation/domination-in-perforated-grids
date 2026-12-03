@@ -12,12 +12,14 @@
 \title{Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph}
 \author{Timur Bakhodirkhodzhaev}
 \date{30 November 2026; revised 3 December 2026}
+\hypersetup{pdftitle={Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={minimum dominating sets; minimum independent dominating sets; perforated block grid graph; domination polynomial; independent domination polynomial; fixed-width strips; eventual stabilization; exponential growth; transfer matrix},pdfsubject={Combinatorics; graph theory; MSC 05C69}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We count minimum dominating sets in finite perforated block grids. The number of independent minima is \(8m-12\) on an \(m\)-by-\(m\) coarse square and \(4m-4\) on an \(m\)-by-\((m+1)\) rectangle, for \(m\ge3\). At coarse widths one, two and three, the ordinary and independent counts eventually stabilize. At width four the independent count stabilizes at 4608, whereas the ordinary count grows at least exponentially in the height. The proofs use staircase rigidity, row transfer and equality of full normalized state vectors.
+We count minimum dominating and minimum independent dominating sets in finite perforated block grids. The number of independent minima is \(8m-12\) on an \(m\)-by-\(m\) coarse square and \(4m-4\) on an \(m\)-by-\((m+1)\) rectangle, for \(m\ge3\). At coarse widths one, two and three, the ordinary and independent counts eventually stabilize at \((98,18)\), \((992,128)\), and \((7098,1152)\), respectively. At coarse width four the independent count stabilizes at 4608, whereas for height \(h\ge8\) the ordinary count is at least \(2^{\lfloor(h-8)/3\rfloor}\). The exact counts and the lower bound concern the coefficients of lowest nonzero degree in the respective domination polynomials. Counts distinguish vertex subsets, not symmetry orbits. Proofs use staircase rigidity, row transfer and equality of full normalized state vectors.
 \end{abstract}
+\noindent\textbf{Keywords:} minimum dominating sets; minimum independent dominating sets; perforated block grid graph; domination polynomial; independent domination polynomial; fixed-width strips; eventual stabilization; exponential growth; transfer matrix. \textbf{MSC 2020:} 05C69.
 \section*{1. Definitions and scope}
 Let \(T=\{0,1,2\}^{2}\setminus\{(1,1)\}\). For a finite set \(H\subseteq\mathbb Z^2\) of coarse cells, set \(B=|H|\) and
 \[
@@ -32,12 +34,12 @@ For a finite graph \(G=(V,E)\), let \(N[v]\) denote the closed neighborhood of \
 \]
 Write \(c_o(G)\), \(c_i(G)\) for the numbers of subsets attaining these respective minima, not symmetry orbits. A port is a side midpoint in a block. A framed mask is a subset of \(R_{w,h}=\{0,\ldots,w-1\}\times\{0,\ldots,h-1\}\) containing its entire boundary; a full rectangle is \(H=R_{w,h}\). Unless otherwise stated, a framed mask has \(w,h\ge3\). A source has neither a west nor a north neighbor in \(H\); a sink has neither an east nor a south neighbor. Let \(s,t\) count sources and sinks, and \(s',t'\) count them after reflecting one coordinate.
 
-The original carpet at level \(k\ge2\) has \(\gamma=i=2\cdot8^{k-1}+2\); the level-one graph is the eight-cycle \(C_8\), of minimum size \(3\). This known case motivates the extension to full coarse rectangles.
+The original carpet at level \(k\ge2\) has \(\gamma=i=2\cdot8^{k-1}+2\); the level-one graph is the eight-cycle \(C_8\), of minimum size \(3\). The carpet problem of Bickle \cite{bickle} has the known solution \cite{iis,lts}. Here we count optimal subsets in full coarse rectangles. Mertens \cite{mertens} computes domination polynomials of unperforated grids by row transfer; OEIS A350820 \cite{a350820} records ordinary minimum-set counts for full grids. The least nonzero degree and its coefficient encode the minimum size and multiplicity, respectively; the independent domination polynomial \cite{jaharialikhani} gives the analogous independent quantities. Our perforated grids exhibit both stabilization and exponential growth of these multiplicities. We use structural lemmas and the rectangle formula from the companion paper \cite{structural}.
 
 \section*{2. Proof methods}
 We use port-incidence rigidity and row-frontier transfer.
 
-The structural argument uses the identity \(2|D|-4B=a(D)+e(D)\), where \(a(D)\) counts selected exposed ports and \(e(D)=\sum_{p\in\mathcal P}(|N[p]\cap D|-1)\) counts excess coverage of ports, and \(\mathcal P\) is the set of all ports. Both terms are nonnegative. The complete-frame boundary argument forces two opposite exposed ports and no excess at size \(2B+1\). The four port equations yield opposite-face balance; the three-active-face obstruction propagates an alternating staircase. Independence then fixes the off-path corner pattern. The structural paper establishes these lemmas for complete framed masks.
+The structural argument uses the identity \(2|D|-4B=a(D)+e(D)\), where \(a(D)\) counts selected exposed ports and \(e(D)=\sum_{p\in\mathcal P}(|N[p]\cap D|-1)\) counts excess coverage of ports, and \(\mathcal P\) is the set of all ports. Both terms are nonnegative. The complete-frame boundary argument forces two opposite exposed ports and no excess at size \(2B+1\). The four port equations yield opposite-face balance; the three-active-face obstruction propagates an alternating staircase. Independence then fixes the off-path corner pattern. These lemmas and the exact near-square minimum are proved in Sections 2--3 of \cite{structural}.
 
 For the occupied fine row \(U_r\subseteq\{0,\ldots,3w-1\}\), let \(S_r\subseteq U_r\) be the chosen columns. Put \(S_{-1}=P_{-1}=\varnothing\), and let \(P_r\) contain columns still undominated after selecting through row \(r\). A transition from \((S_{r-1},P_{r-1})\) chooses \(S_r\) with \(P_{r-1}\subseteq S_r\) and
 \[
@@ -45,18 +47,62 @@ For the occupied fine row \(U_r\subseteq\{0,\ldots,3w-1\}\), let \(S_r\subseteq 
 \]
 Here \(S\pm1=\{x\pm1:x\in S\}\). In independent mode also require \(S_r\cap(S_r+1)=\varnothing\) and \(S_r\cap S_{r-1}=\varnothing\). Pending columns must exist in the following occupied row; at the last row require \(P_r=\varnothing\).
 
-A state stores the least prefix cardinality and the number of prefixes of that cardinality. A legal transition adds \(|S_r|\) to the cost; on ties sum the multiplicities. More expensive prefixes with the same state cannot improve any continuation. Every selected vertex subset determines one row sequence, and the pending-row condition is equivalent to domination. Thus terminal minimization and summation count exactly the optimum subsets, without counting one subset twice.
+A state stores the least prefix cardinality and the number of prefixes of that cardinality. A legal transition adds \(|S_r|\) to the cost; on ties sum the multiplicities. More expensive prefixes with the same state cannot improve any continuation. Every selected vertex subset determines one row sequence, and the pending-row condition is equivalent to domination. Thus, terminal minimization and summation count exactly the optimum subsets, without counting one subset twice.
+
+
+Figure~\ref{fig:row-frontier} illustrates how a pending vertex forces a choice in the next row.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(148,35)
+\put(23,32){\makebox(0,0){\small After row 1}}
+\put(101,32){\makebox(0,0){\small After row 2}}
+% Left: the last processed row has a pending vertex in column 2.
+\put(8,24){\makebox(0,0){\scriptsize 0}}
+\put(8,16){\makebox(0,0){\scriptsize 1}}
+\put(8,8){\makebox(0,0){\scriptsize 2}}
+\put(14,24){\makebox(0,0){$\circ$}}
+\put(23,24){\makebox(0,0){$\bullet$}}
+\put(32,24){\makebox(0,0){$\circ$}}
+\put(14,16){\makebox(0,0){$\bullet$}}
+\put(32,16){\makebox(0,0){$\boxed{\circ}$}}
+\put(14,8){\makebox(0,0){$\circ$}}
+\put(23,8){\makebox(0,0){$\circ$}}
+\put(32,8){\makebox(0,0){$\circ$}}
+\put(11,12){\rule{24mm}{0.35pt}}
+\put(39,23){\makebox(0,0)[l]{\small $S_1=\{0\}$}}
+\put(39,15){\makebox(0,0)[l]{\small $P_1=\{2\}$}}
+\put(39,7){\makebox(0,0)[l]{\scriptsize row 2 unprocessed}}
+\put(73,16){\rule{10mm}{0.35pt}}
+\put(84,16){\makebox(0,0){$\scriptstyle>$}}
+% Right: the pending column is selected on the next row.
+\put(92,24){\makebox(0,0){$\circ$}}
+\put(101,24){\makebox(0,0){$\bullet$}}
+\put(110,24){\makebox(0,0){$\circ$}}
+\put(92,16){\makebox(0,0){$\bullet$}}
+\put(110,16){\makebox(0,0){$\circ$}}
+\put(92,8){\makebox(0,0){$\circ$}}
+\put(101,8){\makebox(0,0){$\circ$}}
+\put(110,8){\makebox(0,0){$\bullet$}}
+\put(117,23){\makebox(0,0)[l]{\small $S_2=\{2\}$}}
+\put(117,15){\makebox(0,0)[l]{\small $P_2=\varnothing$}}
+\put(117,7){\makebox(0,0)[l]{\scriptsize complete}}
+\end{picture}
+\caption{A legal independent row sequence on one perforated block, with rows numbered from zero. Filled circles are selected vertices; open circles are unselected vertices; the center is absent. The horizontal line separates the processed prefix from the unprocessed row. The boxed vertex in row 1 is not yet dominated, so the next row must select column 2. At termination the pending set is empty. This is an example of the recurrence, not a proof of the strip formulas.}
+\label{fig:row-frontier}
+\end{figure}
 
 At fixed coarse width \(w\), the fine occupancy repeats in triples of rows (full, centre-deleted, full). In the continuation table after a triple, keep \emph{all} reachable states, including nonempty pending sets, with the next row treated as a full row. Terminal evaluation is a separate operation: restrict to states with empty pending sets, take the least cost, and sum multiplicities at that cost. Do not feed this terminal restriction back into the continuation table. Normalize continuation costs by subtracting \(2w\) per triple. The triple transition is a fixed map on the whole normalized cost-and-multiplicity vector. Equality of two consecutive such vectors proves equality of all later vectors by induction, and the same terminal evaluation gives the stated minima and counts. Equality of terminal values alone would not suffice.
 
 \section*{3. Exact independent optimum multiplicities}
-\textbf{Theorem 1 (near-square counts).} For a full \(m\)-by-\(m\) rectangle, \(m\ge3\), \(c_i=8m-12\). For \(m\)-by-\((m+1)\), \(m\ge3\), \(c_i=4m-4\). These counts refer to optimum subsets of size 2wh+1.
+\textbf{Theorem 1 (Exact minimum independent dominating-set counts in near-square rectangles).} For a full \(m\)-by-\(m\) rectangle, \(m\ge3\), \(c_i=8m-12\). For \(m\)-by-\((m+1)\), \(m\ge3\), \(c_i=4m-4\). These counts refer to optimum subsets of size 2wh+1.
 
-We first prove uniqueness of the active-face pattern. Let a corner or midpoint have selection bit one if it belongs to \(D\), and zero otherwise. For an independent cover of size \(2wh+1\), every port is dominated exactly once. Along a shared face of bit \(z\), the two corners of each of the two blocks incident with that face have selection-bit sum \(1-z\). At each of the two fine edges joining facing corners across the seam, independence bounds the pair sum by one. If \(z=0\), the total of all four corner bits is two, so each facing pair has sum one. If \(z=1\), all four corner bits vanish. Thus at either end of a shared face the facing corner bits satisfy
+We first prove uniqueness of the active-face pattern. Let a corner or midpoint have selection bit one if it belongs to \(D\), and zero otherwise. For an independent cover of size \(2wh+1\), every port is dominated exactly once. Along a shared face of bit \(z\), the two corners of each of the two blocks incident with that face have selection-bit sum \(1-z\). At each of the two fine edges joining facing corners across the seam, independence bounds the pair sum by one. If \(z=0\), the total of all four corner bits is two, so each facing pair has sum one. If \(z=1\), all four corner bits vanish. Thus, at either end of a shared face the facing corner bits satisfy
 \[
  c+c'+z=1.
 \]
-At a junction of four coarse blocks, add these equations for the four faces surrounding the junction. Each of the four fine corner bits occurs twice. Consequently the sum of the four face bits is even.
+At a junction of four coarse blocks, add these equations for the four faces surrounding the junction. Each of the four fine corner bits occurs twice. Consequently, the sum of the four face bits is even.
 
 Write \(A_{x,y}\) for the face between \((x,y)\) and \((x+1,y)\), and \(B_{x,y}\) for the face between \((x,y)\) and \((x,y+1)\), including boundary faces with an absent endpoint. Normalize the chosen exterior port to the west port of \((0,0)\), as in the structural theorem. The boundary bits are fixed: the other exterior port is south at the southeast block if \(h=w\), east if \(h=w+1\). Every internal horizontal face in the top row has bit zero. Indeed, if such a face were active, its two facing top corners would both be absent. Since the north boundary ports are unselected, each of these two corners would require its own facing midpoint to be selected. This contradicts the shared bit one.
 
@@ -72,14 +118,14 @@ The remaining horizontal bits are the prescribed boundary bits. Induction on row
 
 Next, the corner selections themselves are unique. Within a block the sum of the two corners incident with a face is \(1-z\). Across a shared face the same equation holds for a facing pair. Knowing the northwest corner bit in any one block determines its northeast, southeast and southwest bits in succession. Along a row the northeast bit determines the northwest bit of the next block via the seam equation; the same reasoning works backwards. Each row has an anchor on the forced staircase: at \((y,y)\) the active west face forces the northwest corner to zero, or, in the last row when \(h=w+1\), at \((w-1,w)\) the active north face forces it to zero. This fixes all corners in every row, independently of the choice of switch.
 
-It remains only to choose the endpoints of active faces. Let \(L=w+h-1\) be the number of path blocks. Writing \(I_\ell,O_\ell\) for the incoming and outgoing port selections on path block \(\ell\), the two boundary bits are one, the seam equations are \(O_\ell+I_{\ell+1}=1\), and local domination gives \(I_\ell+O_\ell\ge1\). Their sum is \(L+1\), so there is exactly one double-selection block. Once \(I_\ell=0\) the next incoming selection must be zero, hence the double-selection index specifies all path-port choices. In a full rectangle the before/after supports restrict the switching index to \(1\le k\le L-2\). Conversely every such index gives an independent tight cover by the explicit construction in the structural paper. All remaining freedom is this index. There are four allowed orientations for a square and two for a near-square; their exterior midpoint choices at the top corner blocks are distinct. Each admissible orientation has \(L-2=w+h-3\) choices. The resulting families are disjoint because each has a different unique selected exterior midpoint incident with a top corner block; within one family the incoming-port selections identify \(k\). Hence \(4(2m-3)\) and \(2(2m-2)\), respectively.
+It remains only to choose the endpoints of active faces. Let \(L=w+h-1\) be the number of path blocks. Writing \(I_\ell,O_\ell\) for the incoming and outgoing port selections on path block \(\ell\), the two boundary bits are one, the seam equations are \(O_\ell+I_{\ell+1}=1\), and local domination gives \(I_\ell+O_\ell\ge1\). Their sum is \(L+1\), so there is exactly one double-selection block. Once \(I_\ell=0\) the next incoming selection must be zero, hence the double-selection index specifies all path-port choices. In a full rectangle the before/after supports restrict the switching index to \(1\le k\le L-2\). Conversely, every such index gives an independent tight cover by the explicit construction in Theorem 4 of \cite{structural}. All remaining freedom is this index. There are four allowed orientations for a square and two for a near-square; their exterior midpoint choices at the top corner blocks are distinct. Each admissible orientation has \(L-2=w+h-3\) choices. The resulting families are disjoint because each has a different unique selected exterior midpoint incident with a top corner block; within one family the incoming-port selections identify \(k\). Hence, \(4(2m-3)\) and \(2(2m-2)\), respectively.
 
 For elongated rectangles no independent cover of size 2wh+1 exists. The zero count concerns sets of size $2wh+1$; it does not count the minimum sets of size $2wh+2$. No formula for all ordinary near-square optimum counts is claimed here.
 
 
 
 \subsection*{Stabilization of minimum-set counts at coarse width three}
-\textbf{Theorem 2 (width three).} For a full \(3\)-by-\(h\) rectangle,
+\textbf{Theorem 2 (Stabilization of ordinary and independent minimum-set counts at coarse width three).} For a full \(3\)-by-\(h\) rectangle,
 
 \begin{center}\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{llll}
@@ -95,7 +141,7 @@ The fixed three-row occupancy pattern repeats; normalizing costs by subtracting 
 For clarity, let \(F_h\) denote the entire normalized continuation table after \(h\) coarse rows, and \(T\) the same normalized three-row transition at every height. Then \(F_{h+1}=T(F_h)\). If \(F_a=F_{a+1}\), induction gives \(F_h=F_a\) for all \(h\ge a\). Terminal evaluation keeps precisely the entries with empty pending set, takes the minimum cost and sums the multiplicities at that cost. It is consequently constant after height \(a\); restoring the subtracted \(6h\) gives the displayed minimum. The earlier independent height \(h=6\) is a separate finite calculation.
 
 \section*{4. Other fixed widths and the failure of universal stabilization}
-\textbf{Theorem 3 (other stabilized widths).} For full coarse strips the following stabilized counts are exact:
+\textbf{Theorem 3 (Exact stabilized minimum-set counts in narrow strips).} For full coarse strips the following stabilized counts are exact:
 
 \begin{center}\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lllll}
@@ -111,7 +157,42 @@ For clarity, let \(F_h\) denote the entire normalized continuation table after \
 \bottomrule\end{tabular}\end{center}
 The complete normalized vector equalities for w=1 are at heights 4/5 (13 ordinary and 10 independent states); for w=2 at 7/8 (139 ordinary states) and 5/6 (55 independent states). For w=4 independent, equality at 8/9 involves 1900 states, with height 7 checked separately. The row semantics and stabilization induction from the preceding section prove all later heights.
 
-\textbf{Theorem 4 (ordinary growth).} For width four in ordinary mode, for every \(h\ge8\) the number of minimum dominating subsets is at least $2^{\lfloor(h-8)/3\rfloor}$. Write $h=8+3k+r$, $0\leq r<3$. Encode a fine-row subset \(S\) as \(\sum_{x\in S}2^x\), with \(0\le x<12\). At boundary state \(s=(2124,769)\), the two integers encode the previous chosen row and pending domination row. There is a one-coarse-row loop \(U\) of cost \(8\) and a three-coarse-row loop \(W\) of cost \(24\). A prefix P of six coarse rows and cost 49 reaches s; a two-coarse-row suffix Q of cost 17 leaves no pending vertices. At each of \(k\) positions choose \(UUU\) or \(W\), then use \(r\) copies of \(U\) and the suffix \(Q\). The length is 3h fine rows and cost is 8h+2, known optimal by the separate rectangle theorem (both minima are $2wh+1$ for $w,h\geq 3$ and $|w-h|\leq 1$, and $2wh+2$ otherwise). The two equal-length words begin with different row masks, so binary choices inject into distinct original subsets.  More generally the same words give the stronger lower bound \(f(h-8)\), where \(f(0)=f(1)=f(2)=1\) and \(f(t)=f(t-1)+f(t-3)\) for \(t\ge3\): partition the remaining coarse rows into words of lengths one and three. The two words start with different masks, so the resulting concatenations decode uniquely.
+\textbf{Theorem 4 (Exponential growth of ordinary minimum dominating-set counts at coarse width four).} For width four in ordinary mode, for every \(h\ge8\) the number of minimum dominating subsets is at least $2^{\lfloor(h-8)/3\rfloor}$. Write $h=8+3k+r$, $0\leq r<3$. Encode a fine-row subset \(S\) as \(\sum_{x\in S}2^x\), with \(0\le x<12\). At boundary state \(s=(2124,769)\), the two integers encode the previous chosen row and pending domination row. There is a one-coarse-row loop \(U\) of cost \(8\) and a three-coarse-row loop \(W\) of cost \(24\). A prefix P of six coarse rows and cost 49 reaches s; a two-coarse-row suffix Q of cost 17 leaves no pending vertices. At each of \(k\) positions choose \(UUU\) or \(W\), then use \(r\) copies of \(U\) and the suffix \(Q\). The length is 3h fine rows and cost is 8h+2, optimal by Theorem 3 of \cite{structural} (both minima are $2wh+1$ for $w,h\geq 3$ and $|w-h|\leq 1$, and $2wh+2$ otherwise). The two equal-length words begin with different row masks, so binary choices inject into distinct original subsets.  More generally the same words give the stronger lower bound \(f(h-8)\), where \(f(0)=f(1)=f(2)=1\) and \(f(t)=f(t-1)+f(t-3)\) for \(t\ge3\): partition the remaining coarse rows into words of lengths one and three. The two words start with different masks, so the resulting concatenations decode uniquely.
+
+
+Figure~\ref{fig:binary-words} shows the two alternatives of equal length and cost that produce the binary choices in Theorem 4.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(145,44)
+\put(0,18){\framebox(13,8){$s$}}
+\put(132,18){\framebox(13,8){$s$}}
+\put(13,22){\rule{5mm}{0.35pt}}
+\put(18,12){\rule{0.35pt}{20mm}}
+\put(18,32){\rule{5mm}{0.35pt}}
+\put(24,32){\makebox(0,0){$\scriptstyle>$}}
+\put(25,28){\framebox(20,8){$U$}}
+\put(45,32){\rule{8mm}{0.35pt}}
+\put(54,32){\makebox(0,0){$\scriptstyle>$}}
+\put(55,28){\framebox(20,8){$U$}}
+\put(75,32){\rule{8mm}{0.35pt}}
+\put(84,32){\makebox(0,0){$\scriptstyle>$}}
+\put(85,28){\framebox(20,8){$U$}}
+\put(105,32){\rule{22mm}{0.35pt}}
+\put(18,12){\rule{25mm}{0.35pt}}
+\put(44,12){\makebox(0,0){$\scriptstyle>$}}
+\put(45,8){\framebox(40,8){$W$}}
+\put(85,12){\rule{42mm}{0.35pt}}
+\put(127,12){\rule{0.35pt}{20mm}}
+\put(127,22){\rule{3mm}{0.35pt}}
+\put(131,22){\makebox(0,0){$\scriptstyle>$}}
+\put(65,40){\makebox(0,0){\small $UUU$: three coarse rows, cost 24}}
+\put(65,3){\makebox(0,0){\small $W$: three coarse rows, cost 24}}
+\end{picture}
+\caption{Two different words return to the same boundary state \(s=(2124,769)\) at the same cost and length. Their first fine-row masks differ (801 versus 777). The prefix \(P\) reaches \(s\); each of \(k\) independent choices of the upper or lower path preserves \(s\), and the suffix completes domination after the remaining loops. Thus different binary words give distinct minimum dominating sets. The actual row masks and optimality argument are given in Theorem 4.}
+\label{fig:binary-words}
+\end{figure}
 
 For reproducibility, the following lists give the actual chosen fine-row masks, in row order:
 \[
@@ -126,25 +207,19 @@ For reproducibility, the following lists give the actual chosen fine-row masks, 
 The transition rule checks each word against the periodic occupied rows. The prefix reaches \(s\), both loops return to \(s\), and the suffix ends with zero pending columns. The four word transitions can be verified directly with the recurrence in Section 2; they are also checked by the accompanying reference program.
 
 \section*{5. Proof data and reproducibility}
-The exact finite recurrence above can be implemented directly using integer row masks. The accompanying \emph{reader-replay.py} provides a standard-library reference implementation and small finite checks, independent of the formalization. The full stabilization certificates and all-height proofs accompany the revised source snapshot; the verification supplement gives the precise statement and version correspondence. The \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{original release} remains available.
- \section*{6. Related work and scope}
-Bickle's conjecture and diagonal construction for the finite Sierpinski carpet graph are recorded in \cite{bickle}. The original exact theorem has already been solved independently \cite{iis,lts}; we do not claim priority for it.
-
-Domination and independent domination of unperforated grids have been studied in \cite{goncalves,crevals}. Mertens's transfer algorithm \cite{mertens} counts dominating subsets by cardinality in several regular unperforated grid families. Related octagonal graphs use a different geometry \cite{octagonal}. Extended supergrid graphs have also been studied \cite{hung}. The general transfer and finite elimination methods are established techniques. The new results here concern the specified periodically centre-deleted blocks and their masks. The coefficient of lowest nonzero degree of a domination polynomial counts minimum ordinary dominating sets; \cite{a350820} gives such counts for ordinary full grids. Our results concern the exact independent counts and contrasting ordinary growth for the perforated family. The literature comparison is limited to the accessible sources.
-
+The \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/reader-replay.py}{reference implementation} reproduces the row-transfer checks in standard-library Python. The \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/ChallengeAll.lean}{formal statements}, \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/SolutionAll.lean}{proof source} and \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/VERIFICATION-SUPPLEMENT.md}{verification supplement} belong to the same fixed source revision.
 
 \section*{Acknowledgments}
-This work was carried out with the assistance of GPT-6.2. No independent human peer review is claimed.
+This work was carried out with substantial assistance from GPT-6.2.
 
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{bickle} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A291775 (including the conjecture and construction by A. Bickle). \url{https://oeis.org/A291775}.
 \bibitem{iis} \emph{The domination number of the finite Sierpinski carpet graph}, Is It Solved?, IIS:2611.00403, 29 November 2026. \href{https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph}{Record}.
 \bibitem{lts} Left to Solve, merged proof PR 77207. \href{https://github.com/lefttosolve2/open-math-agents/pull/77207}{Repository record}.
-\bibitem{goncalves} D. Gon\c{c}alves, A. Pinlou, M. Rao and S. Thomass\'e, The domination number of grids (2011). \href{https://doi.org/10.1137/11082574}{doi:10.1137/11082574}.
-\bibitem{crevals} S. Crevals and P. R. J. \"Osterg{\aa}rd, Independent domination of grids, \emph{Discrete Mathematics} 338 (2015), 1379--1384. \href{https://doi.org/10.1016/j.disc.2015.02.015}{doi:10.1016/j.disc.2015.02.015}.
 \bibitem{mertens} S. Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, \emph{Journal of Integer Sequences} 27 (2024), Article 24.7.6. \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html}{Article}.
-\bibitem{octagonal} M. Mihajlov Carevi\'c, Domination number on an octagonal chain and an octagonal grid, \emph{Ukrainian Mathematical Journal} 76 (12), 1738--1751. \href{https://doi.org/10.3842/umzh.v76i12.7995}{doi:10.3842/umzh.v76i12.7995}.
-\bibitem{hung} Hung et al., Domination and Independent Domination in Extended Supergrid Graphs, \emph{Algorithms} 15 (2022), 402. \href{https://doi.org/10.3390/a15110402}{doi:10.3390/a15110402}.
 \bibitem{a350820} OEIS Foundation Inc., entry A350820, \url{https://oeis.org/A350820}.
+\bibitem{jaharialikhani} S. Jahari and S. Alikhani, On the independent domination polynomial of a graph, \emph{Discrete Applied Mathematics} 289 (2021), 416--426. \href{https://doi.org/10.1016/j.dam.2020.10.019}{DOI}.
+\bibitem{structural} T. Bakhodirkhodzhaev, Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775), 2026. \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/structural-paper.pdf}{Companion paper, version 1.1.0}.
 \end{thebibliography}
 \end{document}

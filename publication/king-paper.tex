@@ -11,35 +11,39 @@
 \title{Domination and minimum dominating-set counts in a periodic perforated king graph}
 \author{Timur Bakhodirkhodzhaev}
 \date{30 November 2026; revised 3 December 2026}
+\hypersetup{pdftitle={Domination and minimum dominating-set counts in a periodic perforated king graph},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={king graph; Chebyshev adjacency; periodic vertex deletion; domination number; independent domination number; minimum dominating-set counts},pdfsubject={Combinatorics; graph theory; MSC 05C69}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For the three-column king graph of height $3h$, with the center of every $3$-by-$3$ block deleted, we prove for all integers $h\geq 1$ that the ordinary and independent domination numbers equal $h+1$. Exactly $\max(2,h)$ minimum dominating subsets exist, and every such subset is independent. The proof uses side-column coverage and the structure of the gap sequence of selected rows. This adjacency model is distinct from ordinary perforated grid graphs.
+For the three-column king graph of height \(3h\), with the center of every \(3\)-by-\(3\) block deleted, we prove for all integers \(h\ge1\) that the domination number and independent domination number equal \(h+1\). Exactly \(\max(2,h)\) minimum dominating subsets exist, and every such subset is independent. The proof uses side-column coverage and the structure of the gap sequence of selected rows. The periodic perforation is an induced subgraph of a rectangular king graph with Chebyshev adjacency, distinct from Manhattan adjacency of ordinary perforated block grids.
 \end{abstract}
+\noindent\textbf{Keywords:} king graph; Chebyshev adjacency; periodic vertex deletion; domination number; independent domination number; minimum dominating-set counts. \textbf{MSC 2020:} 05C69.
 \section*{1. A periodic perforated king graph}
-For an integer \(h\ge1\), let \(K_h\) have vertices \((x,y)\), where \(x\in\{0,1,2\}\) and \(0\le y<3h\), except \((1,3j+1)\) for \(0\le j<h\). Distinct vertices are adjacent when \(\max(|x-x'|,|y-y'|)=1\). Let \(\gamma\) and \(i\) denote the minimum cardinalities of dominating and independent dominating subsets, and \(c_o,c_i\) their respective counts. \textbf{Theorem.} For every such \(h\),
+The ordinary carpet problem in \href{https://oeis.org/A291775}{OEIS A291775} motivates this periodic deletion pattern with king adjacency. Mertens studies domination polynomials of unperforated king graphs in \emph{Journal of Integer Sequences} 27 (2024), \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html}{Article 24.7.6}. We determine both minima and count all optimal subsets for the periodically perforated strip.
+
+For an integer \(h\ge1\), let \(K_h\) have vertices \((x,y)\), where \(x\in\{0,1,2\}\) and \(0\le y<3h\), except \((1,3j+1)\) for \(0\le j<h\). Distinct vertices are adjacent when \(\max(|x-x'|,|y-y'|)=1\). Let \(\gamma\) and \(i\) denote the minimum cardinalities of dominating and independent dominating subsets, and \(c_o,c_i\) their respective counts. \textbf{Theorem (Exact domination and minimum dominating-set counts in the periodic perforated king strip).} For every such \(h\),
 
 \[
-\gamma(K_h)=i(K_h)=h+1,\qquad c_o=c_i=\max(2,h).
+\gamma(K_h)=i(K_h)=h+1,\qquad c_o=c_i=\max(2,h),
 \]
 and every minimum dominating set is independent.
 
-Each side column has \(3h\) vertices. Only selected vertices at horizontal distance at most one from that side can dominate them; each covers at most three consecutive side rows. Therefore at least \(h\) eligible vertices are necessary on each side. If exactly \(h\) are eligible, their clipped intervals must be disjoint triples partitioning the \(3h\) rows. The unique partition starts at row \(0\) and has centers \(3j+1\), \(0\le j<h\).
+Each side column has \(3h\) vertices. Only selected vertices at horizontal distance at most one from that side can dominate them; each covers at most three consecutive side rows. Therefore, at least \(h\) eligible vertices are necessary on each side. If exactly \(h\) are eligible, their clipped intervals must be disjoint triples partitioning the \(3h\) rows. The unique partition starts at row \(0\) and has centers \(3j+1\), \(0\le j<h\).
 
-Suppose a dominating set has at most \(h\) vertices. Both side bounds force size \(h\), with every vertex eligible on both sides, hence in the middle column. Its rows must be the deleted centers \(3j+1\), a contradiction. Thus \(\gamma(K_h)\ge h+1\).
+Suppose a dominating set has at most \(h\) vertices. Both side bounds force size \(h\), with every vertex eligible on both sides, hence in the middle column. Its rows must be the deleted centers \(3j+1\), a contradiction. Thus, \(\gamma(K_h)\ge h+1\).
 
-For any \(h\ge1\), the middle-column rows \(0,2,5,\ldots,3h-1\) are present. Their consecutive gaps are at most three and at least two; the first and last rows are included. They dominate all three columns and are independent. This proves \(\gamma(K_h)=i(K_h)=h+1\).
+For any \(h\ge1\), choose the middle-column row \(0\) and rows \(3j-1\) for \(1\le j\le h\). These \(h+1\) rows are present. Their consecutive gaps are at most three and at least two; the first and last rows are included. They dominate all three columns and are independent. This proves \(\gamma(K_h)=i(K_h)=h+1\).
 
-Let \(D\) be any minimum dominating set, and write \(a,b,c\) for the numbers of its vertices in the left, middle and right columns. The side bounds give \(a+b\ge h\), \(b+c\ge h\); since \(a+b+c=h+1\), we have \(a,c\le1\). If \(a=1\), exactly \(h\) selected vertices are eligible on the right, and their rows must be \(3j+1\); no middle-column vertex is then possible. The same holds if \(c=1\). For \(h\ge2\), however, \(b\ge h-1>0\). Thus \(a=c=0\).
+Let \(D\) be any minimum dominating set, and write \(a,b,c\) for the numbers of its vertices in the left, middle and right columns. The side bounds give \(a+b\ge h\), \(b+c\ge h\); since \(a+b+c=h+1\), we have \(a,c\le1\). If \(a=1\), exactly \(h\) selected vertices are eligible on the right, and their rows must be \(3j+1\); no middle-column vertex is then possible. The same holds if \(c=1\). For \(h\ge2\), however, \(b\ge h-1>0\). Thus, \(a=c=0\).
 
-Order the \(h+1\) selected middle-column rows as \(y_0<\cdots<y_h\). Since rows \(1\) and \(3h-2\) are deleted, domination of the endpoints forces \(y_0=0\), \(y_h=3h-1\). All consecutive gaps are at most three; their sum is \(3h-1\), so exactly one is two and the others are three. Conversely for each \(k\in\{0,\ldots,h-1\}\) put
+Order the \(h+1\) selected middle-column rows as \(y_0<\cdots<y_h\). Since rows \(1\) and \(3h-2\) are deleted, domination of the endpoints forces \(y_0=0\), \(y_h=3h-1\). All consecutive gaps are at most three; their sum is \(3h-1\), so exactly one is two and the others are three. Conversely, for each \(k\in\{0,\ldots,h-1\}\) put
 \[
  y_j=3j-\mathbf 1_{\{j>k\}},\qquad 0\le j\le h.
 \]
-All these rows are present, the gaps guarantee domination and independence, and the position of the short gap distinguishes the sets. Thus there are exactly \(h\) minima when \(h\ge2\).
+All these rows are present, the gaps guarantee domination and independence, and the position of the short gap distinguishes the sets. Thus, there are exactly \(h\) minima when \(h\ge2\).
 
-For \(h=1\), if \(a=c=0\) then the middle-column endpoints at rows \(0,2\) are forced. Otherwise one side equality gives \(b=0\), hence \(a=c=1\), both at row \(1\). Both sets are independent and dominating. This proves the claimed count \(\max(2,h)\) in every case. Figure~\ref{fig:king} illustrates one of the three optima at height $h=3$.
+For \(h=1\), if \(a=c=0\) then the middle-column endpoints at rows \(0,2\) are forced. Otherwise, one side equality gives \(b=0\), hence \(a=c=1\), both at row \(1\). Both sets are independent and dominating. This proves the claimed count \(\max(2,h)\) in every case. Figure~\ref{fig:king} illustrates one of the three optima at height $h=3$.
 
 \begin{figure}[htbp]\centering
 \setlength{\unitlength}{1mm}\begin{picture}(24,56)
@@ -70,9 +74,7 @@ For \(h=1\), if \(a=c=0\) then the middle-column endpoints at rows \(0,2\) are f
 \end{picture}\caption{A minimum independent dominating set for \(h=3\). Filled circles select the middle-column rows \(0,2,5,8\); absent centers are not vertices. Rows increase downwards.}\label{fig:king}\end{figure}
 
 \section*{2. Proof data}
-The theorem is accompanied by a formal Lean proof. The statement, source and verification details are available in the \href{https://github.com/TimurAutomation/domination-in-perforated-grids}{research repository}; the original proof is preserved in \href{https://github.com/TimurAutomation/domination-in-perforated-grids/tree/v1.0.0}{version 1.0.0}.
-\section*{3. Related work and scope}
-Mertens, \emph{Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph}, JIS 27 (2024), \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html}{article 24.7.6}, \url{https://arxiv.org/abs/2408.08053}, studies domination counts in unperforated king graphs. Our periodic deleted-center graph is a different graph. See also OEIS A291775, \url{https://oeis.org/A291775}, for the distinct ordinary Sierpinski carpet graph that motivated this extension. The periodic deletion changes the admissible row patterns, so the full-grid counts do not give the formula above.
+The theorem is accompanied by a formal Lean proof. The exact accepted \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/ChallengeAll.lean}{formal statements}, \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/SolutionAll.lean}{proof source} and \href{https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/VERIFICATION-SUPPLEMENT.md}{verification supplement} are preserved in the same immutable source revision.
 \section*{Acknowledgments}
-This work was carried out with the assistance of GPT-6.2. No independent human peer review is claimed.
+This work was carried out with substantial assistance from GPT-6.2.
 \end{document}

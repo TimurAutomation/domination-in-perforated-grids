@@ -1,0 +1,110 @@
+{
+  "structural": {
+    "title": "Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)",
+    "author": "Timur Bakhodirkhodzhaev",
+    "msc": [
+      "05C69"
+    ],
+    "keywords": [
+      "domination number",
+      "independent domination number",
+      "lower independence number",
+      "perforated block grid graph",
+      "Sierpinski carpet graph",
+      "induced square lattice graph",
+      "staircase criterion",
+      "row-transfer dynamic programming",
+      "domination gap"
+    ],
+    "abstract_tex": "We study domination and independent domination of perforated block grid graphs, finite induced square-lattice graphs obtained by replacing each occupied coarse cell with the boundary of a \\(3\\)-by-\\(3\\) block. The finite Sierpinski carpet graph (OEIS A291775) is a special case. For a mask of \\(B\\) blocks we give a lower bound \\(2B\\), constructive upper bounds, and stronger bounds under a complete-frame condition. On full coarse rectangles \\(w,h\\ge3\\), both domination numbers are \\(2wh+1\\) if \\(|w-h|\\le1\\) and \\(2wh+2\\) otherwise. A staircase criterion distinguishes \\(2B+1\\) from \\(2B+2\\) for complete frames with a unique source and sink in each diagonal orientation. Exact row-transfer dynamic programming computes both minima and counts their minimizing subsets for arbitrary finite masks. A connected complete-frame family of coarse width 11, indexed by \\(n\\ge1\\), has additive gap \\(i-\\gamma\\ge\\lceil n/2\\rceil-2\\). The proofs combine incidence counting, local rigidity and finite certificates.",
+    "theorem_headings": [
+      "Theorem 1 (Bounds for domination and independent domination).",
+      "Theorem 2 (Domination bounds for complete frames).",
+      "Theorem 3 (Exact domination and independent domination of rectangles).",
+      "Theorem 4 (Staircase criterion for framed masks with unique diagonal extrema).",
+      "Theorem 5 (Exact row-transfer algorithm for domination and minimum-set counting).",
+      "Theorem 6 (Domination versus independent domination: unbounded gap at fixed coarse width)."
+    ],
+    "source_baseline_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+    "previous_public_record": {
+      "existing_preprint": "https://hexagonmath.org/2612.00045v2"
+    },
+    "manuscript_revision_date": "2026-12-03",
+    "paper_file": "structural-paper.pdf",
+    "tex_file": "structural-paper.tex",
+    "pdf_sha256": "29d61fcf6af49ca5b9ed78c30f49d06bcbe91cd4184344fee01421cffc8c494e",
+    "tex_sha256": "f0c373b25f1752295e4c382e49385ca0d39c090a9588d7501d7ebdcaf33d21ef",
+    "language": "en",
+    "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version."
+  },
+  "enumeration": {
+    "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
+    "author": "Timur Bakhodirkhodzhaev",
+    "msc": [
+      "05C69"
+    ],
+    "keywords": [
+      "minimum dominating sets",
+      "minimum independent dominating sets",
+      "perforated block grid graph",
+      "domination polynomial",
+      "independent domination polynomial",
+      "fixed-width strips",
+      "eventual stabilization",
+      "exponential growth",
+      "transfer matrix"
+    ],
+    "abstract_tex": "We count minimum dominating and minimum independent dominating sets in finite perforated block grids. The number of independent minima is \\(8m-12\\) on an \\(m\\)-by-\\(m\\) coarse square and \\(4m-4\\) on an \\(m\\)-by-\\((m+1)\\) rectangle, for \\(m\\ge3\\). At coarse widths one, two and three, the ordinary and independent counts eventually stabilize at \\((98,18)\\), \\((992,128)\\), and \\((7098,1152)\\), respectively. At coarse width four the independent count stabilizes at 4608, whereas for height \\(h\\ge8\\) the ordinary count is at least \\(2^{\\lfloor(h-8)/3\\rfloor}\\). The exact counts and the lower bound concern the coefficients of lowest nonzero degree in the respective domination polynomials. Counts distinguish vertex subsets, not symmetry orbits. Proofs use staircase rigidity, row transfer and equality of full normalized state vectors.",
+    "theorem_headings": [
+      "Theorem 1 (Exact minimum independent dominating-set counts in near-square rectangles).",
+      "Theorem 2 (Stabilization of ordinary and independent minimum-set counts at coarse width three).",
+      "Theorem 3 (Exact stabilized minimum-set counts in narrow strips).",
+      "Theorem 4 (Exponential growth of ordinary minimum dominating-set counts at coarse width four)."
+    ],
+    "source_baseline_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+    "previous_public_record": {
+      "existing_version_doi": "10.5281/zenodo.24774415",
+      "concept_doi": "10.5281/zenodo.24699662"
+    },
+    "manuscript_revision_date": "2026-12-03",
+    "paper_file": "enumeration-paper.pdf",
+    "tex_file": "enumeration-paper.tex",
+    "pdf_sha256": "57fdf9c65586a42f10e1f90122f77c3f34f62bc56e2677b360d3033147ac519d",
+    "tex_sha256": "35c93dec3cc56d26fe3417047fbdd667b59e70091726263cacc7bb4a2f447cc1",
+    "language": "en",
+    "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version."
+  },
+  "king": {
+    "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
+    "author": "Timur Bakhodirkhodzhaev",
+    "msc": [
+      "05C69"
+    ],
+    "keywords": [
+      "king graph",
+      "Chebyshev adjacency",
+      "periodic vertex deletion",
+      "domination number",
+      "independent domination number",
+      "minimum dominating-set counts"
+    ],
+    "abstract_tex": "For the three-column king graph of height \\(3h\\), with the center of every \\(3\\)-by-\\(3\\) block deleted, we prove for all integers \\(h\\ge1\\) that the domination number and independent domination number equal \\(h+1\\). Exactly \\(\\max(2,h)\\) minimum dominating subsets exist, and every such subset is independent. The proof uses side-column coverage and the structure of the gap sequence of selected rows. The periodic perforation is an induced subgraph of a rectangular king graph with Chebyshev adjacency, distinct from Manhattan adjacency of ordinary perforated block grids.",
+    "theorem_headings": [
+      "Theorem (Exact domination and minimum dominating-set counts in the periodic perforated king strip)."
+    ],
+    "source_baseline_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+    "previous_public_record": {
+      "existing_public_pdf": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/king-paper.pdf"
+    },
+    "manuscript_revision_date": "2026-12-03",
+    "paper_file": "king-paper.pdf",
+    "tex_file": "king-paper.tex",
+    "pdf_sha256": "df3ae0d5363e554c9b15f014f289290bcba98817ba4134b2c7a0b3c58fba2b0d",
+    "tex_sha256": "cd1239269639ffff7c51704f6ed0ad12fc0bbcffe2aae866ef3e9213b63c707c",
+    "language": "en",
+    "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version."
+  }
+}
