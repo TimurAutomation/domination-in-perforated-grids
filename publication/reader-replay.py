@@ -78,7 +78,35 @@ def witness(mask,rows,independent):
 
 FRAME_WITNESSES = [(False, [1198370, 8, 299601, 1048580, 0, 262145, 1050916, 0, 262729, 1067012, 0, 266753, 1065540, 2112, 270593, 1049604, 2048, 262657, 1048580, 262144, 524289, 149796, 1048576, 299593], 74), (True, [1198373, 0, 299593, 1048580, 0, 262145, 1050916, 0, 262729, 1067012, 4096, 270849, 1050948, 16384, 266817, 1050628, 0, 264705, 1048580, 0, 262145, 1198372, 0, 1348169], 75)]
 
+def check_pump_words():
+    full=(1<<12)-1
+    middle=full^sum(1<<i for i in range(1,12,3))
+    P=(585,2048,292,1097,256,2084,649,0,2404,777,32,2180,529,64,2316,801,0,2124)
+    U=(801,0,2124)
+    W=(777,32,2180,529,64,2316,801,0,2124)
+    Q=(777,32,2180,529,68,2321)
+    def follow(word,state,terminal_word=False):
+        prev,pending=state
+        cost=0
+        for j,s in enumerate(word):
+            occ=(full,middle,full)[j%3]
+            nxt=0 if terminal_word and j+1==len(word) else (full,middle,full)[(j+1)%3]
+            assert not (s&~occ) and not (pending&~s)
+            pending=occ&~(prev|s|(s<<1)|(s>>1))
+            assert not (pending&~nxt)
+            prev=s
+            cost+=s.bit_count()
+        return (prev,pending),cost
+    state=(2124,769)
+    assert follow(P,(0,0))==(state,49)
+    assert follow(U,state)==(state,8)
+    assert follow(W,state)==(state,24)
+    assert follow(Q,state,True)[0][1]==0 and follow(Q,state,True)[1]==17
+    assert U[0]!=W[0] and len(W)==3*len(U)
+    print("pumping identities P/U/W/Q, exact costs and unique decoding PASS",flush=True)
+
 if __name__=="__main__":
+    check_pump_words()
     # Use the transposed eight-block shape to keep the fine width nine.
     gap={(0,0),(0,2),(1,0),(1,1),(1,2),(1,3),(2,1),(2,2)}
     for mode,expected in [(False,(19,147)),(True,(20,3834))]:
