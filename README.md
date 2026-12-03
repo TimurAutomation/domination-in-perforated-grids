@@ -39,6 +39,10 @@ Write B for the coarse-mask size, gamma and i for minimum dominating and indepen
 
 The general port identity and constructive bounds support these theorems; auxiliary finite censuses and stronger analytic corollaries are not additional independently compared declarations. The paper does not claim a universal closed-form classification or worldwide priority.
 
+## Reproduce the finite mathematics without Lean
+
+From the repository root, run python publication/reader-replay.py (Python 3.10+, standard library only) for the eight-block exact minima/counts, all seven strip fixed-point identities and explicit frame/residual witnesses. Run python publication/reader-rup.py --manifest to reconstruct the three exact CNFs and compare their hashes; omit --manifest to replay the frozen RUP refutations (potentially several minutes). --case 1, --case 2, or --case 3 selects a refutation. Do not run these assertion-based checks with -O. These finite reference checks complement the analytic arguments and formal proof; they are not a fresh universal kernel replay.
+
 ## Reproduce the formal snapshot
 
 Lean 4.36.0; Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842, with the committed Lake manifest. The exact independently specified module is [ChallengeAll.lean](ChallengeAll.lean); its proof holes are intentional. The proved counterpart is [SolutionAll.lean](SolutionAll.lean), which imports no Challenge. [comparator.json](comparator.json) selects all 17 target names. [source-lock.json](source-lock.json) records the 369 files in the exact accepted dependency closure. The other 19 root modules are retained individual statement/combined-proof modules, not additional unified targets. All 388 use the module system.
