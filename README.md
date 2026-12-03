@@ -1,33 +1,24 @@
-# Domination and enumeration in perforated grids
+# Domination and Enumeration in Perforated Block Grids
 
 Research by Timur Bakhodirkhodzhaev. This work was carried out with substantial assistance from GPT-6.2.
 
-A coarse lattice cell is replaced by the eight boundary points of a disjoint 3-by-3 block. Ordinary adjacency is Manhattan distance one; the king-strip paper uses Chebyshev distance one. The original Sierpinski-carpet formula (OEIS A291775) is already known; the subject here is the extension family.
+A coarse lattice cell is replaced by the eight boundary points of a disjoint 3-by-3 block. Ordinary adjacency is Manhattan distance one; the king-strip section uses Chebyshev distance one. The original Sierpinski-carpet formula (OEIS A291775) is already known; the subject here is the extension family.
 
-## Read the mathematics
+## Article and results
 
-- [Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)](publication/structural-paper.pdf) ([TeX](publication/structural-paper.tex)): incidence bounds, exact rectangle and staircase theorems, arbitrary-mask transfer, separation of ordinary and independent minima.
-- [Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph](publication/enumeration-paper.pdf) ([TeX](publication/enumeration-paper.tex)): near-square counts, strip stabilization, exponential ordinary growth.
-- [Domination and minimum dominating-set counts in a periodic perforated king graph](publication/king-paper.pdf) ([TeX](publication/king-paper.tex)): independent and ordinary minima and all optimal subsets.
-- [Verification supplement](publication/VERIFICATION-SUPPLEMENT.md): exact inputs and acceptance evidence. [Formalization metadata](formalization.yaml).
+**[Domination and Enumeration in Perforated Block Grids](publication/unified/article.pdf)** · [Source (TeX)](publication/unified/article.tex) · [BibTeX](publication/unified/citation.bib)
 
-The [original release v1.0.0](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.0.0) and [v1.1.0](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.1.0) preserve their original source and paper versions. Earlier scholarly records are [Hexagon structural v2](https://hexagonmath.org/2612.00045v2), [Zenodo enumeration v1.1](https://doi.org/10.5281/zenodo.24774415) and [MathWorld's Perforated Block Grid Graph entry](https://mathworld.wolfram.com/PerforatedBlockGridGraph.html) (which cites structural v1). The current editorial revision retains the exact accepted formal source at commit cabdbc328e46c900f06a00e36a57b3af6643fc3f; no new theorem is claimed. Cite the exact paper version, not a prior DOI for new bytes.
-
-## Mathematical results
-
-The three papers answer questions about related graph families, with distinct adjacency in the king graph.
-
-| Subject | Main mathematical results |
+| Mathematical question | Main result |
 |---|---|
-| Structural domination | General incidence bounds; exact minima on full rectangles w,h ≥ 3: 2wh+1 when the dimensions differ by at most one and 2wh+2 otherwise; staircase criterion for complete frames with unique diagonal extrema; exact arbitrary-mask row-transfer algorithm; unbounded additive gap on connected complete-frame graphs of fixed coarse width. |
-| Minimum dominating-set enumeration | Exact independent counts 8m−12 for m×m and 4m−4 for m×(m+1), m ≥ 3; eventual stabilization on narrow strips; exponential lower bound on ordinary minimum-set counts at coarse width four (h ≥ 8). |
-| Periodic perforated king graphs | Both minima equal h+1 on the stated three-column periodic graph; exactly max(2,h) optimal subsets, all independent. |
+| Domination of full coarse rectangles | For w,h ≥ 3, both minima are 2wh+1 if the dimensions differ by at most one, and 2wh+2 otherwise. |
+| Framed and arbitrary masks | Incidence bounds, an exact staircase criterion under unique diagonal extrema, and an exact row-transfer recurrence for minima and counts. |
+| Separation of domination parameters | Connected complete-frame graphs of fixed coarse width 11 can have an unbounded additive gap between independent and ordinary domination. |
+| Counting minimum sets | Exact independent counts for squares and adjacent-dimension rectangles; stabilization in narrow strips and an exponential lower bound on ordinary optimum counts at width four. |
+| Periodic king graph | For h ≥ 1 in the specified three-column strip of height 3h, both minima are h+1 and both optimum counts are max(2,h). |
 
-For the complete hypotheses, statements and proofs see the articles above. The known Sierpinski carpet formula is the historical starting point, not a new priority claim. Finite examples, auxiliary bounds and limitations are identified within the papers.
+The [mathematical result index](publication/PUBLIC-CITATION-INDEX.md) gives exact hypotheses and theorem locations. See the [formal statement index](publication/FORMAL-STATEMENT-INDEX.md) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md) for proof correspondence and verification scope. The original carpet formula is the baseline; no exclusive priority is claimed.
 
-Individual article records: [Structural domination](publication/structural.md), [Minimum-set enumeration](publication/enumeration.md), [Periodic king graph](publication/king.md). Each includes the abstract, citation information and reproducibility links.
-
-The [formal statement index](publication/FORMAL-STATEMENT-INDEX.md) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md) give the exact declaration names and verification scope for reproducibility. The [citation and discovery index](publication/PUBLIC-CITATION-INDEX.md) connects mathematical questions to the papers.
+Earlier papers and their scholarly identifiers remain in the [citation index](publication/PUBLIC-CITATION-INDEX.md#earlier-publications). Cite the exact work used.
 
 ## Reproduce the finite mathematics without Lean
 

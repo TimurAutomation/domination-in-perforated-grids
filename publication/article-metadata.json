@@ -36,7 +36,8 @@
     "tex_sha256": "f0c373b25f1752295e4c382e49385ca0d39c090a9588d7501d7ebdcaf33d21ef",
     "language": "en",
     "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
-    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version."
+    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version.",
+    "record_scope": "historical narrower article"
   },
   "enumeration": {
     "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
@@ -74,7 +75,8 @@
     "tex_sha256": "35c93dec3cc56d26fe3417047fbdd667b59e70091726263cacc7bb4a2f447cc1",
     "language": "en",
     "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
-    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version."
+    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version.",
+    "record_scope": "historical narrower article"
   },
   "king": {
     "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
@@ -105,6 +107,188 @@
     "tex_sha256": "cd1239269639ffff7c51704f6ed0ad12fc0bbcffe2aae866ef3e9213b63c707c",
     "language": "en",
     "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
-    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version."
+    "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version.",
+    "record_scope": "historical narrower article"
+  },
+  "unified": {
+    "title": "Domination and Enumeration in Perforated Block Grids",
+    "author": "Timur Bakhodirkhodzhaev",
+    "language": "en",
+    "msc": [
+      "05C69"
+    ],
+    "keywords": [
+      "domination number",
+      "independent domination",
+      "lower independence number",
+      "minimum dominating sets",
+      "perforated block grid graph",
+      "Sierpinski carpet graph",
+      "transfer matrix",
+      "domination polynomial",
+      "king graph"
+    ],
+    "abstract_tex": "We study domination and independent domination in finite square-lattice graphs obtained by replacing each occupied coarse cell with the boundary of a $3$-by-$3$ block. These perforated block grid graphs include the finite Sierpinski carpet graph (OEIS A291775). For full coarse rectangles \\(w,h\\ge3\\), the domination number \\(\\gamma\\) and independent domination number \\(i\\) are \\(2wh+1\\) when \\(|w-h|\\le1\\) and \\(2wh+2\\) otherwise. We prove a general lower bound \\(2B\\) for \\(B\\) blocks, and a staircase criterion for complete frames with unique sources and sinks in both diagonal orientations. An exact row-transfer recurrence computes both minimum sizes and multiplicities for arbitrary finite masks. A connected complete-frame family of coarse width 11, indexed by \\(n\\ge1\\), has additive gap \\(i-\\gamma\\ge\\lceil n/2\\rceil-2\\). The independent optimum counts on coarse \\(m\\)-by-\\(m\\) squares and \\(m\\)-by-\\((m+1)\\) rectangles are \\(8m-12\\) and \\(4m-4\\), respectively, for \\(m\\ge3\\). Counts stabilize in several narrow strips, but ordinary optimum counts at width four grow at least exponentially while independent counts stabilize. For a three-column periodic perforated king graph of height \\(3h\\), \\(h\\ge1\\), both minima are \\(h+1\\), and there are exactly \\(\\max(2,h)\\) optima in each mode. We combine structural arguments with exact finite certificates and formal proofs.",
+    "abstract": "We study domination and independent domination in finite square-lattice graphs obtained by replacing each occupied coarse cell with the boundary of a 3-by-3 block. These perforated block grid graphs include the finite Sierpinski carpet graph (OEIS A291775). For full coarse rectangles w,h≥3, the domination number γ and independent domination number i are 2wh+1 when |w−h|≤1 and 2wh+2 otherwise. We prove a general lower bound 2B for B blocks, and a staircase criterion for complete frames with unique sources and sinks in both diagonal orientations. An exact row-transfer recurrence computes both minimum sizes and multiplicities for arbitrary finite masks. A connected complete-frame family of coarse width 11, indexed by n≥1, has additive gap i−γ≥ceil(n/2)−2. The independent optimum counts on coarse m-by-m squares and m-by-(m+1) rectangles are 8m−12 and 4m−4, respectively, for m≥3. Counts stabilize in several narrow strips, but ordinary optimum counts at width four grow at least exponentially while independent counts stabilize. For a three-column periodic perforated king graph of height 3h, h≥1, both minima are h+1, and there are exactly max(2,h) optima in each mode. We combine structural arguments with exact finite certificates and formal proofs.",
+    "paper_file": "unified/article.pdf",
+    "tex_file": "unified/article.tex",
+    "landing_file": "unified/index.html",
+    "pages": 16,
+    "pdf_sha256": "712c5d7ebc4c168fed79042bc653e7119dd152fb1cce8b9aaf31b16dffc84c9b",
+    "tex_sha256": "c7eefb024bca7640eb4fcf362a56426db0284066d91b7f91609ef5c776f96451",
+    "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+    "record_scope": "consolidated manuscript",
+    "citation_note": "One consolidated preprint identity, separate from the software/proof release. No prior DOI is assigned to these bytes. Actual publication date, registered identifier and public URL are bound on authorized deployment; optional unverified author identifiers omitted.",
+    "authors": [
+      {
+        "given_name": "Timur",
+        "family_name": "Bakhodirkhodzhaev"
+      }
+    ],
+    "resource_type": "preprint",
+    "version": "v3",
+    "manuscript_first_date": "2026-11-30",
+    "manuscript_revision_date": "2026-12-04",
+    "publication_status": "unpublished local candidate",
+    "publication_date": null,
+    "doi": null,
+    "license": "CC-BY-4.0",
+    "peer_reviewed": false,
+    "ai_assistance": "Substantial assistance from GPT-6.2, disclosed in manuscript.",
+    "citation": "Timur Bakhodirkhodzhaev. Domination and Enumeration in Perforated Block Grids. Consolidated preprint, version v3 (4 December 2026 manuscript revision).",
+    "bibtex": "@unpublished{Bakhodirkhodzhaev2026Domination,\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {{Domination and Enumeration in Perforated Block Grids}},\n  year = {2026},\n  note = {Consolidated preprint, version v3; manuscript revised 4 December 2026}\n}\n",
+    "predecessors": [
+      {
+        "title": "Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)",
+        "url": "https://hexagonmath.org/2612.00045v2",
+        "relation": "isDerivedFrom"
+      },
+      {
+        "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
+        "url": "https://doi.org/10.5281/zenodo.24774415",
+        "doi": "10.5281/zenodo.24774415",
+        "relation": "isDerivedFrom"
+      },
+      {
+        "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
+        "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7/publication/king-paper.pdf",
+        "relation": "isDerivedFrom"
+      }
+    ],
+    "theorems": [
+      {
+        "number": "1",
+        "page": 5,
+        "label": "thm:bounds"
+      },
+      {
+        "number": "2",
+        "page": 5,
+        "label": "thm:frames"
+      },
+      {
+        "number": "3",
+        "page": 6,
+        "label": "thm:staircase"
+      },
+      {
+        "number": "4",
+        "page": 7,
+        "label": "thm:rect"
+      },
+      {
+        "number": "5",
+        "page": 8,
+        "label": "thm:transfer"
+      },
+      {
+        "number": "6",
+        "page": 10,
+        "label": "thm:gap"
+      },
+      {
+        "number": "7",
+        "page": 11,
+        "label": "thm:near-square"
+      },
+      {
+        "number": "8",
+        "page": 13,
+        "label": "thm:width-three"
+      },
+      {
+        "number": "9",
+        "page": 13,
+        "label": "thm:narrow-strips"
+      },
+      {
+        "number": "10",
+        "page": 13,
+        "label": "thm:growth"
+      },
+      {
+        "number": "11",
+        "page": 14,
+        "label": "thm:king"
+      }
+    ],
+    "release_tag": "v3",
+    "release_url_pending": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
+    "discovery": {
+      "scholar": {
+        "landing_url_planned": "https://timurautomation.github.io/domination-in-perforated-grids/publication/unified/index.html",
+        "pdf_url_planned": "https://timurautomation.github.io/domination-in-perforated-grids/publication/unified/article.pdf",
+        "activation": "Only after authorized actual publication; set actual citation_publication_date, remove noindex, verify live URLs and crawlability. No claim of live hosting."
+      },
+      "archive": "One eligible consolidated preprint with its own identifier; earlier narrower records are source works, not identical copies or versions of the consolidated paper."
+    },
+    "zenodo_deposit_metadata": {
+      "upload_type": "publication",
+      "publication_type": "preprint",
+      "title": "Domination and Enumeration in Perforated Block Grids",
+      "creators": [
+        {
+          "name": "Bakhodirkhodzhaev, Timur"
+        }
+      ],
+      "description": "<p>We study domination and independent domination in finite square-lattice graphs obtained by replacing each occupied coarse cell with the boundary of a 3-by-3 block. These perforated block grid graphs include the finite Sierpinski carpet graph (OEIS A291775). For full coarse rectangles w,h≥3, the domination number γ and independent domination number i are 2wh+1 when |w−h|≤1 and 2wh+2 otherwise. We prove a general lower bound 2B for B blocks, and a staircase criterion for complete frames with unique sources and sinks in both diagonal orientations. An exact row-transfer recurrence computes both minimum sizes and multiplicities for arbitrary finite masks. A connected complete-frame family of coarse width 11, indexed by n≥1, has additive gap i−γ≥ceil(n/2)−2. The independent optimum counts on coarse m-by-m squares and m-by-(m+1) rectangles are 8m−12 and 4m−4, respectively, for m≥3. Counts stabilize in several narrow strips, but ordinary optimum counts at width four grow at least exponentially while independent counts stabilize. For a three-column periodic perforated king graph of height 3h, h≥1, both minima are h+1, and there are exactly max(2,h) optima in each mode. We combine structural arguments with exact finite certificates and formal proofs.</p><p>Consolidated preprint; substantial assistance from GPT-6.2. Earlier narrower reports retain their original scope.</p>",
+      "keywords": [
+        "domination number",
+        "independent domination",
+        "lower independence number",
+        "minimum dominating sets",
+        "perforated block grid graph",
+        "Sierpinski carpet graph",
+        "transfer matrix",
+        "domination polynomial",
+        "king graph"
+      ],
+      "language": "eng",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "version": "v3",
+      "related_identifiers": [
+        {
+          "identifier": "https://hexagonmath.org/2612.00045v2",
+          "relation": "isDerivedFrom",
+          "scheme": "url"
+        },
+        {
+          "identifier": "10.5281/zenodo.24774415",
+          "relation": "isDerivedFrom",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7/publication/king-paper.pdf",
+          "relation": "isDerivedFrom",
+          "scheme": "url"
+        }
+      ]
+    },
+    "planned_platform_versions": {
+      "GitHub": "v3",
+      "Hexagon": "v3 (next revision of 2612.00045, subject to eligibility)",
+      "Zenodo": "v3 (version field; actual DOI/record unassigned)"
+    }
   }
 }

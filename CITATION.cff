@@ -1,8 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the research manuscript and exact proof snapshot."
-title: "Domination and minimum dominating-set counts in perforated grids: extensions of the Sierpiński carpet graph (OEIS A291775)"
+message: Cite the research manuscript for mathematical results and the exact proof
+  snapshot for reproducibility.
+title: Domination in Perforated Block Grids
 type: software
 authors:
+- family-names: Bakhodirkhodzhaev
+  given-names: Timur
+version: v3
+repository-code: https://github.com/TimurAutomation/domination-in-perforated-grids
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: Domination and Enumeration in Perforated Block Grids
+  authors:
   - family-names: Bakhodirkhodzhaev
     given-names: Timur
-version: "1.1.1"
+  year: 2026
+  version: v3
+  notes: Consolidated preprint; manuscript revised 4 December 2026.

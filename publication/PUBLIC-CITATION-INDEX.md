@@ -1,32 +1,22 @@
-# Citation and discovery index
+# Scientific results and citation index
 
-The three papers are separate mathematical articles within one reproducible source library. Cite the exact revision of the paper used; the historical identifiers below refer to earlier public copies.
+[Domination and Enumeration in Perforated Block Grids](unified/article.pdf) — Timur Bakhodirkhodzhaev. Manuscript revised 4 December 2026. [BibTeX](unified/citation.bib). Full mathematical hypotheses and proofs are in the article. Earlier article records are preserved under their original identities.
 
-## Papers and citations
+| Mathematical topic | Result | Location |
+|---|---|---|
+| Domination and independent domination bounds | For B occupied blocks: 2B ≤ γ ≤ i ≤ 2B + min(s+t,s′+t′). Complete frames (w,h ≥ 3) satisfy γ ≥ 2B+1; if each opposite corner pair has a blocked corner, γ ≥ 2B+2. Under that blocked-corner condition and with the source/sink sum equal to two, the latter bound is attained in both modes. | [Theorem 1, p. 5](unified/article.pdf#page=5); [Theorem 2, p. 5](unified/article.pdf#page=5) |
+| Exact domination numbers of perforated rectangles | For full coarse rectangles w,h ≥ 3, γ=i=2wh+1 if \|w−h\|≤1 and 2wh+2 otherwise. | [Theorem 4, p. 7](unified/article.pdf#page=7) |
+| Staircase recognition for framed masks | For complete frames with a unique source and sink in each diagonal orientation, γ=i=2B+1 exactly when one normalized staircase is admissible, and 2B+2 otherwise. | [Theorem 3, p. 6](unified/article.pdf#page=6) |
+| Counting minimum independent dominating sets | For m ≥ 3, there are 8m−12 minimum independent dominating sets in the m-by-m rectangle and 4m−4 in the m-by-(m+1) rectangle. | [Theorem 7, p. 11](unified/article.pdf#page=11) |
+| Stabilization of optimum counts at coarse width three | For ordinary domination at h≥9, the minimum is 6h+2 and count 7098; for independent domination at h≥6, the minimum is 6h+2 and count 1152. | [Theorem 8, p. 13](unified/article.pdf#page=13) |
+| Exact transfer algorithm and unbounded domination gap | For arbitrary finite masks in the specified box, exact row transfer returns the minimum size and multiplicity. A connected complete-frame family of coarse width 11 satisfies γ≤116n+46 and i≥117n+44−floor(n/2), hence i−γ≥ceil(n/2)−2 for n≥1. | [Theorem 5, p. 8](unified/article.pdf#page=8); [Theorem 6, p. 10](unified/article.pdf#page=10) |
+| Exact narrow-strip counts and exponential growth | Width 1: counts 98 ordinary and 18 independent for h≥4, minima 2h+2. Width 2: 992 ordinary for h≥7 and 128 independent for h≥5, minima 4h+2. Width 4: independent count 4608 for h≥7, minimum 8h+2; ordinary count at least 2^floor((h−8)/3) for h≥8, minimum 8h+2. | [Theorem 9, p. 13](unified/article.pdf#page=13); [Theorem 10, p. 13](unified/article.pdf#page=13) |
+| Domination and optimum counts in the periodic perforated king graph | In the three-column king graph of height 3h with the center of every triple removed, h≥1, γ=i=h+1 and c_o=c_i=max(2,h); every ordinary optimum is independent. | [Theorem 11, p. 14](unified/article.pdf#page=14) |
 
-- **Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)** — [existing Hexagon record v2](https://hexagonmath.org/2612.00045v2), [previous version PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/structural-paper.pdf).
-- **Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph** — [existing Zenodo version DOI](https://doi.org/10.5281/zenodo.24774415), [previous version PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/enumeration-paper.pdf).
-- **Domination and minimum dominating-set counts in a periodic perforated king graph** — [previous version PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/king-paper.pdf). A separate bibliographic record is pending.
+The [HTML reader index](unified/index.html) and thematic pages are supplied as source files for a static scientific landing page; GitHub does not render these files as a hosted website.
 
-Author: Timur Bakhodirkhodzhaev. MSC 2020: 05C69. The original carpet problem is [OEIS A291775](https://oeis.org/A291775); the articles study its extensions.
+See the [formal statement index](FORMAL-STATEMENT-INDEX.md) and [verification supplement](VERIFICATION-SUPPLEMENT.md) for precise declaration correspondence, supporting lemmas and checked evidence.
 
-## Mathematical results by article and theorem
+## Earlier publications
 
-| Article / theorem | Question and proved answer |
-|---|---|
-| Structural 1 | For a finite mask of B blocks, 2B ≤ γ ≤ i ≤ 2B + min(s+t,s′+t′), with the source and sink counts defined in the paper. |
-| Structural 2 | Complete frames have γ ≥ 2B+1; the opposite-pair blocked-corner condition strengthens this to 2B+2. The corresponding diagonal upper construction yields equality when the minimum source-plus-sink count is two. |
-| Structural 3 | For full rectangles w,h ≥ 3, γ = i = 2wh+1 if the dimensions differ by at most one, and 2wh+2 otherwise. |
-| Structural 4 | Complete frames with unique sources and sinks in both diagonal orientations have γ = i; the staircase criterion decides between 2B+1 and 2B+2. |
-| Structural 5 | The exact row-transfer recurrence computes both minimum cardinalities and counts of optimum subsets for any finite mask in the specified box. |
-| Structural 6 | A connected complete-frame family of coarse width 11 has i−γ ≥ ceil(n/2)−2 for n ≥ 1; the additive difference is unbounded. |
-| Enumeration 1 | On squares m×m and adjacent-dimension rectangles m×(m+1), m ≥ 3, the numbers of minimum independent dominating sets are 8m−12 and 4m−4, respectively. |
-| Enumeration 2 | At coarse width three, the ordinary count is 7098 for h ≥ 9 and the independent count is 1152 for h ≥ 6; both respective minima are 6h+2. |
-| Enumeration 3 | The ordinary/independent counts at width one are 98/18 for h ≥ 4. At width two they are 992 for h ≥ 7 and 128 for h ≥ 5. At width four the independent count is 4608 for h ≥ 7. |
-| Enumeration 4 | At width four the ordinary minimum-set count is at least 2^floor((h−8)/3) for h ≥ 8. This is a lower bound, not an exact multiplicity formula. |
-| King | On the three-column king graph of height 3h with the center of each triple removed (h ≥ 1), γ = i = h+1; there are exactly max(2,h) minima, all independent. |
-
-
-Read [formal statements](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/ChallengeAll.lean) and the [pinned proof snapshot](https://github.com/TimurAutomation/domination-in-perforated-grids/tree/cabdbc328e46c900f06a00e36a57b3af6643fc3f). Mathematical hypotheses and exact formulas are in the papers and formal statements. The [verification supplement](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/VERIFICATION-SUPPLEMENT.md) and published proof README identify the exact declarations, certificates and structural lemmas. The known original carpet result is a baseline rather than a new extension claim.
-
-Cite the article's author, exact title, version/date, theorem number and assigned DOI or stable URL. For formal verification cite the pinned proof snapshot and declaration separately. The earlier article identifiers do not identify revised files.
+The original carpet problem is [OEIS A291775](https://oeis.org/A291775). The original formula is a known result. Earlier scholarly records: [structural preprint](https://hexagonmath.org/2612.00045v2), [enumeration preprint](https://doi.org/10.5281/zenodo.24774415), and the [three-paper release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.1.1). No earlier DOI is assigned to the consolidated text.
