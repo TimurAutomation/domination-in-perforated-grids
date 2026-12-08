@@ -1,5 +1,7 @@
 # Domination and minimum dominating-set counts in a periodic perforated king graph
 
+> Historical manuscript, superseded by the [consolidated article](unified/article.pdf). The original text and date below are retained for version history; cite the exact historical work if used.
+
 Timur Bakhodirkhodzhaev — 2026; manuscript revision 3 December 2026.
 
 [PDF](king-paper.pdf) · [TeX](king-paper.tex) · [Metadata](article-metadata.json)

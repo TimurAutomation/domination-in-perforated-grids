@@ -30,14 +30,15 @@
       "existing_preprint": "https://hexagonmath.org/2612.00045v2"
     },
     "manuscript_revision_date": "2026-12-03",
-    "paper_file": "structural-paper.pdf",
-    "tex_file": "structural-paper.tex",
     "pdf_sha256": "29d61fcf6af49ca5b9ed78c30f49d06bcbe91cd4184344fee01421cffc8c494e",
     "tex_sha256": "f0c373b25f1752295e4c382e49385ca0d39c090a9588d7501d7ebdcaf33d21ef",
     "language": "en",
     "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
     "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version.",
-    "record_scope": "historical narrower article"
+    "record_scope": "historical narrower article",
+    "paper_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/structural-paper.pdf",
+    "tex_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/structural-paper.tex",
+    "reader_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/structural.md"
   },
   "enumeration": {
     "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
@@ -69,14 +70,15 @@
       "concept_doi": "10.5281/zenodo.24699662"
     },
     "manuscript_revision_date": "2026-12-03",
-    "paper_file": "enumeration-paper.pdf",
-    "tex_file": "enumeration-paper.tex",
     "pdf_sha256": "57fdf9c65586a42f10e1f90122f77c3f34f62bc56e2677b360d3033147ac519d",
     "tex_sha256": "35c93dec3cc56d26fe3417047fbdd667b59e70091726263cacc7bb4a2f447cc1",
     "language": "en",
     "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
     "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version.",
-    "record_scope": "historical narrower article"
+    "record_scope": "historical narrower article",
+    "paper_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/enumeration-paper.pdf",
+    "tex_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/enumeration-paper.tex",
+    "reader_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/enumeration.md"
   },
   "king": {
     "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
@@ -101,21 +103,24 @@
       "existing_public_pdf": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/king-paper.pdf"
     },
     "manuscript_revision_date": "2026-12-03",
-    "paper_file": "king-paper.pdf",
-    "tex_file": "king-paper.tex",
     "pdf_sha256": "df3ae0d5363e554c9b15f014f289290bcba98817ba4134b2c7a0b3c58fba2b0d",
     "tex_sha256": "cd1239269639ffff7c51704f6ed0ad12fc0bbcffe2aae866ef3e9213b63c707c",
     "language": "en",
     "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
     "citation_note": "Cite the exact repository revision or the version-specific preprint identifier assigned to the cited copy; prior record refers to earlier published version.",
-    "record_scope": "historical narrower article"
+    "record_scope": "historical narrower article",
+    "paper_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/king-paper.pdf",
+    "tex_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/king-paper.tex",
+    "reader_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/8f53bb87436299706af2d68b7359afebe787079c/publication/king.md"
   },
   "unified": {
     "title": "Domination and Enumeration in Perforated Block Grids",
     "author": "Timur Bakhodirkhodzhaev",
     "language": "en",
     "msc": [
-      "05C69"
+      "05C69",
+      "05C30",
+      "05C85"
     ],
     "keywords": [
       "domination number",
@@ -128,167 +133,1001 @@
       "domination polynomial",
       "king graph"
     ],
-    "abstract_tex": "We study domination and independent domination in finite square-lattice graphs obtained by replacing each occupied coarse cell with the boundary of a $3$-by-$3$ block. These perforated block grid graphs include the finite Sierpinski carpet graph (OEIS A291775). For full coarse rectangles \\(w,h\\ge3\\), the domination number \\(\\gamma\\) and independent domination number \\(i\\) are \\(2wh+1\\) when \\(|w-h|\\le1\\) and \\(2wh+2\\) otherwise. We prove a general lower bound \\(2B\\) for \\(B\\) blocks, and a staircase criterion for complete frames with unique sources and sinks in both diagonal orientations. An exact row-transfer recurrence computes both minimum sizes and multiplicities for arbitrary finite masks. A connected complete-frame family of coarse width 11, indexed by \\(n\\ge1\\), has additive gap \\(i-\\gamma\\ge\\lceil n/2\\rceil-2\\). The independent optimum counts on coarse \\(m\\)-by-\\(m\\) squares and \\(m\\)-by-\\((m+1)\\) rectangles are \\(8m-12\\) and \\(4m-4\\), respectively, for \\(m\\ge3\\). Counts stabilize in several narrow strips, but ordinary optimum counts at width four grow at least exponentially while independent counts stabilize. For a three-column periodic perforated king graph of height \\(3h\\), \\(h\\ge1\\), both minima are \\(h+1\\), and there are exactly \\(\\max(2,h)\\) optima in each mode. We combine structural arguments with exact finite certificates and formal proofs.",
-    "abstract": "We study domination and independent domination in finite square-lattice graphs obtained by replacing each occupied coarse cell with the boundary of a 3-by-3 block. These perforated block grid graphs include the finite Sierpinski carpet graph (OEIS A291775). For full coarse rectangles w,h≥3, the domination number γ and independent domination number i are 2wh+1 when |w−h|≤1 and 2wh+2 otherwise. We prove a general lower bound 2B for B blocks, and a staircase criterion for complete frames with unique sources and sinks in both diagonal orientations. An exact row-transfer recurrence computes both minimum sizes and multiplicities for arbitrary finite masks. A connected complete-frame family of coarse width 11, indexed by n≥1, has additive gap i−γ≥ceil(n/2)−2. The independent optimum counts on coarse m-by-m squares and m-by-(m+1) rectangles are 8m−12 and 4m−4, respectively, for m≥3. Counts stabilize in several narrow strips, but ordinary optimum counts at width four grow at least exponentially while independent counts stabilize. For a three-column periodic perforated king graph of height 3h, h≥1, both minima are h+1, and there are exactly max(2,h) optima in each mode. We combine structural arguments with exact finite certificates and formal proofs.",
+    "abstract_tex": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let \\(B\\) be the number of blocks and let \\(\\gamma,i\\) denote the ordinary and independent domination numbers. For full \\(w\\)-by-\\(h\\) rectangles, \\(w,h\\ge3\\), both numbers equal \\(2wh+1\\) when \\(|w-h|\\le1\\), and \\(2wh+2\\) otherwise. A staircase criterion characterizes equality at \\(2B+1\\) for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies \\(i-\\gamma\\ge\\lceil n/2\\rceil-2\\) for every \\(n\\ge1\\). An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\\par \nFor full \\(m\\)-by-\\(m\\) and \\(m\\)-by-\\((m+1)\\) rectangles, \\(m\\ge3\\), the numbers of minimum independent dominating sets are \\(8m-12\\) and \\(4m-4\\), respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least \\(2^{\\lfloor(h-8)/3\\rfloor}\\) for \\(h\\ge8\\). Separately, a three-column perforated king strip of height \\(3h\\) has \\(\\gamma=i=h+1\\) and exactly \\(\\max(2,h)\\) minimum sets in each mode, \\(h\\ge1\\). The proofs combine structural arguments with exact finite computations.",
+    "abstract": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let B be the number of blocks and let γ,i denote the ordinary and independent domination numbers. For full w-by-h rectangles, w,h≥3, both numbers equal 2wh+1 when |w-h|≤1, and 2wh+2 otherwise. A staircase criterion characterizes equality at 2B+1 for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies i-γ≥⌈ n/2⌉-2 for every n≥1. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full m-by-m and m-by-(m+1) rectangles, m≥3, the numbers of minimum independent dominating sets are 8m-12 and 4m-4, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least 2^(⌊(h-8)/3⌋) for h≥8. Separately, a three-column perforated king strip of height 3h has γ=i=h+1 and exactly max(2,h) minimum sets in each mode, h≥1. The proofs combine structural arguments with exact finite computations.",
     "paper_file": "unified/article.pdf",
     "tex_file": "unified/article.tex",
     "landing_file": "unified/index.html",
-    "pages": 16,
-    "pdf_sha256": "712c5d7ebc4c168fed79042bc653e7119dd152fb1cce8b9aaf31b16dffc84c9b",
-    "tex_sha256": "c7eefb024bca7640eb4fcf362a56426db0284066d91b7f91609ef5c776f96451",
-    "proof_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
-    "record_scope": "consolidated manuscript",
-    "citation_note": "One consolidated preprint identity, separate from the software/proof release. No prior DOI is assigned to these bytes. Actual publication date, registered identifier and public URL are bound on authorized deployment; optional unverified author identifiers omitted.",
+    "pages": 20,
+    "pdf_sha256": "5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
+    "tex_sha256": "2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
+    "proof_commit": "d16d6d9aad2aff3b7ff8428931f9342cad479f81",
+    "record_scope": "One consolidated article; current Zenodo draft is the third version of the existing record. Historical components are not additional results.",
+    "citation_note": "Cite this single consolidated work using its DOI after registration. Historical source and version identifiers remain immutable.",
     "authors": [
       {
         "given_name": "Timur",
-        "family_name": "Bakhodirkhodzhaev"
+        "family_name": "Bakhodirkhodzhaev",
+        "orcid": "https://orcid.org/0009-0009-0068-8582"
       }
     ],
     "resource_type": "preprint",
-    "version": "v3",
+    "version": null,
     "manuscript_first_date": "2026-11-30",
-    "manuscript_revision_date": "2026-12-04",
-    "publication_status": "unpublished local candidate",
+    "manuscript_revision_date": "2026-12-08",
+    "publication_status": "Saved unpublished draft; reserved DOI; no publication claim.",
     "publication_date": null,
     "doi": null,
     "license": "CC-BY-4.0",
     "peer_reviewed": false,
-    "ai_assistance": "Substantial assistance from GPT-6.2, disclosed in manuscript.",
-    "citation": "Timur Bakhodirkhodzhaev. Domination and Enumeration in Perforated Block Grids. Consolidated preprint, version v3 (4 December 2026 manuscript revision).",
-    "bibtex": "@unpublished{Bakhodirkhodzhaev2026Domination,\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {{Domination and Enumeration in Perforated Block Grids}},\n  year = {2026},\n  note = {Consolidated preprint, version v3; manuscript revised 4 December 2026}\n}\n",
-    "predecessors": [
-      {
-        "title": "Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)",
-        "url": "https://hexagonmath.org/2612.00045v2",
-        "relation": "isDerivedFrom"
-      },
-      {
-        "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
-        "url": "https://doi.org/10.5281/zenodo.24774415",
-        "doi": "10.5281/zenodo.24774415",
-        "relation": "isDerivedFrom"
-      },
-      {
-        "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
-        "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7/publication/king-paper.pdf",
-        "relation": "isDerivedFrom"
-      }
-    ],
+    "ai_assistance": "This work was carried out with substantial assistance from GPT-6.2.",
+    "citation": "Timur Bakhodirkhodzhaev. Domination and Enumeration in Perforated Block Grids. Revised manuscript, 8 December 2026. DOI 10.5281/zenodo.24794960.",
+    "bibtex": "@unpublished{Bakhodirkhodzhaev2026Domination,\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {{Domination and Enumeration in Perforated Block Grids}},\n  year = {2026},\n  doi = {10.5281/zenodo.24794960},\n  url = {https://doi.org/10.5281/zenodo.24794960},\n  note = {Version v3; manuscript revised 8 December 2026}\n}\n",
     "theorems": [
       {
         "number": "1",
-        "page": 5,
-        "label": "thm:bounds"
+        "page": 6,
+        "label": "thm:bounds",
+        "russian_page": 7
       },
       {
         "number": "2",
-        "page": 5,
-        "label": "thm:frames"
+        "page": 6,
+        "label": "thm:frames",
+        "russian_page": 7
       },
       {
         "number": "3",
-        "page": 6,
-        "label": "thm:staircase"
+        "page": 7,
+        "label": "thm:staircase",
+        "russian_page": 9
       },
       {
         "number": "4",
-        "page": 7,
-        "label": "thm:rect"
+        "page": 9,
+        "label": "thm:rect",
+        "russian_page": 10
       },
       {
         "number": "5",
-        "page": 8,
-        "label": "thm:transfer"
+        "page": 10,
+        "label": "thm:transfer",
+        "russian_page": 12
       },
       {
         "number": "6",
-        "page": 10,
-        "label": "thm:gap"
+        "page": 12,
+        "label": "thm:gap",
+        "russian_page": 15
       },
       {
         "number": "7",
-        "page": 11,
-        "label": "thm:near-square"
+        "page": 14,
+        "label": "thm:near-square",
+        "russian_page": 17
       },
       {
         "number": "8",
-        "page": 13,
-        "label": "thm:width-three"
+        "page": 16,
+        "label": "thm:width-three",
+        "russian_page": 19
       },
       {
         "number": "9",
-        "page": 13,
-        "label": "thm:narrow-strips"
+        "page": 16,
+        "label": "thm:narrow-strips",
+        "russian_page": 19
       },
       {
         "number": "10",
-        "page": 13,
-        "label": "thm:growth"
+        "page": 16,
+        "label": "thm:growth",
+        "russian_page": 19
       },
       {
         "number": "11",
-        "page": 14,
-        "label": "thm:king"
+        "page": 17,
+        "label": "thm:king",
+        "russian_page": 21
       }
     ],
-    "release_tag": "v3",
-    "release_url_pending": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
+    "release_tag": null,
+    "release_url_pending": null,
     "discovery": {
       "scholar": {
-        "landing_url_planned": "https://timurautomation.github.io/domination-in-perforated-grids/publication/unified/index.html",
-        "pdf_url_planned": "https://timurautomation.github.io/domination-in-perforated-grids/publication/unified/article.pdf",
-        "activation": "Only after authorized actual publication; set actual citation_publication_date, remove noindex, verify live URLs and crawlability. No claim of live hosting."
+        "landing_url_planned": "https://timurautomation.github.io/mathematical-proofs/domination/",
+        "pdf_url_planned": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+        "activation": "HOLD until approved deployment; use actual publication date, absolute PDF URL, self canonical URL, indexable HTML, public exact PDF readback and inbound portfolio link. Local preview noindex; no indexing claim."
       },
-      "archive": "One eligible consolidated preprint with its own identifier; earlier narrower records are source works, not identical copies or versions of the consolidated paper."
-    },
-    "zenodo_deposit_metadata": {
-      "upload_type": "publication",
-      "publication_type": "preprint",
-      "title": "Domination and Enumeration in Perforated Block Grids",
-      "creators": [
-        {
-          "name": "Bakhodirkhodzhaev, Timur"
-        }
-      ],
-      "description": "<p>We study domination and independent domination in finite square-lattice graphs obtained by replacing each occupied coarse cell with the boundary of a 3-by-3 block. These perforated block grid graphs include the finite Sierpinski carpet graph (OEIS A291775). For full coarse rectangles w,h≥3, the domination number γ and independent domination number i are 2wh+1 when |w−h|≤1 and 2wh+2 otherwise. We prove a general lower bound 2B for B blocks, and a staircase criterion for complete frames with unique sources and sinks in both diagonal orientations. An exact row-transfer recurrence computes both minimum sizes and multiplicities for arbitrary finite masks. A connected complete-frame family of coarse width 11, indexed by n≥1, has additive gap i−γ≥ceil(n/2)−2. The independent optimum counts on coarse m-by-m squares and m-by-(m+1) rectangles are 8m−12 and 4m−4, respectively, for m≥3. Counts stabilize in several narrow strips, but ordinary optimum counts at width four grow at least exponentially while independent counts stabilize. For a three-column periodic perforated king graph of height 3h, h≥1, both minima are h+1, and there are exactly max(2,h) optima in each mode. We combine structural arguments with exact finite certificates and formal proofs.</p><p>Consolidated preprint; substantial assistance from GPT-6.2. Earlier narrower reports retain their original scope.</p>",
-      "keywords": [
-        "domination number",
-        "independent domination",
-        "lower independence number",
-        "minimum dominating sets",
-        "perforated block grid graph",
+      "archive": "Zenodo native concept lineage retains historical narrower manuscript versions; exact citations must distinguish their scope and version DOI. Do not equate older versions with the consolidated v3 result.",
+      "subjects": [
+        "Graph theory",
+        "Lean 4",
+        "MSC 05C30",
+        "MSC 05C69",
+        "MSC 05C85",
+        "Mathlib",
+        "OEIS A291775",
         "Sierpinski carpet graph",
-        "transfer matrix",
+        "dominating set enumeration",
+        "domination number",
         "domination polynomial",
-        "king graph"
+        "formal verification",
+        "grid graph",
+        "independent domination",
+        "independent domination gap",
+        "independent domination number",
+        "interactive theorem proving",
+        "king graph",
+        "lower independence number",
+        "mathematical formalization",
+        "minimum dominating sets",
+        "minimum independent dominating sets",
+        "perforated block grid graph",
+        "perforated block grids",
+        "periodic king graph",
+        "row-transfer dynamic programming",
+        "transfer matrix"
       ],
-      "language": "eng",
-      "access_right": "open",
-      "license": "cc-by-4.0",
-      "version": "v3",
-      "related_identifiers": [
+      "msc_primary": "05C69",
+      "msc_secondary": [
+        "05C30",
+        "05C85"
+      ],
+      "repository_topics_policy": "GitHub topics limited to 20; use distinct scientific retrieval terms; do not manufacture stars or claim indexing."
+    },
+    "planned_platform_versions": {
+      "GitHub": null,
+      "Hexagon": null,
+      "Zenodo": "v3"
+    },
+    "release_url": null,
+    "base_public_release": {
+      "tag": "v3",
+      "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
+      "commit": "d16d6d9aad2aff3b7ff8428931f9342cad479f81",
+      "pdf_sha256": "712c5d7ebc4c168fed79042bc653e7119dd152fb1cce8b9aaf31b16dffc84c9b",
+      "tex_sha256": "c7eefb024bca7640eb4fcf362a56426db0284066d91b7f91609ef5c776f96451"
+    },
+    "references_count": 9,
+    "reader_scope": {
+      "complete_english_pages": 20,
+      "russian_full_draft_pages": 23,
+      "statement_reader_locales": [
+        "en",
+        "ru",
+        "es",
+        "ja",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "formats": [
+        "Markdown"
+      ],
+      "independent_review": false,
+      "full_article_languages": [
+        "en",
+        "ru"
+      ],
+      "summary_languages": [
+        "en",
+        "ru",
+        "es",
+        "ja",
+        "zh-Hans",
+        "zh-Hant"
+      ]
+    },
+    "archive_status": "Zenodo version 3 draft; DOI reserved, registration pending publication.",
+    "reserved_doi": "10.5281/zenodo.24794960",
+    "doi_registration_status": "reserved",
+    "planned_version": "v3",
+    "planned_publication_date": "2026-12-08",
+    "version_history": {
+      "previous_zenodo_version": {
+        "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
+        "version": "1.1",
+        "doi": "10.5281/zenodo.24774415",
+        "relation": "IsNewVersionOf",
+        "concept_record": "24699662"
+      },
+      "historical_component_snapshots": [
         {
-          "identifier": "https://hexagonmath.org/2612.00045v2",
-          "relation": "isDerivedFrom",
-          "scheme": "url"
+          "title": "Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)",
+          "url": "https://hexagonmath.org/2612.00045v2"
         },
         {
-          "identifier": "10.5281/zenodo.24774415",
-          "relation": "isDerivedFrom",
-          "scheme": "doi"
-        },
-        {
-          "identifier": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7/publication/king-paper.pdf",
-          "relation": "isDerivedFrom",
-          "scheme": "url"
+          "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7/publication/king-paper.pdf"
         }
       ]
     },
-    "planned_platform_versions": {
-      "GitHub": "v3",
-      "Hexagon": "v3 (next revision of 2612.00045, subject to eligibility)",
-      "Zenodo": "v3 (version field; actual DOI/record unassigned)"
-    }
+    "localized_metadata": {
+      "en": {
+        "title": "Domination and Enumeration in Perforated Block Grids",
+        "abstract_markdown": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\\ge3$, both numbers equal $2wh+1$ when $|w-h|\\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\\gamma\\ge\\lceil n/2\\rceil-2$ for every $n\\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\\lfloor(h-8)/3\\rfloor}$ for $h\\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\\gamma=i=h+1$ and exactly $\\max(2,h)$ minimum sets in each mode, $h\\ge1$. The proofs combine structural arguments with exact finite computations.",
+        "keywords": [
+          "domination number",
+          "independent domination number",
+          "perforated block grids",
+          "minimum dominating sets",
+          "transfer matrix"
+        ],
+        "zenodo_language": "eng",
+        "scope": "full manuscript"
+      },
+      "ru": {
+        "title": "Доминирование и подсчёт в перфорированных блочных решётках",
+        "abstract_markdown": "Каждая занятая клетка конечной квадратной решётки заменяется восьмивершинным циклом; соседние блоки соединяются тремя рёбрами. Пусть $B$ — число блоков, а $\\gamma,i$ — числа обычного и независимого доминирования. Для полных прямоугольников $w$ на $h$, $w,h\\ge3$, оба числа равны $2wh+1$ при $|w-h|\\le1$ и $2wh+2$ в остальных случаях. Для полных рамок с ровно одним истоком и одним стоком в каждом диагональном направлении найден ступенчатый критерий равенства $2B+1$. Построено связное семейство полных рамок ширины 11 (без условия единственности), в котором $i-\\gamma\\ge\\lceil n/2\\rceil-2$ при каждом $n\\ge1$. Точная рекурсия по строкам вычисляет оба минимума и число достигающих их множеств для произвольных конечных масок.\n\nДля полных квадратов $m$ на $m$ и прямоугольников $m$ на $m+1$, $m\\ge3$, число наименьших независимых доминирующих множеств равно соответственно $8m-12$ и $4m-4$. В ряде узких полос числа оптимальных множеств стабилизируются; при ширине четыре число обычных наименьших множеств не меньше $2^{\\lfloor(h-8)/3\\rfloor}$ при $h\\ge8$. Отдельно рассмотрена перфорированная полоса графа ходов короля из трёх столбцов высотой $3h$: $\\gamma=i=h+1$, в каждом режиме имеется ровно $\\max(2,h)$ наименьших множеств, $h\\ge1$. В доказательствах структурные рассуждения сочетаются с точными конечными вычислениями.",
+        "keywords": [
+          "число доминирования",
+          "независимое доминирование",
+          "перфорированные блочные решётки",
+          "наименьшие доминирующие множества",
+          "матрицы переноса"
+        ],
+        "zenodo_language": "rus",
+        "scope": "full manuscript"
+      },
+      "es": {
+        "title": "Dominación y enumeración en rejillas de bloques perforados",
+        "abstract_markdown": "Cada celda ocupada de una rejilla cuadrada finita se sustituye por un ciclo de ocho vértices; los bloques vecinos se unen mediante tres aristas. Sean $B$ el número de bloques y $\\gamma,i$ los números de dominación ordinaria e independiente. Para rectángulos completos de $w$ por $h$, $w,h\\ge3$, ambos números son $2wh+1$ si $|w-h|\\le1$ y $2wh+2$ en caso contrario. Un criterio de camino escalonado caracteriza la igualdad $2B+1$ en marcos completos con exactamente una fuente y un sumidero en cada orientación diagonal. Una familia conexa de marcos completos de anchura fija 11 (sin la condición de unicidad) satisface $i-\\gamma\\ge\\lceil n/2\\rceil-2$ para todo $n\\ge1$. Una recurrencia exacta por filas calcula ambos mínimos y el número de subconjuntos que los alcanzan para cualquier máscara finita.\n\nPara rectángulos completos de $m$ por $m$ y de $m$ por $m+1$, $m\\ge3$, los números de conjuntos dominantes independientes de cardinalidad mínima son $8m-12$ y $4m-4$, respectivamente. Los recuentos se estabilizan en varias franjas estrechas; a anchura cuatro, el recuento ordinario es al menos $2^{\\lfloor(h-8)/3\\rfloor}$ si $h\\ge8$. Por separado, una franja perforada del grafo del rey de tres columnas y altura $3h$ tiene $\\gamma=i=h+1$ y exactamente $\\max(2,h)$ conjuntos mínimos en cada modo, $h\\ge1$. Las demostraciones combinan argumentos estructurales y cálculos finitos exactos.",
+        "keywords": [
+          "número de dominación",
+          "dominación independiente",
+          "rejillas de bloques perforados",
+          "conjuntos dominantes de cardinalidad mínima",
+          "matrices de transferencia"
+        ],
+        "zenodo_language": "spa",
+        "scope": "abstract and theorem reader"
+      },
+      "ja": {
+        "title": "穴あきブロック格子グラフの支配と数え上げ",
+        "abstract_markdown": "有限正方格子の各占有セルを8頂点の閉路で置き換え，隣接するブロックを3本の辺で結ぶ。ブロック数を $B$，通常の支配数と独立支配数をそれぞれ $\\gamma,i$ とする。$w$ × $h$ の完全長方形（$w,h\\ge3$）では，両者は $|w-h|\\le1$ のとき $2wh+1$，それ以外のとき $2wh+2$ である。各対角方向で始点と終点がちょうど一つずつ存在する完全枠について，等号 $2B+1$ が成立するための階段状経路による判定条件を与える。一意性を仮定しない幅11の連結な完全枠の族を構成し，任意の $n\\ge1$ に対して $i-\\gamma\\ge\\lceil n/2\\rceil-2$ を得る。厳密な行転送漸化式は任意の有限マスクについて両方の最小値とそれを達成する部分集合の個数を求める。\n\n完全な $m$ × $m$ および $m$ × $(m+1)$ 長方形（$m\\ge3$）の最小独立支配集合の個数はそれぞれ $8m-12$ と $4m-4$ である。いくつかの狭い帯では個数が安定し，幅4の通常支配では $h\\ge8$ に対し個数は少なくとも $2^{\\lfloor(h-8)/3\\rfloor}$ である。別に，高さ $3h$ の3列の穴あきキンググラフの帯では $\\gamma=i=h+1$ で，各モードの最小集合の個数はちょうど $\\max(2,h)$ となる（$h\\ge1$）。証明には構造的議論と厳密な有限計算を用いる。",
+        "keywords": [
+          "支配数",
+          "独立支配数",
+          "穴あきブロック格子",
+          "最小支配集合",
+          "転送行列"
+        ],
+        "zenodo_language": "jpn",
+        "scope": "abstract and theorem reader"
+      },
+      "zh-Hans": {
+        "title": "穿孔块网格图的支配与计数",
+        "abstract_markdown": "将有限正方网格的每个占用单元替换为一个八顶点圈，相邻区块之间用三条边连接。设区块数为 $B$，普通支配数和独立支配数分别为 $\\gamma,i$。对于 $w$ × $h$ 的完整矩形（$w,h\\ge3$），当 $|w-h|\\le1$ 时，两者均为 $2wh+1$，否则均为 $2wh+2$。对每个对角方向恰有一个源点和一个汇点的完整框架，给出等号 $2B+1$ 成立的阶梯路径判据。构造宽度固定为11的连通完整框架族（不要求唯一性），使得对任意 $n\\ge1$ 均有 $i-\\gamma\\ge\\lceil n/2\\rceil-2$。精确的逐行转移递推可计算任意有限掩模的两个最小值及达到最小值的子集数。\n\n对于完整的 $m$ × $m$ 和 $m$ × $(m+1)$ 矩形（$m\\ge3$），最小独立支配集的数目分别为 $8m-12$ 和 $4m-4$。若干窄条带的计数趋于稳定；宽度为4时，普通最小支配集的数目在 $h\\ge8$ 时至少为 $2^{\\lfloor(h-8)/3\\rfloor}$。另行考虑三列、高为 $3h$ 的穿孔国王图条带，其中 $\\gamma=i=h+1$，两类达到最小值的支配集数目均恰为 $\\max(2,h)$，$h\\ge1$。证明结合结构论证与精确有限计算。",
+        "keywords": [
+          "支配数",
+          "独立支配数",
+          "穿孔块网格图",
+          "最小支配集",
+          "转移矩阵"
+        ],
+        "zenodo_language": "zho",
+        "scope": "abstract and theorem reader"
+      },
+      "zh-Hant": {
+        "title": "穿孔區塊網格圖的支配與計數",
+        "abstract_markdown": "將有限正方網格的每個佔用單元替換為一個八頂點環，相鄰區塊之間以三條邊連接。設區塊數為 $B$，普通支配數與獨立支配數分別為 $\\gamma,i$。對於 $w$ × $h$ 的完整矩形（$w,h\\ge3$），當 $|w-h|\\le1$ 時，兩者均為 $2wh+1$，否則均為 $2wh+2$。對每個對角方向恰有一個源點及一個匯點的完整框架，給出等號 $2B+1$ 成立的階梯路徑判準。構造寬度固定為11的連通完整框架族（不要求唯一性），使得對任意 $n\\ge1$ 均有 $i-\\gamma\\ge\\lceil n/2\\rceil-2$。精確逐行轉移遞迴可計算任意有限遮罩的兩個最小值與達到最小值的子集數。\n\n對於完整的 $m$ × $m$ 及 $m$ × $(m+1)$ 矩形（$m\\ge3$），最小獨立支配集的數目分別為 $8m-12$ 和 $4m-4$。若干窄條帶的計數趨於穩定；寬度為4時，普通最小支配集的數目在 $h\\ge8$ 時至少為 $2^{\\lfloor(h-8)/3\\rfloor}$。另行考慮三欄、高為 $3h$ 的穿孔國王圖條帶，其中 $\\gamma=i=h+1$，兩類達到最小值的支配集數目均恰為 $\\max(2,h)$，$h\\ge1$。證明結合結構論證與精確有限計算。",
+        "keywords": [
+          "支配數",
+          "獨立支配數",
+          "穿孔區塊網格圖",
+          "最小支配集",
+          "轉移矩陣"
+        ],
+        "zenodo_language": "zho",
+        "scope": "abstract and theorem reader"
+      }
+    },
+    "source": "publication/unified/article.tex",
+    "source_license": "CC-BY-4.0",
+    "proof_source_license": "Apache-2.0",
+    "code_license": "Apache-2.0",
+    "doi_registered": false,
+    "zenodo_deposit_metadata": {
+      "native_metadata": {
+        "resource_type": {
+          "id": "publication-preprint",
+          "title": {
+            "de": "Preprint",
+            "en": "Preprint"
+          }
+        },
+        "creators": [
+          {
+            "person_or_org": {
+              "type": "personal",
+              "name": "Bakhodirkhodzhaev, Timur",
+              "given_name": "Timur",
+              "family_name": "Bakhodirkhodzhaev",
+              "identifiers": [
+                {
+                  "identifier": "0009-0009-0068-8582",
+                  "scheme": "orcid"
+                }
+              ]
+            }
+          }
+        ],
+        "title": "Domination and Enumeration in Perforated Block Grids",
+        "additional_titles": [
+          {
+            "title": "Доминирование и подсчёт в перфорированных блочных решётках",
+            "type": {
+              "id": "translated-title",
+              "title": {
+                "de": "Übersetzter Titel",
+                "en": "Translated title"
+              }
+            },
+            "lang": {
+              "id": "rus",
+              "title": {
+                "en": "Russian"
+              }
+            }
+          },
+          {
+            "title": "Dominación y enumeración en rejillas de bloques perforados",
+            "type": {
+              "id": "translated-title",
+              "title": {
+                "de": "Übersetzter Titel",
+                "en": "Translated title"
+              }
+            },
+            "lang": {
+              "id": "spa",
+              "title": {
+                "en": "Spanish"
+              }
+            }
+          },
+          {
+            "title": "穴あきブロック格子グラフの支配と数え上げ",
+            "type": {
+              "id": "translated-title",
+              "title": {
+                "de": "Übersetzter Titel",
+                "en": "Translated title"
+              }
+            },
+            "lang": {
+              "id": "jpn",
+              "title": {
+                "en": "Japanese"
+              }
+            }
+          },
+          {
+            "title": "穿孔块网格图的支配与计数",
+            "type": {
+              "id": "translated-title",
+              "title": {
+                "de": "Übersetzter Titel",
+                "en": "Translated title"
+              }
+            },
+            "lang": {
+              "id": "zho",
+              "title": {
+                "en": "Chinese"
+              }
+            }
+          },
+          {
+            "title": "穿孔區塊網格圖的支配與計數",
+            "type": {
+              "id": "translated-title",
+              "title": {
+                "de": "Übersetzter Titel",
+                "en": "Translated title"
+              }
+            },
+            "lang": {
+              "id": "zho",
+              "title": {
+                "en": "Chinese"
+              }
+            }
+          }
+        ],
+        "publisher": "Zenodo",
+        "publication_date": "2026-12-08",
+        "subjects": [
+          {
+            "subject": "domination number"
+          },
+          {
+            "subject": "independent domination number"
+          },
+          {
+            "subject": "dominating sets"
+          },
+          {
+            "subject": "minimum dominating sets"
+          },
+          {
+            "subject": "minimum independent dominating sets"
+          },
+          {
+            "subject": "independent dominating sets"
+          },
+          {
+            "subject": "grid graphs"
+          },
+          {
+            "subject": "perforated block grids"
+          },
+          {
+            "subject": "perforated grid graph"
+          },
+          {
+            "subject": "Sierpinski carpet graph"
+          },
+          {
+            "subject": "dominating set enumeration"
+          },
+          {
+            "subject": "independent domination gap"
+          },
+          {
+            "subject": "lower independence number"
+          },
+          {
+            "subject": "row-transfer dynamic programming"
+          },
+          {
+            "subject": "transfer matrix"
+          },
+          {
+            "subject": "periodic king graph"
+          },
+          {
+            "subject": "graph theory"
+          },
+          {
+            "subject": "formal verification"
+          },
+          {
+            "subject": "Lean 4"
+          },
+          {
+            "subject": "OEIS A291775"
+          },
+          {
+            "subject": "MSC 05C69"
+          },
+          {
+            "subject": "MSC 05C30"
+          },
+          {
+            "subject": "MSC 05C85"
+          },
+          {
+            "subject": "число доминирования"
+          },
+          {
+            "subject": "независимое число доминирования"
+          },
+          {
+            "subject": "доминирующие множества"
+          },
+          {
+            "subject": "наименьшие доминирующие множества"
+          },
+          {
+            "subject": "перфорированные блочные решётки"
+          },
+          {
+            "subject": "матрицы переноса"
+          },
+          {
+            "subject": "número de dominación"
+          },
+          {
+            "subject": "número de dominación independiente"
+          },
+          {
+            "subject": "conjuntos dominantes mínimos"
+          },
+          {
+            "subject": "grafos de cuadrícula"
+          },
+          {
+            "subject": "rejillas de bloques perforados"
+          },
+          {
+            "subject": "enumeración de conjuntos dominantes"
+          },
+          {
+            "subject": "支配数"
+          },
+          {
+            "subject": "独立支配数"
+          },
+          {
+            "subject": "支配集合"
+          },
+          {
+            "subject": "格子グラフ"
+          },
+          {
+            "subject": "穴あきブロック格子"
+          },
+          {
+            "subject": "控制数"
+          },
+          {
+            "subject": "独立控制数"
+          },
+          {
+            "subject": "网格图"
+          },
+          {
+            "subject": "最小控制集"
+          },
+          {
+            "subject": "穿孔块网格图"
+          },
+          {
+            "subject": "支配數"
+          },
+          {
+            "subject": "獨立支配數"
+          },
+          {
+            "subject": "網格圖"
+          },
+          {
+            "subject": "最小支配集"
+          },
+          {
+            "subject": "穿孔區塊網格圖"
+          }
+        ],
+        "dates": [
+          {
+            "date": "2026-12-08",
+            "type": {
+              "id": "updated",
+              "title": {
+                "de": "Aktualisiert",
+                "en": "Updated"
+              }
+            },
+            "description": "Manuscript revision"
+          }
+        ],
+        "languages": [
+          {
+            "id": "eng",
+            "title": {
+              "en": "English"
+            }
+          },
+          {
+            "id": "rus",
+            "title": {
+              "en": "Russian"
+            }
+          },
+          {
+            "id": "spa",
+            "title": {
+              "en": "Spanish"
+            }
+          },
+          {
+            "id": "jpn",
+            "title": {
+              "en": "Japanese"
+            }
+          },
+          {
+            "id": "zho",
+            "title": {
+              "en": "Chinese"
+            }
+          }
+        ],
+        "related_identifiers": [
+          {
+            "identifier": "https://github.com/TimurAutomation/domination-in-perforated-grids",
+            "scheme": "url",
+            "relation_type": {
+              "id": "issupplementedby",
+              "title": {
+                "de": "Wird ergänzt durch",
+                "en": "Is supplemented by"
+              }
+            },
+            "resource_type": {
+              "id": "software",
+              "title": {
+                "de": "Software",
+                "en": "Software"
+              }
+            }
+          },
+          {
+            "identifier": "10.5281/zenodo.24774415",
+            "scheme": "doi",
+            "relation_type": {
+              "id": "isnewversionof",
+              "title": {
+                "de": "Ist eine neue Version von",
+                "en": "Is new version of"
+              }
+            },
+            "resource_type": {
+              "id": "publication-preprint",
+              "title": {
+                "de": "Preprint",
+                "en": "Preprint"
+              }
+            }
+          },
+          {
+            "identifier": "https://oeis.org/A291775",
+            "scheme": "url",
+            "relation_type": {
+              "id": "references",
+              "title": {
+                "de": "Referenziert",
+                "en": "References"
+              }
+            },
+            "resource_type": {
+              "id": "other",
+              "title": {
+                "de": "Sonstige",
+                "en": "Other"
+              }
+            }
+          }
+        ],
+        "version": "v3",
+        "rights": [
+          {
+            "id": "cc-by-4.0",
+            "title": {
+              "en": "Creative Commons Attribution 4.0 International"
+            },
+            "description": {
+              "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+            },
+            "icon": "cc-by-icon",
+            "props": {
+              "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+              "scheme": "spdx"
+            }
+          },
+          {
+            "id": "apache-2.0",
+            "title": {
+              "en": "Apache License 2.0"
+            },
+            "description": {
+              "en": "A permissive license whose main conditions require preservation of copyright and license notices. Contributors provide an express grant of patent rights. Licensed works, modifications, and larger works may be distributed under different terms and without source code."
+            },
+            "props": {
+              "url": "http://www.apache.org/licenses/LICENSE-2.0",
+              "scheme": "spdx"
+            }
+          }
+        ],
+        "copyright": "Copyright © 2026 by Timur Bakhodirkhodzhaev",
+        "description": "<p><strong>Research scope</strong></p><p>Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let B be the number of blocks and let γ,i denote the ordinary and independent domination numbers.</p><p><strong>Main results</strong></p><p>For full w-by-h rectangles, w,h≥3, both numbers equal 2wh+1 when |w-h|≤1, and 2wh+2 otherwise. A staircase criterion characterizes equality at 2B+1 for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies i-γ≥⌈ n/2⌉-2 for every n≥1. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.</p><p>For full m-by-m and m-by-(m+1) rectangles, m≥3, the numbers of minimum independent dominating sets are 8m-12 and 4m-4, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least 2^(⌊(h-8)/3⌋) for h≥8. Separately, a three-column perforated king strip of height 3h has γ=i=h+1 and exactly max(2,h) minimum sets in each mode, h≥1. The proofs combine structural arguments with exact finite computations.</p><p><strong>Proof and reproducibility</strong></p><p>The accepted formal Lean source and exact finite-computation reproduction materials accompany the article.</p><p>The known <a href=\"https://oeis.org/A291775\">Sierpinski carpet enumeration</a> motivates the extension; the baseline is not a new result of this manuscript.</p><p>This work was carried out with substantial assistance from GPT-6.2.</p><p><strong>Availability and rights</strong></p><p>The <a href=\"https://github.com/TimurAutomation/domination-in-perforated-grids\">research repository</a> provides the accepted proof snapshot and reproduction materials. Complete articles: English and Russian. Abstracts and theorem statements are also available in Spanish, Japanese, Simplified Chinese and Traditional Chinese.</p><p>Original manuscript and translations: CC BY 4.0 to the extent rights are held; original software and Lean source: Apache-2.0. Third-party materials retain their applicable terms.</p><p><strong>Changes from the previous version</strong></p><p>Compared with the public GitHub v3 manuscript, all eleven theorem statements and the seventeen configured Lean targets retain their accepted scope. The English article expands from 16 to 20 pages, with clearer proof and reproducibility explanations and four additional literature references (five to nine). This is one consolidated article, not a new independent result for each translation; the earlier Zenodo version 1.1 concerned the narrower enumeration problem. The introduction clarifies the hypotheses of the staircase criterion; the conclusion distinguishes the two minima and their multiplicities. Typography, figure captions and bibliography links have been normalized. No theorem statement changes.</p>",
+        "additional_descriptions": [
+          {
+            "description": "<p>Port incidence and explicit constructions, exact cost/count row transfer, finite factor-elimination and RUP certificates, and analytic lifting arguments. Existing accepted proof snapshot: Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The 17 configured targets and 11 paper theorems have distinct scope. New editorial review and source-identity checks are not a new kernel verification.</p>",
+            "type": {
+              "id": "methods",
+              "title": {
+                "de": "Methoden",
+                "en": "Methods"
+              }
+            },
+            "lang": {
+              "id": "eng",
+              "title": {
+                "en": "English"
+              }
+            }
+          },
+          {
+            "description": "<p><strong>Files and reproducibility</strong></p><ul><li><strong>Article.en.pdf</strong> and <strong>Article.en.tex:</strong> complete English article (20 pages) and TeX source.</li><li><strong>Article.ru.pdf:</strong> complete Russian translation (23 pages).</li><li><strong>Domination-Source-v3.zip:</strong> both manuscripts and TeX, six localized abstract/theorem readers, formal statement index, Lean source and exact finite checkers.</li><li><strong>Domination-Proof-Exports-v1.1.0.zip:</strong> the immutable accepted proof exports.</li></ul><p>Manuscripts and translations: CC BY 4.0 to the extent rights are held. Original software and Lean source: Apache-2.0. Third-party notices and formal verification scope are retained.</p><p>The copyright notice applies only to original contributions in which the named author holds copyright. Third-party materials retain their own rights and licenses.</p>",
+            "type": {
+              "id": "technical-info",
+              "title": {
+                "de": "Technische Informationen",
+                "en": "Technical info"
+              }
+            },
+            "lang": {
+              "id": "eng",
+              "title": {
+                "en": "English"
+              }
+            }
+          },
+          {
+            "description": "<p><strong>Доминирование и подсчёт в перфорированных блочных решётках</strong></p>\n<p>Каждая занятая клетка конечной квадратной решётки заменяется восьмивершинным циклом; соседние блоки соединяются тремя рёбрами. Пусть B — число блоков, а γ,i — числа обычного и независимого доминирования. Для полных прямоугольников w на h, w,h≥3, оба числа равны 2wh+1 при |w-h|≤1 и 2wh+2 в остальных случаях. Для полных рамок с ровно одним истоком и одним стоком в каждом диагональном направлении найден ступенчатый критерий равенства 2B+1. Построено связное семейство полных рамок ширины 11 (без условия единственности), в котором i-γ≥⌈ n/2⌉-2 при каждом n≥1. Точная рекурсия по строкам вычисляет оба минимума и число достигающих их множеств для произвольных конечных масок.</p>\n<p>Для полных квадратов m на m и прямоугольников m на m+1, m≥3, число наименьших независимых доминирующих множеств равно соответственно 8m-12 и 4m-4. В ряде узких полос числа оптимальных множеств стабилизируются; при ширине четыре число обычных наименьших множеств не меньше 2^(⌊(h-8)/3⌋) при h≥8. Отдельно рассмотрена перфорированная полоса графа ходов короля из трёх столбцов высотой 3h: γ=i=h+1, в каждом режиме имеется ровно max(2,h) наименьших множеств, h≥1. В доказательствах структурные рассуждения сочетаются с точными конечными вычислениями.</p>",
+            "type": {
+              "id": "abstract",
+              "title": {
+                "de": "Abstract",
+                "en": "Abstract"
+              }
+            },
+            "lang": {
+              "id": "rus",
+              "title": {
+                "en": "Russian"
+              }
+            }
+          },
+          {
+            "description": "<p><strong>Dominación y enumeración en rejillas de bloques perforados</strong></p>\n<p>Cada celda ocupada de una rejilla cuadrada finita se sustituye por un ciclo de ocho vértices; los bloques vecinos se unen mediante tres aristas. Sean B el número de bloques y γ,i los números de dominación ordinaria e independiente. Para rectángulos completos de w por h, w,h≥3, ambos números son 2wh+1 si |w-h|≤1 y 2wh+2 en caso contrario. Un criterio de camino escalonado caracteriza la igualdad 2B+1 en marcos completos con exactamente una fuente y un sumidero en cada orientación diagonal. Una familia conexa de marcos completos de anchura fija 11 (sin la condición de unicidad) satisface i-γ≥⌈ n/2⌉-2 para todo n≥1. Una recurrencia exacta por filas calcula ambos mínimos y el número de subconjuntos que los alcanzan para cualquier máscara finita.</p>\n<p>Para rectángulos completos de m por m y de m por m+1, m≥3, los números de conjuntos dominantes independientes de cardinalidad mínima son 8m-12 y 4m-4, respectivamente. Los recuentos se estabilizan en varias franjas estrechas; a anchura cuatro, el recuento ordinario es al menos 2^(⌊(h-8)/3⌋) si h≥8. Por separado, una franja perforada del grafo del rey de tres columnas y altura 3h tiene γ=i=h+1 y exactamente max(2,h) conjuntos mínimos en cada modo, h≥1. Las demostraciones combinan argumentos estructurales y cálculos finitos exactos.</p>",
+            "type": {
+              "id": "abstract",
+              "title": {
+                "de": "Abstract",
+                "en": "Abstract"
+              }
+            },
+            "lang": {
+              "id": "spa",
+              "title": {
+                "en": "Spanish"
+              }
+            }
+          },
+          {
+            "description": "<p><strong>穴あきブロック格子グラフの支配と数え上げ</strong></p>\n<p>有限正方格子の各占有セルを8頂点の閉路で置き換え,隣接するブロックを3本の辺で結ぶ。ブロック数を B,通常の支配数と独立支配数をそれぞれ γ,i とする。w × h の完全長方形(w,h≥3)では,両者は |w-h|≤1 のとき 2wh+1,それ以外のとき 2wh+2 である。各対角方向で始点と終点がちょうど一つずつ存在する完全枠について,等号 2B+1 が成立するための階段状経路による判定条件を与える。一意性を仮定しない幅11の連結な完全枠の族を構成し,任意の n≥1 に対して i-γ≥⌈ n/2⌉-2 を得る。厳密な行転送漸化式は任意の有限マスクについて両方の最小値とそれを達成する部分集合の個数を求める。</p>\n<p>完全な m × m および m × (m+1) 長方形(m≥3)の最小独立支配集合の個数はそれぞれ 8m-12 と 4m-4 である。いくつかの狭い帯では個数が安定し,幅4の通常支配では h≥8 に対し個数は少なくとも 2^(⌊(h-8)/3⌋) である。別に,高さ 3h の3列の穴あきキンググラフの帯では γ=i=h+1 で,各モードの最小集合の個数はちょうど max(2,h) となる(h≥1)。証明には構造的議論と厳密な有限計算を用いる。</p>",
+            "type": {
+              "id": "abstract",
+              "title": {
+                "de": "Abstract",
+                "en": "Abstract"
+              }
+            },
+            "lang": {
+              "id": "jpn",
+              "title": {
+                "en": "Japanese"
+              }
+            }
+          },
+          {
+            "description": "<p><strong>简体中文 · Chinese (Simplified)</strong></p>\n<p><strong>穿孔块网格图的支配与计数</strong></p>\n<p>将有限正方网格的每个占用单元替换为一个八顶点圈,相邻区块之间用三条边连接。设区块数为 B,普通支配数和独立支配数分别为 γ,i。对于 w × h 的完整矩形(w,h≥3),当 |w-h|≤1 时,两者均为 2wh+1,否则均为 2wh+2。对每个对角方向恰有一个源点和一个汇点的完整框架,给出等号 2B+1 成立的阶梯路径判据。构造宽度固定为11的连通完整框架族(不要求唯一性),使得对任意 n≥1 均有 i-γ≥⌈ n/2⌉-2。精确的逐行转移递推可计算任意有限掩模的两个最小值及达到最小值的子集数。</p>\n<p>对于完整的 m × m 和 m × (m+1) 矩形(m≥3),最小独立支配集的数目分别为 8m-12 和 4m-4。若干窄条带的计数趋于稳定;宽度为4时,普通最小支配集的数目在 h≥8 时至少为 2^(⌊(h-8)/3⌋)。另行考虑三列、高为 3h 的穿孔国王图条带,其中 γ=i=h+1,两类达到最小值的支配集数目均恰为 max(2,h),h≥1。证明结合结构论证与精确有限计算。</p>",
+            "type": {
+              "id": "abstract",
+              "title": {
+                "de": "Abstract",
+                "en": "Abstract"
+              }
+            },
+            "lang": {
+              "id": "zho",
+              "title": {
+                "en": "Chinese"
+              }
+            }
+          },
+          {
+            "description": "<p><strong>正體中文 · Chinese (Traditional)</strong></p>\n<p><strong>穿孔區塊網格圖的支配與計數</strong></p>\n<p>將有限正方網格的每個佔用單元替換為一個八頂點環,相鄰區塊之間以三條邊連接。設區塊數為 B,普通支配數與獨立支配數分別為 γ,i。對於 w × h 的完整矩形(w,h≥3),當 |w-h|≤1 時,兩者均為 2wh+1,否則均為 2wh+2。對每個對角方向恰有一個源點及一個匯點的完整框架,給出等號 2B+1 成立的階梯路徑判準。構造寬度固定為11的連通完整框架族(不要求唯一性),使得對任意 n≥1 均有 i-γ≥⌈ n/2⌉-2。精確逐行轉移遞迴可計算任意有限遮罩的兩個最小值與達到最小值的子集數。</p>\n<p>對於完整的 m × m 及 m × (m+1) 矩形(m≥3),最小獨立支配集的數目分別為 8m-12 和 4m-4。若干窄條帶的計數趨於穩定;寬度為4時,普通最小支配集的數目在 h≥8 時至少為 2^(⌊(h-8)/3⌋)。另行考慮三欄、高為 3h 的穿孔國王圖條帶,其中 γ=i=h+1,兩類達到最小值的支配集數目均恰為 max(2,h),h≥1。證明結合結構論證與精確有限計算。</p>",
+            "type": {
+              "id": "abstract",
+              "title": {
+                "de": "Abstract",
+                "en": "Abstract"
+              }
+            },
+            "lang": {
+              "id": "zho",
+              "title": {
+                "en": "Chinese"
+              }
+            }
+          }
+        ],
+        "references": [
+          {
+            "identifier": "https://oeis.org/A291775",
+            "scheme": "url",
+            "reference": "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, entry A291775 (including the conjecture and construction by A. Bickle). https://oeis.org/A291775."
+          },
+          {
+            "identifier": "10.1137/11082574",
+            "scheme": "doi",
+            "reference": "D. Gonçalves, A. Pinlou, M. Rao and S. Thomassé, The Domination Number of Grids, SIAM Journal on Discrete Mathematics 25 (2011), 1443–1453. https://doi.org/10.1137/11082574."
+          },
+          {
+            "identifier": "10.1016/j.disc.2015.02.015",
+            "scheme": "doi",
+            "reference": "S. Crevals and P. R. J. Östergård, Independent domination of grids, Discrete Mathematics 338 (2015), 1379–1384. https://doi.org/10.1016/j.disc.2015.02.015."
+          },
+          {
+            "identifier": "10.48550/arXiv.2408.08053",
+            "scheme": "doi",
+            "reference": "S. Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, Journal of Integer Sequences 27 (2024), Article 24.7.6. https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html. https://doi.org/10.48550/arXiv.2408.08053."
+          },
+          {
+            "identifier": "10.1016/j.dam.2020.10.019",
+            "scheme": "doi",
+            "reference": "S. Jahari and S. Alikhani, On the independent domination polynomial of a graph, Discrete Applied Mathematics 289 (2021), 416–426. https://doi.org/10.1016/j.dam.2020.10.019."
+          },
+          {
+            "identifier": "10.1016/j.tcs.2017.03.009",
+            "scheme": "doi",
+            "reference": "L. Shan, H. Li and Z. Zhang, Domination number and minimum dominating sets in pseudofractal scale-free web and Sierpiński graph, Theoretical Computer Science 677 (2017), 12–30. https://arxiv.org/abs/1703.09023. https://doi.org/10.1016/j.tcs.2017.03.009."
+          },
+          {
+            "identifier": "10.21136/CMJ.2017.0068-16",
+            "scheme": "doi",
+            "reference": "S. Wang and B. Wei, A note on the independent domination number versus the domination number in bipartite graphs, Czechoslovak Mathematical Journal 67 (2017), 533–536. https://doi.org/10.21136/CMJ.2017.0068-16."
+          },
+          {
+            "identifier": "10.48550/arXiv.2606.16698",
+            "scheme": "doi",
+            "reference": "G. Brinkmann and S. Van Overberghe, Bounds for the ratio between the independent domination number and the domination number, preprint (2026). https://arxiv.org/abs/2606.16698v2. https://doi.org/10.48550/arXiv.2606.16698."
+          },
+          {
+            "identifier": "10.26493/1855-3974.3608.fc9",
+            "scheme": "doi",
+            "reference": "J. A. Martínez, M. Mora, M. L. Puertas and J. Tejel, Domination in cylindrical graphs, Ars Mathematica Contemporanea 26 (2026), #P3.10. https://doi.org/10.26493/1855-3974.3608.fc9."
+          }
+        ]
+      },
+      "custom_fields": {
+        "code:codeRepository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
+        "code:programmingLanguage": [
+          {
+            "id": "lean",
+            "title": {
+              "en": "Lean"
+            }
+          },
+          {
+            "id": "python",
+            "title": {
+              "en": "Python"
+            }
+          }
+        ],
+        "code:developmentStatus": {
+          "id": "active",
+          "title": {
+            "en": "Active"
+          }
+        }
+      },
+      "reserved_doi": "10.5281/zenodo.24794960",
+      "doi_registered": false,
+      "native_parent_id": "24699662",
+      "native_version_index": 3
+    },
+    "subject_review": {
+      "english": {
+        "domination number": "ordinary minimum gamma",
+        "independent domination number": "independent minimum i",
+        "dominating sets": "standard object whose minima and counts are studied",
+        "minimum dominating sets": "ordinary optimal subsets",
+        "minimum independent dominating sets": "independent optimal subsets",
+        "independent dominating sets": "standard graph theory term distinct from minimum sets",
+        "grid graphs": "standard parent class for the investigated graphs",
+        "perforated block grids": "graph family",
+        "perforated grid graph": "alternate graph-family search phrase",
+        "Sierpinski carpet graph": "original baseline",
+        "dominating set enumeration": "counting contribution",
+        "independent domination gap": "separation theorem",
+        "lower independence number": "established alternative name of i(G)",
+        "row-transfer dynamic programming": "algorithm",
+        "transfer matrix": "related technique",
+        "periodic king graph": "distinct adjacency family",
+        "graph theory": "discipline",
+        "formal verification": "evidence",
+        "Lean 4": "proof system",
+        "OEIS A291775": "original problem",
+        "MSC 05C69": "classification",
+        "MSC 05C30": "classification",
+        "MSC 05C85": "classification"
+      },
+      "localized_keywords": {
+        "en": [
+          "domination number",
+          "independent domination number",
+          "perforated block grids",
+          "minimum dominating sets",
+          "transfer matrix"
+        ],
+        "ru": [
+          "число доминирования",
+          "независимое доминирование",
+          "перфорированные блочные решётки",
+          "наименьшие доминирующие множества",
+          "матрицы переноса"
+        ],
+        "es": [
+          "número de dominación",
+          "dominación independiente",
+          "rejillas de bloques perforados",
+          "conjuntos dominantes de cardinalidad mínima",
+          "matrices de transferencia"
+        ],
+        "ja": [
+          "支配数",
+          "独立支配数",
+          "穴あきブロック格子",
+          "最小支配集合",
+          "転送行列"
+        ],
+        "zh-Hans": [
+          "支配数",
+          "独立支配数",
+          "穿孔块网格图",
+          "最小支配集",
+          "转移矩阵"
+        ],
+        "zh-Hant": [
+          "支配數",
+          "獨立支配數",
+          "穿孔區塊網格圖",
+          "最小支配集",
+          "轉移矩陣"
+        ]
+      },
+      "deduplication": "Reviewed subject concepts across all reader languages; selected by relevance, not a count quota; no search volume claim.",
+      "native_localized_subjects": {
+        "ru": [
+          "число доминирования",
+          "независимое число доминирования",
+          "доминирующие множества",
+          "наименьшие доминирующие множества",
+          "перфорированные блочные решётки",
+          "матрицы переноса"
+        ],
+        "es": [
+          "número de dominación",
+          "número de dominación independiente",
+          "conjuntos dominantes mínimos",
+          "grafos de cuadrícula",
+          "rejillas de bloques perforados",
+          "enumeración de conjuntos dominantes"
+        ],
+        "ja": [
+          "支配数",
+          "独立支配数",
+          "支配集合",
+          "格子グラフ",
+          "穴あきブロック格子"
+        ],
+        "zh-Hans": [
+          "控制数",
+          "独立控制数",
+          "网格图",
+          "最小控制集",
+          "穿孔块网格图"
+        ],
+        "zh-Hant": [
+          "支配數",
+          "獨立支配數",
+          "網格圖",
+          "最小支配集",
+          "穿孔區塊網格圖"
+        ]
+      }
+    },
+    "version_delta": "Compared with the public GitHub v3 manuscript, all eleven theorem statements and the seventeen configured Lean targets retain their accepted scope. The English article expands from 16 to 20 pages, with clearer proof and reproducibility explanations and four additional literature references (five to nine). This is one consolidated article, not a new independent result for each translation; the earlier Zenodo version 1.1 concerned the narrower enumeration problem. The introduction clarifies the hypotheses of the staircase criterion; the conclusion distinguishes the two minima and their multiplicities. Typography, figure captions and bibliography links have been normalized. No theorem statement changes.",
+    "msc2020": [
+      "05C69",
+      "05C30",
+      "05C85"
+    ]
   }
 }

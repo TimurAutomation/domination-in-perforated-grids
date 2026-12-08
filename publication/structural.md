@@ -1,5 +1,7 @@
 # Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)
 
+> Historical manuscript, superseded by the [consolidated article](unified/article.pdf). The original text and date below are retained for version history; cite the exact historical work if used.
+
 Timur Bakhodirkhodzhaev — 2026; manuscript revision 3 December 2026.
 
 [PDF](structural-paper.pdf) · [TeX](structural-paper.tex) · [Metadata](article-metadata.json)

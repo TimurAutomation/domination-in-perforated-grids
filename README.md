@@ -1,24 +1,46 @@
 # Domination and Enumeration in Perforated Block Grids
 
-Research by Timur Bakhodirkhodzhaev. This work was carried out with substantial assistance from GPT-6.2.
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI](https://doi.org/10.5281/zenodo.24794960)
 
-A coarse lattice cell is replaced by the eight boundary points of a disjoint 3-by-3 block. Ordinary adjacency is Manhattan distance one; the king-strip section uses Chebyshev distance one. The original Sierpinski-carpet formula (OEIS A291775) is already known; the subject here is the extension family.
+8 December 2026
 
-## Article and results
+This work studies domination, independent domination and the number of minimum dominating sets in finite perforated block grids. Each occupied coarse cell is replaced by an eight-vertex ring. The original Sierpinski-carpet formula (OEIS A291775) is a known baseline; the contribution concerns its extension to broader graph families.
 
-**[Domination and Enumeration in Perforated Block Grids](publication/unified/article.pdf)** · [Source (TeX)](publication/unified/article.tex) · [BibTeX](publication/unified/citation.bib)
+![Two adjacent coarse cells expanded to two eight-vertex cycles with three interface edges](publication/block-interface.svg)
 
-| Mathematical question | Main result |
+*The graph construction (Figure 1 in the article). Dots are vertices, not a selected dominating set; the centers are absent.*
+
+## Read the paper
+
+- **[English article (PDF)](publication/unified/article.pdf)** · [TeX source](publication/unified/article.tex)
+- **[Русский перевод (PDF)](publication/ru/article.ru.pdf)** · [TeX](publication/ru/article.ru.tex)
+- [Theorem index and proof routes](publication/PUBLIC-CITATION-INDEX.md)
+
+### Abstract and theorem statements in other languages
+
+[English](publication/readers/README.en.md) · [Русский](publication/readers/README.ru.md) · [Español](publication/readers/README.es.md) · [日本語](publication/readers/README.ja.md) · [简体中文](publication/readers/README.zh-Hans.md) · [繁體中文](publication/readers/README.zh-Hant.md)
+
+Each reader contains the abstract, definitions and all eleven theorem statements, with links to the current full article and relevant proof sources. Only English and Russian are full manuscripts. The three earlier narrower manuscripts are historical; their exact public versions are linked in [article metadata](publication/article-metadata.json) and are not duplicated in the current source archive.
+
+## Main results
+
+| Question | Result |
 |---|---|
-| Domination of full coarse rectangles | For w,h ≥ 3, both minima are 2wh+1 if the dimensions differ by at most one, and 2wh+2 otherwise. |
+| Full coarse rectangles | For w,h ≥ 3, both domination minima equal 2wh+1 when the dimensions differ by at most one, and 2wh+2 otherwise. |
 | Framed and arbitrary masks | Incidence bounds, an exact staircase criterion under unique diagonal extrema, and an exact row-transfer recurrence for minima and counts. |
-| Separation of domination parameters | Connected complete-frame graphs of fixed coarse width 11 can have an unbounded additive gap between independent and ordinary domination. |
-| Counting minimum sets | Exact independent counts for squares and adjacent-dimension rectangles; stabilization in narrow strips and an exponential lower bound on ordinary optimum counts at width four. |
-| Periodic king graph | For h ≥ 1 in the specified three-column strip of height 3h, both minima are h+1 and both optimum counts are max(2,h). |
+| Separation | Connected complete-frame graphs of fixed coarse width 11 can have an unbounded additive gap. |
+| Counting minimum sets | Exact independent counts for squares and adjacent-dimension rectangles; stabilization in narrow strips and an exponential lower bound at width four. |
+| Periodic king graph | In the specified three-column strip of height 3h, h ≥ 1, both minima are h+1 and both optimum counts are max(2,h). |
 
-The [mathematical result index](publication/PUBLIC-CITATION-INDEX.md) gives exact hypotheses and theorem locations. See the [formal statement index](publication/FORMAL-STATEMENT-INDEX.md) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md) for proof correspondence and verification scope. The original carpet formula is the baseline; no exclusive priority is claimed.
+See the paper for precise hypotheses and proofs.
 
-Earlier papers and their scholarly identifiers remain in the [citation index](publication/PUBLIC-CITATION-INDEX.md#earlier-publications). Cite the exact work used.
+## Evidence and citation
+
+The [formal statement index](publication/FORMAL-STATEMENT-INDEX.md) maps the 11 article theorems to the applicable formal targets. The 17 configured targets also include the known baseline and auxiliary statements. Analytic arguments, finite certificates and formal verification are distinct forms of evidence. The [verification supplement](publication/VERIFICATION-SUPPLEMENT.md), [formal dependency index](publication/FORMAL-DEPENDENCY-INDEX.md) and [finite census](publication/census/README.md) provide the underlying reproducibility materials.
+
+The immutable proof snapshot is available in the [repository release v3](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3). The mathematical statements and formal source snapshot are unchanged; the revised paper is identified by the DOI above. The version history is recorded in the [citation index](publication/PUBLIC-CITATION-INDEX.md#version-history).
+
+This work was carried out with substantial assistance from GPT-6.2.
 
 ## Reproduce the finite mathematics without Lean
 
@@ -36,7 +58,13 @@ The separate unified proof-export release asset contains the already accepted ex
 
     lake comparator --config comparator.json --challenge-from-export EXPORT_DIR/challenge.ndjson --solution-from-export EXPORT_DIR/solution.ndjson
 
-The [v3 release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3) contains the complete reproducibility package: the manuscript PDF and TeX, the [source archive](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/domination-source-v3.zip) (433 files, including 388 Lean sources), and the [accepted proof-export archive](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/unified-proof-exports-v1.1.0-candidate.zip). The original export filename and bytes are preserved. All 369 locked source files, Comparator configuration and pinned toolchain match v3 exactly. Source archive SHA-256: `a3243951b3ea71b653bba3fcaffc65e82b22347dd3195c295d813eab4b53556c`; proof-export SHA-256: `902e038d2ff024101d737153626f0274b144cde5fd7b154fba94d0e24306e019`. The exports are release attachments, not committed to the source tree. Fresh full replay can take substantial time and memory; the recorded local acceptance is reused only for exact matching inputs. The [Palomar documentation](https://palomar-registry.org/how-to-submit) explains independent replay. The solution export was checked by Lean/NanoDa, Con-Leche, Con-Ron and Lean4Lean on 2 December 2026; the supplement records exact input identity and limits. Neither a local acceptance nor this metadata is a claim of Palomar registration or human peer review.
+The historical [v3 release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3) contains the original 3 December manuscript and accepted reproducibility package: the manuscript PDF and TeX, the [source archive](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/domination-source-v3.zip) (433 files, including 388 Lean sources), and the [accepted proof-export archive](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/unified-proof-exports-v1.1.0-candidate.zip). The original export filename and bytes are preserved. All 369 locked source files, Comparator configuration and pinned toolchain match v3 exactly. Source archive SHA-256: `a3243951b3ea71b653bba3fcaffc65e82b22347dd3195c295d813eab4b53556c`; proof-export SHA-256: `902e038d2ff024101d737153626f0274b144cde5fd7b154fba94d0e24306e019`. The exports are release attachments, not committed to the source tree. Fresh full replay can take substantial time and memory; the recorded local acceptance is reused only for exact matching inputs. The [Palomar documentation](https://palomar-registry.org/how-to-submit) explains independent replay. The solution export was checked by Lean/NanoDa, Con-Leche, Con-Ron and Lean4Lean on 2 December 2026; the supplement records exact input identity and limits. Neither a local acceptance nor this metadata is a claim of Palomar registration or human peer review.
+
+## Citation and machine-readable discovery
+
+[Scholarly article page](https://timurautomation.github.io/mathematical-proofs/domination/) · [8 December manuscript revision](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208).
+
+Use [CITATION.cff](CITATION.cff) for the preferred manuscript citation and [CodeMeta](codemeta.json) for research-software metadata. Author: [ORCID 0009-0009-0068-8582](https://orcid.org/0009-0009-0068-8582). The existing public research release is [v3](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3). For checked formal targets and reproducibility scope see the [maintainer verification summary](publication/verification-summary.json) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md). The summary is not a signed build attestation or independent peer review. Earlier DOI records identify earlier manuscripts; cite the exact work used.
 
 ## Attribution and license
 

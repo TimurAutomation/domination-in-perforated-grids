@@ -17,6 +17,7 @@
     ],
     "msc2020": [
       "05C69",
+      "05C30",
       "05C85"
     ]
   },
@@ -62,6 +63,16 @@
       "authors": [
         "Timur Bakhodirkhodzhaev"
       ]
+    },
+    {
+      "title": "Domination and Enumeration in Perforated Block Grids",
+      "id": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
+      "type": "paper",
+      "relationship": "formalizes",
+      "authors": [
+        "Timur Bakhodirkhodzhaev"
+      ],
+      "note": "Consolidated public v3 preprint and exact release attachments. Formalization covers the mapped declarations; known baseline, auxiliary results, and analytic claims without a separate formal target remain distinct. See publication/FORMAL-STATEMENT-INDEX.md."
     }
   ],
   "status": {

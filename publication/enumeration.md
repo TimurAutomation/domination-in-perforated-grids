@@ -1,5 +1,7 @@
 # Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph
 
+> Historical manuscript, superseded by the [consolidated article](unified/article.pdf). The original text and date below are retained for version history; cite the exact historical work if used.
+
 Timur Bakhodirkhodzhaev — 2026; manuscript revision 3 December 2026.
 
 [PDF](enumeration-paper.pdf) · [TeX](enumeration-paper.tex) · [Metadata](article-metadata.json)
