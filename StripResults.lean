@@ -7,8 +7,8 @@ public import StripWidthTwo
 
 @[expose] public section
 
-namespace M11StripResults
-open M11Geometry M11General M11StripFinal M11StripInverse M11StripGraph M11StripEnum
+namespace PerforatedGridProofStripResults
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStripFinal PerforatedGridProofStripInverse PerforatedGridProofStripGraph PerforatedGridProofStripEnum
 
 open Classical in
 /-- All three clauses state the result directly for vertex subsets of the
@@ -50,25 +50,25 @@ theorem transfer (H : Finset Cell) (w h : Nat) (ind : Bool) (hh:0<h)
 theorem width_one_independent (H : Finset Cell) (h : Nat) (hh:4≤h)
     (full:∀ x y : Int,(x,y)∈H ↔ 0≤x ∧ x<1 ∧ 0≤y ∧ y<(h:Int)) :
     exactResult H true (2*h+2) 18 := by
-  have r:=transfer H 1 h true (by omega) full 18 (M11StripPlainNumeric.all1 h hh)
+  have r:=transfer H 1 h true (by omega) full 18 (PerforatedGridProofStripPlainNumeric.all1 h hh)
   simpa using r
 
 theorem width_one_ordinary (H : Finset Cell) (h : Nat) (hh:4≤h)
     (full:∀ x y : Int,(x,y)∈H ↔ 0≤x ∧ x<1 ∧ 0≤y ∧ y<(h:Int)) :
     exactResult H false (2*h+2) 98 := by
-  have r:=transfer H 1 h false (by omega) full 98 (M11StripPlainOrdinary.all h hh)
+  have r:=transfer H 1 h false (by omega) full 98 (PerforatedGridProofStripPlainOrdinary.all h hh)
   simpa using r
 
 theorem width_two_independent (H : Finset Cell) (h : Nat) (hh:5≤h)
     (full:∀ x y : Int,(x,y)∈H ↔ 0≤x ∧ x<2 ∧ 0≤y ∧ y<(h:Int)) :
     exactResult H true (4*h+2) 128 := by
-  have r:=transfer H 2 h true (by omega) full 128 (M11StripWidthTwo.all h hh)
+  have r:=transfer H 2 h true (by omega) full 128 (PerforatedGridProofStripWidthTwo.all h hh)
   simpa using r
 
 #print axioms transfer
 #print axioms width_one_independent
 #print axioms width_one_ordinary
 #print axioms width_two_independent
-end M11StripResults
+end PerforatedGridProofStripResults
 
 end

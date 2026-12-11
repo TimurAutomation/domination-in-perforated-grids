@@ -4,7 +4,7 @@ public import Geometry
 
 @[expose] public section
 
-namespace M11Strip
+namespace PerforatedGridProofStrip
 abbrev Score := Option (Int × Nat)
 
 /-- Nothing means no feasible prefix; otherwise minimum and multiplicity. -/
@@ -110,6 +110,6 @@ theorem terminal_stabilization {α β : Type} (T : α→α) (v : Nat→α) (obs 
 
 #print axioms merge_prefix_families
 #print axioms terminal_stabilization
-end M11Strip
+end PerforatedGridProofStrip
 
 end

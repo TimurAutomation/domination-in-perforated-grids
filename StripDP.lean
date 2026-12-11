@@ -4,8 +4,8 @@ public import StripRows
 
 @[expose] public section
 
-namespace M11StripDP
-open M11Strip M11Geometry M11General M11StripRows
+namespace PerforatedGridProofStripDP
+open PerforatedGridProofStrip PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStripRows
 
 /-- An independent semantic description of the minimum and its multiplicity.
     Equal weights still count as distinct paths in the input list. -/
@@ -190,6 +190,6 @@ theorem row_local_ind (D : Finset Cell) :
 #print axioms full_row_shape_any
 #print axioms row_local_dom
 #print axioms row_local_ind
-end M11StripDP
+end PerforatedGridProofStripDP
 
 end

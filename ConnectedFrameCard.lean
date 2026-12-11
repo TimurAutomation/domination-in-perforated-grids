@@ -4,8 +4,8 @@ public import ConnectedFrameGeometry
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General M11DecisionElim M11ConnectedAssembly
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim PerforatedGridProofConnectedAssembly
 set_option maxHeartbeats 250000
 set_option maxRecDepth 8192
 
@@ -74,6 +74,6 @@ theorem remainder_card (n : Nat) : (remainder n).card=21*n+22 := by
   omega
 
 
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

@@ -4,12 +4,12 @@ public import FrameADDO9
 
 @[expose] public section
 
-namespace M11FrameADDO
-open M11Geometry M11General M11DecisionElim
+namespace PerforatedGridProofFrameADDO
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 set_option linter.unusedSimpArgs false
-open M11FrameADD
+open PerforatedGridProofFrameADD
 def tr4037 : Tree := .node 107 tr3732 tr3649
 def tr4038 : Tree := .node 106 tr4037 tr3649
 def tr4039 : Tree := .node 105 tr3967 tr4038
@@ -370,6 +370,6 @@ def tr4654 : Tree := .node 110 tr4636 tr4620
 def tr4681 : Tree := .node 109 tr4654 tr4622
 def g108 : Cert (base vs cs) := Cert.group 108 [input 108,input 436,g107] tr4681 (by decide +kernel)
 def g109 : Cert (base vs cs) := Cert.group 109 [input 109,g108] tr4654 (by decide +kernel)
-end M11FrameADDO
+end PerforatedGridProofFrameADDO
 
 end

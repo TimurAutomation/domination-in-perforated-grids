@@ -4,8 +4,8 @@ public import StripEnum
 
 @[expose] public section
 
-namespace M11StripPlain
-open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum
+namespace PerforatedGridProofStripPlain
+open PerforatedGridProofStrip PerforatedGridProofStripDP PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum
 
 def distinct (t : Plain) : Prop := (t.map Prod.fst).Nodup
 
@@ -127,8 +127,8 @@ theorem step_congr (W row next : Nat) (ind : Bool) (norm : Int) (a b : Plain)
   change _=mergeAll (scoresAt (b.flatMap (contributions W row next ind norm)) q)
   exact scoresAt_perm _ _ ((distinct_get_perm a b ha hb eq).flatMap (fun _ _=>List.Perm.refl _)) q
 
-theorem cycle_distinct (w : Nat) (ind : Bool) (t : Plain) : distinct (M11StripEnum.cycle w ind t) := by
-  unfold M11StripEnum.cycle
+theorem cycle_distinct (w : Nat) (ind : Bool) (t : Plain) : distinct (PerforatedGridProofStripEnum.cycle w ind t) := by
+  unfold PerforatedGridProofStripEnum.cycle
   exact step_distinct _ _ _ _ _ _
 
 theorem run_distinct (w : Nat) (ind : Bool) (n : Nat) : distinct (run w ind n) := by
@@ -138,8 +138,8 @@ theorem run_distinct (w : Nat) (ind : Bool) (n : Nat) : distinct (run w ind n) :
 
 theorem cycle_congr (w : Nat) (ind : Bool) (a b : Plain)
     (ha:distinct a) (hb:distinct b) (eq:∀ q : Key,get a q=get b q) :
-    ∀ q : Key,get (M11StripEnum.cycle w ind a) q=get (M11StripEnum.cycle w ind b) q := by
-  unfold M11StripEnum.cycle
+    ∀ q : Key,get (PerforatedGridProofStripEnum.cycle w ind a) q=get (PerforatedGridProofStripEnum.cycle w ind b) q := by
+  unfold PerforatedGridProofStripEnum.cycle
   apply step_congr
   · exact step_distinct _ _ _ _ _ _
   · exact step_distinct _ _ _ _ _ _
@@ -159,7 +159,7 @@ theorem future (w : Nat) (ind : Bool) (b : Nat) (fix:equal (run w ind b) (run w 
     | succ j ih =>
       intro q
       rw [Nat.add_succ,run]
-      have z: get (M11StripEnum.cycle w ind (run w ind b)) q=get (run w ind b) q := (e q).symm
+      have z: get (PerforatedGridProofStripEnum.cycle w ind (run w ind b)) q=get (run w ind b) q := (e q).symm
       exact (cycle_congr w ind _ _ (run_distinct _ _ _) (run_distinct _ _ _) ih q).trans z
   intro n hn
   have eq: b+(n-b)=n := by omega
@@ -169,6 +169,6 @@ theorem future (w : Nat) (ind : Bool) (b : Nat) (fix:equal (run w ind b) (run w 
 
 #print axioms distinct_get_perm
 #print axioms future
-end M11StripPlain
+end PerforatedGridProofStripPlain
 
 end

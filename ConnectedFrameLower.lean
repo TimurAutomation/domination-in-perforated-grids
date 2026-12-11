@@ -6,8 +6,8 @@ public import FrameRelaxedFinal
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General M11DecisionElim M11ConnectedAssembly
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim PerforatedGridProofConnectedAssembly
 set_option maxHeartbeats 120000
 set_option linter.all false
 set_option maxRecDepth 2048
@@ -21,8 +21,8 @@ theorem selected_lower (n j : Nat) (hj:j<n) (D : Finset Cell)
     75≤(selected n D j).card := by
   let A:=selected n D j
   let E:=moved (-6) (-3*start j) A
-  have hH:M11FrameGap.H=M11FrameADD.H := M11FrameGap.hEq
-  have hsub:E⊆block M11FrameADD.H := by
+  have hH:PerforatedGridProofFrameGap.H=PerforatedGridProofFrameADD.H := PerforatedGridProofFrameGap.hEq
+  have hsub:E⊆block PerforatedGridProofFrameADD.H := by
     rintro ⟨x,y⟩ hp
     have h:=(moved_mem (-6) (-3*start j) A x y).mp hp
     have hb:=(Finset.mem_inter.mp h).2
@@ -33,7 +33,7 @@ theorem selected_lower (n j : Nat) (hj:j<n) (D : Finset Cell)
     have ey : y - (-3)*start j - 3*start j=y := by omega
     rw [ex,ey] at c
     exact c
-  have hdom:dominatesExcept M11FrameADD.H E M11FrameADDR.R := by
+  have hdom:dominatesExcept PerforatedGridProofFrameADD.H E PerforatedGridProofFrameADDR.R := by
     rintro ⟨x,y⟩ hp hr
     let p : Cell := move 6 (3*start j) (x,y)
     have hpm:p∈block (module j) := by
@@ -44,7 +44,7 @@ theorem selected_lower (n j : Nat) (hj:j<n) (D : Finset Cell)
       rcases fine_split n (u,v) (hs hq) with hrem|⟨k,hk,hkm⟩
       · have c:=crossing n j hj (x+6) (y+3*start j) u v hpm hrem hh
         have eq:x=0 ∧ (y=3 ∨ y=4 ∨ y=5) := by omega
-        exact False.elim (hr (by simp [M11FrameADDR.R,Prod.mk.injEq,eq.1,eq.2]))
+        exact False.elim (hr (by simp [PerforatedGridProofFrameADDR.R,Prod.mk.injEq,eq.1,eq.2]))
       · by_cases he:j=k
         · simpa [he] using hkm
         · exact False.elim (no_module_cross j k he p (u,v) hpm hkm hh)
@@ -68,7 +68,7 @@ theorem selected_lower (n j : Nat) (hj:j<n) (D : Finset Cell)
       simp only [move,adjacent] at hAdj ⊢
       omega
     exact hi _ (Finset.mem_inter.mp ha).1 _ (Finset.mem_inter.mp hb).1 he
-  have lo:=M11FrameADDR.lower E hsub hdom (fun _=>hind)
+  have lo:=PerforatedGridProofFrameADDR.lower E hsub hdom (fun _=>hind)
   rw [moved_card] at lo
   exact lo
 
@@ -91,6 +91,6 @@ theorem family_lower (n : Nat) (D : Finset Cell) (hs:D⊆block (family n))
     exact selected_lower n j hj D hs hd hi
 
 #print axioms family_lower
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

@@ -4,8 +4,8 @@ public import Frontier
 
 @[expose] public section
 
-namespace M11Counting
-open M11Geometry M11General M11Frontier
+namespace PerforatedGridProofCounting
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier
 
 /-- Independence bounds the two selection bits across a fine edge. -/
 theorem sel_adjacent_cap (D : Finset Cell) (hi : independent D)
@@ -248,6 +248,6 @@ theorem full_independent_routing_unique
 #print axioms east_last
 #print axioms full_independent_routing_unique
 
-end M11Counting
+end PerforatedGridProofCounting
 
 end

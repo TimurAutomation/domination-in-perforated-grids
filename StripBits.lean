@@ -5,8 +5,8 @@ public import Init.Data.Nat.Bitwise.Lemmas
 
 @[expose] public section
 
-namespace M11StripBits
-open M11StripRows M11StripTrace
+namespace PerforatedGridProofStripBits
+open PerforatedGridProofStripRows PerforatedGridProofStripTrace
 
 def bitAt (m : Nat) (x : Int) : Bool :=
   if x<0 then false else m.testBit x.toNat
@@ -190,6 +190,6 @@ theorem transition_bits (W row next prev need cur : Nat) (ind : Bool)
 #print axioms horizontal_bits
 #print axioms unmet_exact
 #print axioms transition_bits
-end M11StripBits
+end PerforatedGridProofStripBits
 
 end

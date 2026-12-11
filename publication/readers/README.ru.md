@@ -1,6 +1,6 @@
 # Доминирование и подсчёт в перфорированных блочных решётках
 
-**Тимур Баходирходжаев** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI](https://doi.org/10.5281/zenodo.24794960)
+**Тимур Баходирходжаев** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [Версия 4 · 12 декабря 2026 · DOI](https://doi.org/10.5281/zenodo.25085095)
 
 [English](README.en.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Español](README.es.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 
@@ -49,7 +49,7 @@ $$
 Для полной рамки $\gamma\ge2B+1$. Если каждая пара противоположных крайних углов содержит заблокированный угол (отсутствует внутренний диагональный блок), то $\gamma\ge2B+2$. При этом условии заблокированных углов, если $\min(s+t,s'+t')=2$, то $\gamma=i=2B+2$.
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66)
+Формальные цели: [Lean](../../SolutionGeneral.lean#L21-L34), [Lean](../../SolutionFrontier.lean#L17-L32), [Lean](../../SolutionResidual.lean#L48-L66)
 
 ### 3. Ступенчатый критерий при единственных диагональных экстремумах
 
@@ -59,7 +59,7 @@ $$
 Пусть полная рамка имеет ровно один исток и один сток в каждом диагональном направлении. Тогда $\gamma=i\in\{2B+1,2B+2\}$, причём $\gamma=i=2B+1$ тогда и только тогда, когда допустимо хотя бы одно из 4 нормализованных ступенчатых направлений.
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52)
+Формальные цели: [Lean](../../SolutionMask.lean#L37-L52)
 
 ### 4. Точные числа доминирования прямоугольников
 
@@ -74,7 +74,7 @@ $$
 $$
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Формальные цели: [Lean](../../SolutionRect.lean#L11-L19)
 
 ### 5. Точный перенос по строкам и подсчёт
 
@@ -84,7 +84,7 @@ $$
 Для каждой конечной укрупнённой маски в прямоугольнике $w$ на $h$ с неотрицательными координатами при $w\ge0$, $h>0$ исполнимый алгоритм переноса по строкам возвращает пару (k,c), где k — точный минимум, c — число минимизирующих подмножеств вершин исходного графа, в обычном или независимом режиме. Условия наличия рамки или связности не требуются. Возвращаемый минимум достигается, ни одно допустимое множество не меньше, а возвращаемое количество в точности равно числу наименьших множеств. Это точный алгоритм, а не универсальная формула в замкнутом виде и не утверждение о полиномиальном времени при переменной ширине.
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52)
+Формальные цели: [Lean](../../SolutionMaskTransfer.lean#L27-L52)
 
 ### 6. Неограниченный аддитивный разрыв при фиксированной ширине
 
@@ -103,7 +103,7 @@ $$
 Следовательно, $i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2$.
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16)
+Формальные цели: [Lean](../../SolutionConnectedFrame.lean#L9-L16)
 
 ### 7. Подсчёт наименьших независимых доминирующих множеств в почти квадратных прямоугольниках
 
@@ -113,7 +113,7 @@ $$
 Для полного прямоугольника $m$ на $m$, $m\ge3$, выполнено $c_i=8m-12$. Для $m$ на $(m+1)$, $m\ge3$, выполнено $c_i=4m-4$. Здесь $w,h$ — два укрупнённых размера, а оптимальная мощность равна $2wh+1$ по теореме 4.
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Формальные цели: [Lean](../../SolutionCount.lean#L14-L21), [Lean](../../SolutionRect.lean#L11-L19)
 
 ### 8. Стабилизация при ширине три
 
@@ -128,7 +128,7 @@ $$
 | Независимое | $h\geq6$ | $6h+2$ | 1152 |
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28)
+Формальные цели: [Lean](../../SolutionStripE.lean#L24-L28)
 
 ### 9. Точные стабилизированные количества в узких полосах
 
@@ -146,7 +146,7 @@ $$
 | 4 | Независимое | $h\geq7$ | $8h+2$ | 4608 |
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26)
+Формальные цели: [Lean](../../SolutionStripG.lean#L25-L48), [Lean](../../SolutionStripG4.lean#L23-L26)
 
 ### 10. Экспоненциальный рост при ширине четыре
 
@@ -156,7 +156,7 @@ $$
 Для полного укрупнённого прямоугольника ширины 4 и каждого $h\ge8$ число наименьших обычных доминирующих подмножеств не меньше $2^{\lfloor(h-8)/3\rfloor}$.
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Формальные цели: [Lean](../../SolutionStripG.lean#L25-L48), [Lean](../../SolutionRect.lean#L11-L19)
 
 ### 11. Точные минимумы и количества в периодической полосе графа ходов короля
 
@@ -174,5 +174,5 @@ $$
 и всякое наименьшее доминирующее множество независимо.
 
 
-Формальные цели: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29)
+Формальные цели: [Lean](../../SolutionKing.lean#L18-L29)
 

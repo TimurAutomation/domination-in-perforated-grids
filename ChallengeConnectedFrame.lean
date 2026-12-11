@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -36,10 +36,10 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11General
-open M11Geometry
+namespace PerforatedGridProofGeneral
+open PerforatedGridProofGeometry
 
 /-- Refine each coarse coordinate by the supplied set of offsets. -/
 def layer (H T : Finset Cell) : Finset Cell := (H ×ˢ T).image refineCell
@@ -59,15 +59,15 @@ structure Frame (H : Finset Cell) (w h : Nat) : Prop where
   border : ∀ x y : Int, 0≤x → x<(w:Int) → 0≤y → y<(h:Int) →
     (x=0 ∨ x=(w:Int)-1 ∨ y=0 ∨ y=(h:Int)-1) → (x,y)∈H
 
-end M11General
+end PerforatedGridProofGeneral
 
-namespace M11FrameGap
-open M11Geometry
+namespace PerforatedGridProofFrameGap
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(1,0),(1,2),(1,7),(2,0),(2,2),(2,4),(2,7),(3,0),(3,2),(3,3),(3,4),(3,5),(3,7),(4,0),(4,3),(4,4),(4,7),(5,0),(5,7),(6,0),(6,1),(6,2),(6,3),(6,4),(6,5),(6,6),(6,7)}
-end M11FrameGap
+end PerforatedGridProofFrameGap
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 def height (n : Nat) : Nat := 10*n+2
 def start (j : Nat) : Int := 2+10*(j:Int)
 def move (a b : Int) (p : Cell) : Cell := (p.1+a,p.2+b)
@@ -78,7 +78,7 @@ def perimeter (n : Nat) : Finset Cell :=
   (col n 0 ∪ col n 10) ∪ (row 0 ∪ row (height n-1 : Nat))
 def connectors (n : Nat) : Finset Cell :=
   (Finset.range n).image (fun j => (1,start j+1))
-def module (j : Nat) : Finset Cell := moved 2 (start j) M11FrameGap.H
+def module (j : Nat) : Finset Cell := moved 2 (start j) PerforatedGridProofFrameGap.H
 def modules (n : Nat) : Finset Cell := (Finset.range n).biUnion module
 def remainder (n : Nat) : Finset Cell := perimeter n ∪ connectors n
 def family (n : Nat) : Finset Cell := remainder n ∪ modules n
@@ -95,6 +95,6 @@ theorem main (n : Nat) (hn:1≤n) :
     (∀ D : Finset Cell, D⊆block (family n) → dominatesMask (family n) D →
       independent D → 117*n+44-n/2≤D.card) := by
   sorry -- statement-only challenge
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

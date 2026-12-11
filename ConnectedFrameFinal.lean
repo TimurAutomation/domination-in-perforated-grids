@@ -6,8 +6,8 @@ public import ConnectedFramePaths
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 
 theorem module_card (j : Nat) : (module j).card=35 := by
   rw [module,moved_card]
@@ -57,6 +57,6 @@ theorem connected_family (n : Nat) (hn:1≤n) :
   ⟨family_frame n hn,family_connected n,family_card n,family_upper n,family_lower n⟩
 
 #print axioms connected_family
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

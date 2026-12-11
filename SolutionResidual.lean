@@ -4,8 +4,8 @@ public import Residual
 
 @[expose] public section
 
-namespace M11ResidualSpec
-open M11Geometry
+namespace PerforatedGridProofResidualSpec
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -55,15 +55,15 @@ theorem main (H : Finset Cell) (w h : Nat)
     (∀ D : Finset Cell, D⊆graph H → dominates H D →
       ∀ x y : Int, 0<x → x+1<(w:Int) → 0<y → y+1<(h:Int) →
       (x,y)∈H → (x,y-1)∉H → (x-1,y)∉H → (x+1,y)∉H → 2*H.card+2≤D.card) := by
-  let F : M11General.Frame H w h := ⟨hw,hh,bounds,border⟩
+  let F : PerforatedGridProofGeneral.Frame H w h := ⟨hw,hh,bounds,border⟩
   refine ⟨?_,?_,?_⟩
   · intro good
-    exact M11Residual.good_threshold_exact H w h F good
+    exact PerforatedGridProofResidual.good_threshold_exact H w h F good
   · intro bad one
-    exact M11Residual.no_threshold_one_good_exact H w h F bad one
+    exact PerforatedGridProofResidual.no_threshold_one_good_exact H w h F bad one
   · intro D hs hd x y hx hx' hy hy' hp hn hl hr
-    exact M11Residual.leaf_north_excludes H D w h F hs hd x y hx hx' hy hy' hp hn hl hr
+    exact PerforatedGridProofResidual.leaf_north_excludes H D w h F hs hd x y hx hx' hy hy' hp hn hl hr
 #print axioms main
-end M11ResidualSpec
+end PerforatedGridProofResidualSpec
 
 end

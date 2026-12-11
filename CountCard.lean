@@ -5,8 +5,8 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11CountExact
-open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
+namespace PerforatedGridProofCountExact
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear PerforatedGridProofCountRigidity PerforatedGridProofMaskClassifier
 
 noncomputable def optimumSets (H : Finset Cell) : Finset (Finset Cell) := by
   classical
@@ -111,6 +111,6 @@ theorem normalized_count (H : Finset Cell) (w h : Nat) (F : Frame H w h)
     _ = w+h-3 := Finset.card_range _
 
 #print axioms normalized_count
-end M11CountExact
+end PerforatedGridProofCountExact
 
 end

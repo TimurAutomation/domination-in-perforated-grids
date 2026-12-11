@@ -4,8 +4,8 @@ public import StripCert3IData
 
 @[expose] public section
 
-namespace M11StripCert3I
-open M11StripBuckets M11StripPrecompute M11StripEnum M11StripResults M11Geometry
+namespace PerforatedGridProofStripCert3I
+open PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripEnum PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 12000000
 
@@ -53,6 +53,6 @@ theorem step8 : groupedStep 9 511 511 true 6 s8 = s9 := by
   simp only [List.flatMap_append, part8_0, part8_1, part8_2, part8_3, part8_4, part8_5, part8_6, part8_7, part8_8, part8_9, part8_10, part8_11]
   exact out_eq8
 #print axioms step8
-end M11StripCert3I
+end PerforatedGridProofStripCert3I
 
 end

@@ -6,8 +6,8 @@ public import FrameRelIFinal
 
 @[expose] public section
 
-namespace M11FrameGap
-open M11Geometry M11General
+namespace PerforatedGridProofFrameGap
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 set_option maxHeartbeats 18000000
 set_option maxRecDepth 32768
 
@@ -19,12 +19,12 @@ theorem exact_minima :
   refine ⟨⟨ordinary,ordinary_witness⟩,?_,⟨indep,independent_witness⟩,?_⟩
   · intro D hs hd
     rw [hEq] at hs hd
-    exact M11FrameADDO.lower D hs hd (by intro h; cases h)
+    exact PerforatedGridProofFrameADDO.lower D hs hd (by intro h; cases h)
   · intro D hs hd hi
     rw [hEq] at hs hd
-    exact M11FrameADDI.lower D hs hd (fun _ => hi)
+    exact PerforatedGridProofFrameADDI.lower D hs hd (fun _ => hi)
 
 #print axioms exact_minima
-end M11FrameGap
+end PerforatedGridProofFrameGap
 
 end

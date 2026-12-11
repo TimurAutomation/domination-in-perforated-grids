@@ -4,8 +4,8 @@ public import CountCard
 
 @[expose] public section
 
-namespace M11CountExact
-open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
+namespace PerforatedGridProofCountExact
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear PerforatedGridProofCountRigidity PerforatedGridProofMaskClassifier
 
 def marker (w h : Nat) (fx sw : Bool) : Cell :=
   denorm (3*(w:Int)) (3*(h:Int)) fx false sw (0,1)
@@ -184,6 +184,6 @@ theorem full_count (H : Finset Cell) (w h : Nat) (F : Frame H w h) (full : Full 
       · simp [eq,le,ge,show ¬ h=w by omega]
 
 #print axioms full_count
-end M11CountExact
+end PerforatedGridProofCountExact
 
 end

@@ -4,8 +4,8 @@ public import ConnectedFrameGeometry
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
 
@@ -96,45 +96,45 @@ theorem perimeter_walk (n : Nat) (x y : Int) (hp:(x,y)∈perimeter n) :
     apply (perimeter_mem n _ _).mpr
     omega
 
-theorem walk0_1 : Walk M11FrameGap.H (0,1) (0,1) := .nil (by decide)
-theorem walk0_2 : Walk M11FrameGap.H (0,1) (0,2) := .step walk0_1 (by decide) (by simp [adjacent])
-theorem walk0_0 : Walk M11FrameGap.H (0,1) (0,0) := .step walk0_1 (by decide) (by simp [adjacent])
-theorem walk1_2 : Walk M11FrameGap.H (0,1) (1,2) := .step walk0_2 (by decide) (by simp [adjacent])
-theorem walk0_3 : Walk M11FrameGap.H (0,1) (0,3) := .step walk0_2 (by decide) (by simp [adjacent])
-theorem walk1_0 : Walk M11FrameGap.H (0,1) (1,0) := .step walk0_0 (by decide) (by simp [adjacent])
-theorem walk2_2 : Walk M11FrameGap.H (0,1) (2,2) := .step walk1_2 (by decide) (by simp [adjacent])
-theorem walk0_4 : Walk M11FrameGap.H (0,1) (0,4) := .step walk0_3 (by decide) (by simp [adjacent])
-theorem walk2_0 : Walk M11FrameGap.H (0,1) (2,0) := .step walk1_0 (by decide) (by simp [adjacent])
-theorem walk3_2 : Walk M11FrameGap.H (0,1) (3,2) := .step walk2_2 (by decide) (by simp [adjacent])
-theorem walk0_5 : Walk M11FrameGap.H (0,1) (0,5) := .step walk0_4 (by decide) (by simp [adjacent])
-theorem walk3_0 : Walk M11FrameGap.H (0,1) (3,0) := .step walk2_0 (by decide) (by simp [adjacent])
-theorem walk3_3 : Walk M11FrameGap.H (0,1) (3,3) := .step walk3_2 (by decide) (by simp [adjacent])
-theorem walk0_6 : Walk M11FrameGap.H (0,1) (0,6) := .step walk0_5 (by decide) (by simp [adjacent])
-theorem walk4_0 : Walk M11FrameGap.H (0,1) (4,0) := .step walk3_0 (by decide) (by simp [adjacent])
-theorem walk4_3 : Walk M11FrameGap.H (0,1) (4,3) := .step walk3_3 (by decide) (by simp [adjacent])
-theorem walk3_4 : Walk M11FrameGap.H (0,1) (3,4) := .step walk3_3 (by decide) (by simp [adjacent])
-theorem walk0_7 : Walk M11FrameGap.H (0,1) (0,7) := .step walk0_6 (by decide) (by simp [adjacent])
-theorem walk5_0 : Walk M11FrameGap.H (0,1) (5,0) := .step walk4_0 (by decide) (by simp [adjacent])
-theorem walk4_4 : Walk M11FrameGap.H (0,1) (4,4) := .step walk4_3 (by decide) (by simp [adjacent])
-theorem walk2_4 : Walk M11FrameGap.H (0,1) (2,4) := .step walk3_4 (by decide) (by simp [adjacent])
-theorem walk3_5 : Walk M11FrameGap.H (0,1) (3,5) := .step walk3_4 (by decide) (by simp [adjacent])
-theorem walk1_7 : Walk M11FrameGap.H (0,1) (1,7) := .step walk0_7 (by decide) (by simp [adjacent])
-theorem walk6_0 : Walk M11FrameGap.H (0,1) (6,0) := .step walk5_0 (by decide) (by simp [adjacent])
-theorem walk2_7 : Walk M11FrameGap.H (0,1) (2,7) := .step walk1_7 (by decide) (by simp [adjacent])
-theorem walk6_1 : Walk M11FrameGap.H (0,1) (6,1) := .step walk6_0 (by decide) (by simp [adjacent])
-theorem walk3_7 : Walk M11FrameGap.H (0,1) (3,7) := .step walk2_7 (by decide) (by simp [adjacent])
-theorem walk6_2 : Walk M11FrameGap.H (0,1) (6,2) := .step walk6_1 (by decide) (by simp [adjacent])
-theorem walk4_7 : Walk M11FrameGap.H (0,1) (4,7) := .step walk3_7 (by decide) (by simp [adjacent])
-theorem walk6_3 : Walk M11FrameGap.H (0,1) (6,3) := .step walk6_2 (by decide) (by simp [adjacent])
-theorem walk5_7 : Walk M11FrameGap.H (0,1) (5,7) := .step walk4_7 (by decide) (by simp [adjacent])
-theorem walk6_4 : Walk M11FrameGap.H (0,1) (6,4) := .step walk6_3 (by decide) (by simp [adjacent])
-theorem walk6_7 : Walk M11FrameGap.H (0,1) (6,7) := .step walk5_7 (by decide) (by simp [adjacent])
-theorem walk6_5 : Walk M11FrameGap.H (0,1) (6,5) := .step walk6_4 (by decide) (by simp [adjacent])
-theorem walk6_6 : Walk M11FrameGap.H (0,1) (6,6) := .step walk6_7 (by decide) (by simp [adjacent])
+theorem walk0_1 : Walk PerforatedGridProofFrameGap.H (0,1) (0,1) := .nil (by decide)
+theorem walk0_2 : Walk PerforatedGridProofFrameGap.H (0,1) (0,2) := .step walk0_1 (by decide) (by simp [adjacent])
+theorem walk0_0 : Walk PerforatedGridProofFrameGap.H (0,1) (0,0) := .step walk0_1 (by decide) (by simp [adjacent])
+theorem walk1_2 : Walk PerforatedGridProofFrameGap.H (0,1) (1,2) := .step walk0_2 (by decide) (by simp [adjacent])
+theorem walk0_3 : Walk PerforatedGridProofFrameGap.H (0,1) (0,3) := .step walk0_2 (by decide) (by simp [adjacent])
+theorem walk1_0 : Walk PerforatedGridProofFrameGap.H (0,1) (1,0) := .step walk0_0 (by decide) (by simp [adjacent])
+theorem walk2_2 : Walk PerforatedGridProofFrameGap.H (0,1) (2,2) := .step walk1_2 (by decide) (by simp [adjacent])
+theorem walk0_4 : Walk PerforatedGridProofFrameGap.H (0,1) (0,4) := .step walk0_3 (by decide) (by simp [adjacent])
+theorem walk2_0 : Walk PerforatedGridProofFrameGap.H (0,1) (2,0) := .step walk1_0 (by decide) (by simp [adjacent])
+theorem walk3_2 : Walk PerforatedGridProofFrameGap.H (0,1) (3,2) := .step walk2_2 (by decide) (by simp [adjacent])
+theorem walk0_5 : Walk PerforatedGridProofFrameGap.H (0,1) (0,5) := .step walk0_4 (by decide) (by simp [adjacent])
+theorem walk3_0 : Walk PerforatedGridProofFrameGap.H (0,1) (3,0) := .step walk2_0 (by decide) (by simp [adjacent])
+theorem walk3_3 : Walk PerforatedGridProofFrameGap.H (0,1) (3,3) := .step walk3_2 (by decide) (by simp [adjacent])
+theorem walk0_6 : Walk PerforatedGridProofFrameGap.H (0,1) (0,6) := .step walk0_5 (by decide) (by simp [adjacent])
+theorem walk4_0 : Walk PerforatedGridProofFrameGap.H (0,1) (4,0) := .step walk3_0 (by decide) (by simp [adjacent])
+theorem walk4_3 : Walk PerforatedGridProofFrameGap.H (0,1) (4,3) := .step walk3_3 (by decide) (by simp [adjacent])
+theorem walk3_4 : Walk PerforatedGridProofFrameGap.H (0,1) (3,4) := .step walk3_3 (by decide) (by simp [adjacent])
+theorem walk0_7 : Walk PerforatedGridProofFrameGap.H (0,1) (0,7) := .step walk0_6 (by decide) (by simp [adjacent])
+theorem walk5_0 : Walk PerforatedGridProofFrameGap.H (0,1) (5,0) := .step walk4_0 (by decide) (by simp [adjacent])
+theorem walk4_4 : Walk PerforatedGridProofFrameGap.H (0,1) (4,4) := .step walk4_3 (by decide) (by simp [adjacent])
+theorem walk2_4 : Walk PerforatedGridProofFrameGap.H (0,1) (2,4) := .step walk3_4 (by decide) (by simp [adjacent])
+theorem walk3_5 : Walk PerforatedGridProofFrameGap.H (0,1) (3,5) := .step walk3_4 (by decide) (by simp [adjacent])
+theorem walk1_7 : Walk PerforatedGridProofFrameGap.H (0,1) (1,7) := .step walk0_7 (by decide) (by simp [adjacent])
+theorem walk6_0 : Walk PerforatedGridProofFrameGap.H (0,1) (6,0) := .step walk5_0 (by decide) (by simp [adjacent])
+theorem walk2_7 : Walk PerforatedGridProofFrameGap.H (0,1) (2,7) := .step walk1_7 (by decide) (by simp [adjacent])
+theorem walk6_1 : Walk PerforatedGridProofFrameGap.H (0,1) (6,1) := .step walk6_0 (by decide) (by simp [adjacent])
+theorem walk3_7 : Walk PerforatedGridProofFrameGap.H (0,1) (3,7) := .step walk2_7 (by decide) (by simp [adjacent])
+theorem walk6_2 : Walk PerforatedGridProofFrameGap.H (0,1) (6,2) := .step walk6_1 (by decide) (by simp [adjacent])
+theorem walk4_7 : Walk PerforatedGridProofFrameGap.H (0,1) (4,7) := .step walk3_7 (by decide) (by simp [adjacent])
+theorem walk6_3 : Walk PerforatedGridProofFrameGap.H (0,1) (6,3) := .step walk6_2 (by decide) (by simp [adjacent])
+theorem walk5_7 : Walk PerforatedGridProofFrameGap.H (0,1) (5,7) := .step walk4_7 (by decide) (by simp [adjacent])
+theorem walk6_4 : Walk PerforatedGridProofFrameGap.H (0,1) (6,4) := .step walk6_3 (by decide) (by simp [adjacent])
+theorem walk6_7 : Walk PerforatedGridProofFrameGap.H (0,1) (6,7) := .step walk5_7 (by decide) (by simp [adjacent])
+theorem walk6_5 : Walk PerforatedGridProofFrameGap.H (0,1) (6,5) := .step walk6_4 (by decide) (by simp [adjacent])
+theorem walk6_6 : Walk PerforatedGridProofFrameGap.H (0,1) (6,6) := .step walk6_7 (by decide) (by simp [adjacent])
 
-theorem local_walk (p : Cell) (hp:p∈M11FrameGap.H) : Walk M11FrameGap.H (0,1) p := by
+theorem local_walk (p : Cell) (hp:p∈PerforatedGridProofFrameGap.H) : Walk PerforatedGridProofFrameGap.H (0,1) p := by
   rcases p with ⟨x,y⟩
-  simp only [M11FrameGap.H,Finset.mem_insert,Finset.mem_singleton] at hp
+  simp only [PerforatedGridProofFrameGap.H,Finset.mem_insert,Finset.mem_singleton] at hp
   rcases hp with h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h <;> rw [h] <;> first | exact walk0_1 | exact walk0_2 | exact walk0_0 | exact walk1_2 | exact walk0_3 | exact walk1_0 | exact walk2_2 | exact walk0_4 | exact walk2_0 | exact walk3_2 | exact walk0_5 | exact walk3_0 | exact walk3_3 | exact walk0_6 | exact walk4_0 | exact walk4_3 | exact walk3_4 | exact walk0_7 | exact walk5_0 | exact walk4_4 | exact walk2_4 | exact walk3_5 | exact walk1_7 | exact walk6_0 | exact walk2_7 | exact walk6_1 | exact walk3_7 | exact walk6_2 | exact walk4_7 | exact walk6_3 | exact walk5_7 | exact walk6_4 | exact walk6_7 | exact walk6_5 | exact walk6_6
 
 theorem family_connected (n : Nat) (p : Cell) (hp:p∈family n) :
@@ -176,6 +176,6 @@ theorem family_connected (n : Nat) (p : Cell) (hp:p∈family n) :
     exact enter.trans rest
 
 #print axioms family_connected
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

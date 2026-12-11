@@ -4,8 +4,8 @@ public import KingStructure
 
 @[expose] public section
 
-namespace M11King
-open M11Geometry
+namespace PerforatedGridProofKing
+open PerforatedGridProofGeometry
 
 def pattern (h k : Nat) : Finset Cell :=
   ((Finset.range (k+1)).image early) ∪ (((Finset.range h) \ Finset.range k).image late)
@@ -231,6 +231,6 @@ theorem middle_pattern (h : Nat) (hh:0<h) (D : Finset Cell) (sub:D⊆V h)
 #print axioms pattern_dom
 #print axioms pattern_indep
 #print axioms middle_pattern
-end M11King
+end PerforatedGridProofKing
 
 end

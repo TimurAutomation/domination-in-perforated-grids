@@ -5,8 +5,8 @@ public import Mathlib.Data.List.Nodup
 
 @[expose] public section
 
-namespace M11StripHistory
-open M11Strip M11StripRows M11StripDP M11StripTable M11StripEnum M11StripAggregate M11StripEdgeProof
+namespace PerforatedGridProofStripHistory
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripDP PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripAggregate PerforatedGridProofStripEdgeProof
 
 structure Phase where
   width : Nat
@@ -219,6 +219,6 @@ theorem observe_histories (w : Nat) (ind : Bool) (h : Nat) :
 #print axioms walk_nodup
 #print axioms rawRun_histories
 #print axioms observe_histories
-end M11StripHistory
+end PerforatedGridProofStripHistory
 
 end

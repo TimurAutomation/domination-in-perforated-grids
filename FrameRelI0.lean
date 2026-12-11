@@ -5,12 +5,12 @@ public import DecisionElimRel
 
 @[expose] public section
 
-namespace M11FrameADDI
-open M11Geometry M11General M11DecisionElim
+namespace PerforatedGridProofFrameADDI
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 set_option linter.unusedSimpArgs false
-open M11FrameADD
+open PerforatedGridProofFrameADD
 def relZero : Cert (base vs cs) := Cert.zero _
 def tr0 : Tree := .leaf 0
 def tr2 : Tree := .leaf 1
@@ -322,6 +322,6 @@ theorem rrel150 : Rel true tr1825 tr2 tr2 := relLeftSame true 85 tr1 tr2 tr2 tr2
 theorem rrel151 : Rel true tr1828 tr1823 tr2 := relBothSame true 6 tr1825 tr2 tr2 tr1 tr2 rrel150 rrel96
 theorem rrel152 : Rel true tr1829 tr1832 tr1837 := relBoth true 5 tr1827 tr1828 tr1831 tr1823 tr1836 tr2 rrel149 rrel151
 def g4 : Cert (base vs cs) := Cert.minRel 4 relSum4_3 tr1829 tr1832 tr1837 (by rfl) rrel152
-end M11FrameADDI
+end PerforatedGridProofFrameADDI
 
 end

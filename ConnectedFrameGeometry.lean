@@ -5,8 +5,8 @@ public import FrameGapWitnessChunked
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 8192
 
@@ -53,7 +53,7 @@ def perimeter (n : Nat) : Finset Cell :=
   (col n 0 ∪ col n 10) ∪ (row 0 ∪ row (height n-1 : Nat))
 def connectors (n : Nat) : Finset Cell :=
   (Finset.range n).image (fun j => (1,start j+1))
-def module (j : Nat) : Finset Cell := moved 2 (start j) M11FrameGap.H
+def module (j : Nat) : Finset Cell := moved 2 (start j) PerforatedGridProofFrameGap.H
 def modules (n : Nat) : Finset Cell := (Finset.range n).biUnion module
 def remainder (n : Nat) : Finset Cell := perimeter n ∪ connectors n
 def family (n : Nat) : Finset Cell := remainder n ∪ modules n
@@ -92,7 +92,7 @@ theorem connectors_mem (n : Nat) (x y : Int) :
     exact ⟨j,hj,hx.symm,hy.symm⟩
 
 theorem module_mem (j : Nat) (x y : Int) :
-    (x,y)∈module j ↔ (x-2,y-start j)∈M11FrameGap.H := moved_mem _ _ _ _ _
+    (x,y)∈module j ↔ (x-2,y-start j)∈PerforatedGridProofFrameGap.H := moved_mem _ _ _ _ _
 
 theorem modules_mem (n : Nat) (p : Cell) :
     p∈modules n ↔ ∃ j<n,p∈module j := by
@@ -101,7 +101,7 @@ theorem modules_mem (n : Nat) (p : Cell) :
 
 theorem module_bounds (j : Nat) (x y : Int) (hm:(x,y)∈module j) :
     2≤x ∧ x≤8 ∧ start j≤y ∧ y≤start j+7 := by
-  have b:=M11FrameGap.frame.bounded _ _ ((module_mem j x y).mp hm)
+  have b:=PerforatedGridProofFrameGap.frame.bounded _ _ ((module_mem j x y).mp hm)
   omega
 
 theorem family_frame (n : Nat) (hn:1≤n) : Frame (family n) 11 (height n) := by
@@ -133,6 +133,6 @@ theorem family_frame (n : Nat) (hn:1≤n) : Frame (family n) 11 (height n) := by
     unfold height at *
     omega
 
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

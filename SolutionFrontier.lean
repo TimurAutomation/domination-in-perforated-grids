@@ -4,8 +4,8 @@ public import Frontier
 
 @[expose] public section
 
-namespace M11FSpec
-open M11Geometry
+namespace PerforatedGridProofFSpec
+open PerforatedGridProofGeometry
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
 noncomputable def src (H : Finset Cell) : Finset Cell := by
@@ -25,11 +25,11 @@ theorem main (H : Finset Cell) (w h : Nat)
       ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=2*H.card+2) := by
   constructor
   · intro D hs hd
-    exact M11Frontier.frame_elongated_lower H D w h ⟨hw,hh,bounds,border⟩ elongated hs hd
+    exact PerforatedGridProofFrontier.frame_elongated_lower H D w h ⟨hw,hh,bounds,border⟩ elongated hs hd
   · intro he
-    exact (M11Frontier.frame_elongated_exact H w h ⟨hw,hh,bounds,border⟩ elongated he).2
+    exact (PerforatedGridProofFrontier.frame_elongated_exact H w h ⟨hw,hh,bounds,border⟩ elongated he).2
 
 #print axioms main
-end M11FSpec
+end PerforatedGridProofFSpec
 
 end

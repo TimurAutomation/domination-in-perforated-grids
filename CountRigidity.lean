@@ -4,8 +4,8 @@ public import Near
 
 @[expose] public section
 
-namespace M11CountRigidity
-open M11Geometry M11General M11Frontier M11Counting M11Near
+namespace PerforatedGridProofCountRigidity
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear
 
 def cornersEq (D E : Finset Cell) (x y : Int) : Prop :=
   sel D (3*x) (3*y)=sel E (3*x) (3*y) ∧
@@ -407,6 +407,6 @@ theorem path_ports_threshold (H D : Finset Cell) (w h : Nat) (F : Frame H w h)
 
 #print axioms path_ports_threshold
 
-end M11CountRigidity
+end PerforatedGridProofCountRigidity
 
 end

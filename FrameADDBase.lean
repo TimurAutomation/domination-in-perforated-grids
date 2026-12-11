@@ -4,8 +4,8 @@ public import DecisionElimGraph
 
 @[expose] public section
 
-namespace M11FrameADD
-open M11Geometry M11General M11DecisionElim
+namespace PerforatedGridProofFrameADD
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 set_option linter.unusedSimpArgs false
@@ -30,6 +30,6 @@ theorem graphEq : vs.toFinset=block H := by
     obtain ⟨hb,ho⟩:=Finset.mem_product.mp h
     exact List.mem_flatMap.mpr ⟨b,List.mem_toFinset.mp hb,List.mem_map.mpr ⟨o,by rw [←offEq] at ho; exact List.mem_toFinset.mp ho,he⟩⟩
 #print axioms graphEq
-end M11FrameADD
+end PerforatedGridProofFrameADD
 
 end

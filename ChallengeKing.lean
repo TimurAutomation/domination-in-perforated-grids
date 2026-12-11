@@ -12,7 +12,7 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -37,10 +37,10 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11KingSpec
-open M11Geometry
+namespace PerforatedGridProofKingSpec
+open PerforatedGridProofGeometry
 
 def touches (p q : Cell) : Prop :=
   (p.1≤q.1+1 ∧ q.1≤p.1+1) ∧ (p.2≤q.2+1 ∧ q.2≤p.2+1)
@@ -56,6 +56,6 @@ theorem main (h : Nat) (hh:0<h) (G : Finset Cell)
     (∀ D : Finset Cell,D⊆G → dominates G D → h+1≤D.card) ∧
     (∀ D∈optima G h,separated D) ∧ (optima G h).card=max 2 h := by
   sorry -- independent challenge statement only
-end M11KingSpec
+end PerforatedGridProofKingSpec
 
 end

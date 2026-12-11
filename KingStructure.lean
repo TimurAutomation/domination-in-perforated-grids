@@ -4,8 +4,8 @@ public import KingLower
 
 @[expose] public section
 
-namespace M11King
-open M11Geometry
+namespace PerforatedGridProofKing
+open PerforatedGridProofGeometry
 
 def early (j : Nat) : Cell := (1,3*(j:Int))
 def late (j : Nat) : Cell := (1,3*(j:Int)+2)
@@ -172,6 +172,6 @@ theorem one_double (h : Nat) (D : Finset Cell) (sub:D⊆V h) (hd:dom h D)
 #print axioms minimum_middle
 #print axioms middle_split
 #print axioms one_double
-end M11King
+end PerforatedGridProofKing
 
 end

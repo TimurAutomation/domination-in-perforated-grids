@@ -4,8 +4,8 @@ public import Generalization
 
 @[expose] public section
 
-namespace M11Frontier
-open M11Geometry M11General
+namespace PerforatedGridProofFrontier
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 
 /-- Tight coverage at a coarse 2x2 intersection: each internal port pair
     has at most one selected endpoint. An active edge excludes its incident
@@ -732,6 +732,6 @@ theorem frame_elongated_odd_holes (H : Finset Cell) (w h : Nat) (F : Frame H w h
 #print axioms no_three_local
 #print axioms route_prefix
 #print axioms aspect
-end M11Frontier
+end PerforatedGridProofFrontier
 
 end

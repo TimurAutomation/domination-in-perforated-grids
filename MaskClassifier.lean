@@ -4,8 +4,8 @@ public import CountRigidity
 
 @[expose] public section
 
-namespace M11MaskClassifier
-open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity
+namespace PerforatedGridProofMaskClassifier
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear PerforatedGridProofCountRigidity
 
 theorem normalized_no_inner_defect (H D : Finset Cell) (w h : Nat) (F : Frame H w h)
     (hs : D⊆block H) (hd : dominatesMask H D)
@@ -516,6 +516,6 @@ theorem coverAt_independent (H : Finset Cell) (k : Nat) (path : pathCell k∈H) 
 #print axioms coverAt_card
 #print axioms coverAt_independent
 
-end M11MaskClassifier
+end PerforatedGridProofMaskClassifier
 
 end

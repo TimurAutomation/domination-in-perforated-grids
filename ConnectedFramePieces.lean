@@ -4,8 +4,8 @@ public import ConnectedFrameGeometry
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 set_option maxHeartbeats 60000
 set_option linter.all false
 set_option maxRecDepth 512
@@ -47,6 +47,6 @@ theorem fine_split (n : Nat) (p : Cell) (hp:p∈block (family n)) :
     exact ⟨hm,hp.2⟩
 
 
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

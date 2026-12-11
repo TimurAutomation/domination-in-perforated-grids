@@ -5,8 +5,8 @@ public import Init.Data.List.OfFn
 
 @[expose] public section
 
-namespace M11StripInverse
-open M11Geometry M11General M11Strip M11StripRows M11StripDP M11StripBridge M11StripTrace M11StripBits M11StripHistory M11StripIndex M11StripEdgeProof M11StripGraph M11StripTable
+namespace PerforatedGridProofStripInverse
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripDP PerforatedGridProofStripBridge PerforatedGridProofStripTrace PerforatedGridProofStripBits PerforatedGridProofStripHistory PerforatedGridProofStripIndex PerforatedGridProofStripEdgeProof PerforatedGridProofStripGraph PerforatedGridProofStripTable
 
 def isCover (w h : Nat) (ind : Bool) (D : Finset Cell) : Prop :=
   D⊆vertices w h ∧ (∀ p∈vertices w h,∃ q∈D,p=q ∨ adjacent p q) ∧
@@ -217,6 +217,6 @@ theorem pathCover_inj (w h : Nat) (ind : Bool) (a b : List Edge)
 #print axioms coverEdges_accepted
 #print axioms pathCover_coverEdges
 #print axioms pathCover_inj
-end M11StripInverse
+end PerforatedGridProofStripInverse
 
 end

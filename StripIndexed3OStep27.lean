@@ -5,8 +5,8 @@ public import StripIndexed3OData28
 
 @[expose] public section
 
-namespace M11StripIndexed3O
-open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
+namespace PerforatedGridProofStripIndexed3O
+open PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 
@@ -212,11 +212,11 @@ theorem local27 : compactStep 9 511 365 false 0 gs27=s28 := by
   rw [opt27]
   simp only [List.flatMap_append, part27_0, part27_1, part27_2, part27_3, part27_4, part27_5, part27_6, part27_7, part27_8, part27_9, part27_10, part27_11, part27_12, part27_13, part27_14, part27_15, part27_16, part27_17, part27_18, part27_19, part27_20, part27_21, part27_22, part27_23, part27_24, part27_25, part27_26, part27_27, part27_28, part27_29, part27_30, part27_31, part27_32, part27_33, part27_34, part27_35, part27_36, part27_37, part27_38, part27_39, part27_40, part27_41, part27_42, part27_43, part27_44, part27_45, part27_46, part27_47, part27_48, part27_49, part27_50, part27_51, part27_52, part27_53, part27_54, part27_55, part27_56, part27_57, part27_58, part27_59, part27_60, part27_61, part27_62, part27_63]
   exact out_eq27
-theorem step27 (q:M11StripRows.Key) : get (step 9 511 365 false 0 s27) q=get s28 q := by
+theorem step27 (q:PerforatedGridProofStripRows.Key) : get (step 9 511 365 false 0 s27) q=get s28 q := by
   have h:=compact_exact_pack 9 511 365 false 0 gs27 s27 groupsGood27 groupsPerm27 q
   rw [local27] at h
   exact h.symm
 #print axioms step27
-end M11StripIndexed3O
+end PerforatedGridProofStripIndexed3O
 
 end

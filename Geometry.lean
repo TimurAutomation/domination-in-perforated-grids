@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 abbrev Cell := Int × Int
 
@@ -1539,6 +1539,6 @@ theorem main : ∀ n : Nat, 2≤n → exactMinimum n (2^(3*n-2)+2) := by
 #print axioms valid_predecessor
 #print axioms valid_successor
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
 end

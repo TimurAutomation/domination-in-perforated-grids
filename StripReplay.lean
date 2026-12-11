@@ -4,8 +4,8 @@ public import StripTable
 
 @[expose] public section
 
-namespace M11StripReplay
-open M11Strip M11StripDP M11StripRows M11StripTable M11StripBits
+namespace PerforatedGridProofStripReplay
+open PerforatedGridProofStrip PerforatedGridProofStripDP PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripBits
 
 theorem lookup_perm (a b : Table) (h : ∀ q : Key,a[q]?=b[q]?) :
     a.toList.Perm b.toList :=
@@ -91,14 +91,14 @@ def replay (w : Nat) (ind : Bool) (b states count : Nat) : IO Unit := do
 #print axioms cycle_congr
 #print axioms future_lookup
 #print axioms future_terminal
-end M11StripReplay
+end PerforatedGridProofStripReplay
 
-def M11StripReplay.replayAll : IO Unit := do
-  M11StripReplay.replay 1 true 4 10 18
-  M11StripReplay.replay 1 false 4 13 98
-  M11StripReplay.replay 2 true 5 55 128
-  M11StripReplay.replay 2 false 7 139 992
-  M11StripReplay.replay 3 true 7 325 1152
-  M11StripReplay.replay 3 false 9 1490 7098
+def PerforatedGridProofStripReplay.replayAll : IO Unit := do
+  PerforatedGridProofStripReplay.replay 1 true 4 10 18
+  PerforatedGridProofStripReplay.replay 1 false 4 13 98
+  PerforatedGridProofStripReplay.replay 2 true 5 55 128
+  PerforatedGridProofStripReplay.replay 2 false 7 139 992
+  PerforatedGridProofStripReplay.replay 3 true 7 325 1152
+  PerforatedGridProofStripReplay.replay 3 false 9 1490 7098
 
 end

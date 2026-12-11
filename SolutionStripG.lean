@@ -6,8 +6,8 @@ public import StripPump
 
 @[expose] public section
 
-namespace M11StripSpecG
-open M11Geometry
+namespace PerforatedGridProofStripSpecG
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -29,23 +29,23 @@ theorem main :
     (∀ (H : Finset Cell) (h : Nat), full H 2 h → 5≤h → exactCount H true (4*h+2) 128) ∧
     (∀ (H : Finset Cell) (h : Nat), full H 4 h → 8≤h →
       2^((h-8)/3) ≤ (minima H false (8*h+2)).card) := by
-  refine ⟨fun H h s hh=>M11StripResults.width_one_ordinary H h hh s,
-    fun H h s hh=>M11StripResults.width_one_independent H h hh s,
-    fun H h s hh=>M11StripCert2O.original H h hh s,
-    fun H h s hh=>M11StripResults.width_two_independent H h hh s,?_⟩
+  refine ⟨fun H h s hh=>PerforatedGridProofStripResults.width_one_ordinary H h hh s,
+    fun H h s hh=>PerforatedGridProofStripResults.width_one_independent H h hh s,
+    fun H h s hh=>PerforatedGridProofStripCert2O.original H h hh s,
+    fun H h s hh=>PerforatedGridProofStripResults.width_two_independent H h hh s,?_⟩
   intro H h s hh
   classical
-  have v:=M11StripGraph.vertices_original H 4 h s
-  have eq : (M11StripFinal.coverSets 4 h false).filter (fun D=>D.card=8*h+2) =
+  have v:=PerforatedGridProofStripGraph.vertices_original H 4 h s
+  have eq : (PerforatedGridProofStripFinal.coverSets 4 h false).filter (fun D=>D.card=8*h+2) =
       minima H false (8*h+2) := by
     ext D
-    simp only [Finset.mem_filter,M11StripFinal.mem_coverSets,M11StripInverse.isCover,v,minima,Finset.mem_powerset]
+    simp only [Finset.mem_filter,PerforatedGridProofStripFinal.mem_coverSets,PerforatedGridProofStripInverse.isCover,v,minima,Finset.mem_powerset]
     change ((D ⊆ graph H ∧ dominates H D ∧ (false = true → independent D)) ∧ D.card=8*h+2) ↔
       (D ⊆ graph H ∧ dominates H D ∧ (false = true → independent D) ∧ D.card=8*h+2)
     tauto
   rw [←eq]
-  exact M11StripPump.growth h hh
+  exact PerforatedGridProofStripPump.growth h hh
 #print axioms main
-end M11StripSpecG
+end PerforatedGridProofStripSpecG
 
 end

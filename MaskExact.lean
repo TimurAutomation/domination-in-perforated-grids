@@ -4,8 +4,8 @@ public import MaskWitness
 
 @[expose] public section
 
-namespace M11MaskClassifier
-open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity
+namespace PerforatedGridProofMaskClassifier
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear PerforatedGridProofCountRigidity
 
 def Threshold (H : Finset Cell) (w h : Nat) : Prop :=
   (h=w ∨ h=w+1) ∧
@@ -168,6 +168,6 @@ theorem threshold_iff_normalized (H : Finset Cell) (w h : Nat) (F : Frame H w h)
     exact ⟨coverAt H k,hs,hd,by omega,west⟩
 
 #print axioms threshold_iff_normalized
-end M11MaskClassifier
+end PerforatedGridProofMaskClassifier
 
 end

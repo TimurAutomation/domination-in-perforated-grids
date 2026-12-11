@@ -4,8 +4,8 @@ public import StripGraph
 
 @[expose] public section
 
-namespace M11King
-open M11Geometry M11StripGraph
+namespace PerforatedGridProofKing
+open PerforatedGridProofGeometry PerforatedGridProofStripGraph
 
 def V (h : Nat) : Finset Cell := vertices 1 h
 
@@ -157,6 +157,6 @@ theorem king_lower (h : Nat) (hh:0<h) (D : Finset Cell) (sub:D⊆V h) (hd:dom h 
 #print axioms side_lower
 #print axioms side_tight_all
 #print axioms king_lower
-end M11King
+end PerforatedGridProofKing
 
 end

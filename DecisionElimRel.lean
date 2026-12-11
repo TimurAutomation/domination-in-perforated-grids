@@ -4,7 +4,7 @@ public import DecisionElim
 
 @[expose] public section
 
-namespace M11DecisionElim
+namespace PerforatedGridProofDecisionElim
 
 /-- A small local proof of a binary decision diagram operation.
 No structural tree equality or recursive recomputation is needed at a merge. -/
@@ -78,6 +78,6 @@ def Cert.minRel {base : Nat → Tree} (v : Nat) (s : Cert base) (l r u : Tree)
 
 #print axioms Cert.plusRel
 #print axioms Cert.minRel
-end M11DecisionElim
+end PerforatedGridProofDecisionElim
 
 end

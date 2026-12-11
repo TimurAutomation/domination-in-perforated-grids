@@ -4,8 +4,8 @@ public import FrameADDBase
 
 @[expose] public section
 
-namespace M11FrameGap
-open M11Geometry M11General
+namespace PerforatedGridProofFrameGap
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 set_option maxHeartbeats 18000000
 set_option maxRecDepth 32768
 def H : Finset Cell := {(0,0),(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(1,0),(1,2),(1,7),(2,0),(2,2),(2,4),(2,7),(3,0),(3,2),(3,3),(3,4),(3,5),(3,7),(4,0),(4,3),(4,4),(4,7),(5,0),(5,7),(6,0),(6,1),(6,2),(6,3),(6,4),(6,5),(6,6),(6,7)}
@@ -25,9 +25,9 @@ theorem vertices : (block H).card=280 := by
   rw [block_card]
   decide +kernel
 
-open M11DecisionElim
-theorem hEq : H=M11FrameADD.H := by decide +kernel
-theorem vEq : M11FrameADD.vs.toFinset=block H := by rw [hEq]; exact M11FrameADD.graphEq
+open PerforatedGridProofDecisionElim
+theorem hEq : H=PerforatedGridProofFrameADD.H := by decide +kernel
+theorem vEq : PerforatedGridProofFrameADD.vs.toFinset=block H := by rw [hEq]; exact PerforatedGridProofFrameADD.graphEq
 theorem joinAll {α : Type} (P : α→Prop) (xs ys : List α)
     (a : ∀ p∈xs,P p) (b : ∀ p∈ys,P p) :
     ∀ p∈xs++ys,P p := by
@@ -37,7 +37,7 @@ theorem joinAll {α : Type} (P : α→Prop) (xs ys : List α)
   · exact b p h
 def pairOK (D : Finset Cell) (p : Cell×Cell) : Prop := p.2∈D ∧ hit p.1 p.2
 theorem pairCover (D : Finset Cell) (ps : List (Cell×Cell))
-    (eq : ps.map Prod.fst=M11FrameADD.vs) (ok : ∀ p∈ps,pairOK D p) :
+    (eq : ps.map Prod.fst=PerforatedGridProofFrameADD.vs) (ok : ∀ p∈ps,pairOK D p) :
     dominatesMask H D := by
   intro p hp
   rw [←vEq,←eq,List.mem_toFinset] at hp
@@ -45,23 +45,23 @@ theorem pairCover (D : Finset Cell) (ps : List (Cell×Cell))
   obtain ⟨hq,hh⟩:=ok pq hpq
   exact ⟨pq.2,hq,by rw [←he]; exact hh⟩
 def ordinaryList0 : List Cell := [(0,2),(0,5),(0,8),(0,11),(0,14),(0,17),(0,20),(0,23),(1,0),(2,3)]
-theorem ordinaryList0OK : ∀ p∈ordinaryList0,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList0OK : ∀ p∈ordinaryList0,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList1 : List Cell := [(2,6),(2,9),(2,12),(2,15),(2,18),(2,21),(3,1),(3,8),(3,23),(4,2)]
-theorem ordinaryList1OK : ∀ p∈ordinaryList1,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList1OK : ∀ p∈ordinaryList1,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList2 : List Cell := [(5,0),(5,6),(5,21),(6,2),(6,8),(6,12),(6,13),(6,23),(8,0),(8,6)]
-theorem ordinaryList2OK : ∀ p∈ordinaryList2,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList2OK : ∀ p∈ordinaryList2,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList3 : List Cell := [(8,14),(8,21),(9,2),(9,8),(9,11),(9,12),(9,17),(9,23),(10,15),(11,0)]
-theorem ordinaryList3OK : ∀ p∈ordinaryList3,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList3OK : ∀ p∈ordinaryList3,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList4 : List Cell := [(11,6),(11,9),(11,13),(11,16),(11,21),(12,2),(12,11),(12,23),(13,14),(14,0)]
-theorem ordinaryList4OK : ∀ p∈ordinaryList4,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList4OK : ∀ p∈ordinaryList4,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList5 : List Cell := [(14,9),(14,12),(14,21),(15,2),(15,23),(17,0),(17,21),(18,2),(18,5),(18,8)]
-theorem ordinaryList5OK : ∀ p∈ordinaryList5,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList5OK : ∀ p∈ordinaryList5,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList6 : List Cell := [(18,11),(18,14),(18,17),(18,19),(18,23),(19,20),(20,0),(20,3),(20,6),(20,9)]
-theorem ordinaryList6OK : ∀ p∈ordinaryList6,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList6OK : ∀ p∈ordinaryList6,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList7 : List Cell := [(20,12),(20,15),(20,18),(20,22)]
-theorem ordinaryList7OK : ∀ p∈ordinaryList7,p∈M11FrameADD.vs := by decide +kernel
+theorem ordinaryList7OK : ∀ p∈ordinaryList7,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def ordinaryList : List Cell := ordinaryList0 ++ ordinaryList1 ++ ordinaryList2 ++ ordinaryList3 ++ ordinaryList4 ++ ordinaryList5 ++ ordinaryList6 ++ ordinaryList7
-theorem ordinaryListOK : ∀ p∈ordinaryList,p∈M11FrameADD.vs := by unfold ordinaryList; exact (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ ordinaryList0OK ordinaryList1OK) ordinaryList2OK) ordinaryList3OK) ordinaryList4OK) ordinaryList5OK) ordinaryList6OK) ordinaryList7OK)
+theorem ordinaryListOK : ∀ p∈ordinaryList,p∈PerforatedGridProofFrameADD.vs := by unfold ordinaryList; exact (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ ordinaryList0OK ordinaryList1OK) ordinaryList2OK) ordinaryList3OK) ordinaryList4OK) ordinaryList5OK) ordinaryList6OK) ordinaryList7OK)
 theorem ordinaryEq : ordinaryList.toFinset=ordinary := by decide +kernel
 theorem ordinarySubset : ordinary⊆block H := by
   intro p hp
@@ -128,23 +128,23 @@ def ordinaryPairs : List (Cell × Cell) := ordinaryPairs0 ++ ordinaryPairs1 ++ o
 theorem ordinaryPairsOK : ∀ p∈ordinaryPairs,pairOK ordinary p := by unfold ordinaryPairs; exact (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ ordinaryPairs0OK ordinaryPairs1OK) ordinaryPairs2OK) ordinaryPairs3OK) ordinaryPairs4OK) ordinaryPairs5OK) ordinaryPairs6OK) ordinaryPairs7OK) ordinaryPairs8OK) ordinaryPairs9OK) ordinaryPairs10OK) ordinaryPairs11OK) ordinaryPairs12OK) ordinaryPairs13OK) ordinaryPairs14OK) ordinaryPairs15OK) ordinaryPairs16OK) ordinaryPairs17OK) ordinaryPairs18OK) ordinaryPairs19OK) ordinaryPairs20OK) ordinaryPairs21OK) ordinaryPairs22OK) ordinaryPairs23OK) ordinaryPairs24OK) ordinaryPairs25OK) ordinaryPairs26OK) ordinaryPairs27OK)
 theorem ordinaryDom : dominatesMask H ordinary := pairCover ordinary ordinaryPairs (by decide +kernel) ordinaryPairsOK
 def indepList0 : List Cell := [(0,0),(0,2),(0,5),(0,8),(0,11),(0,14),(0,17),(0,20),(0,23),(2,0)]
-theorem indepList0OK : ∀ p∈indepList0,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList0OK : ∀ p∈indepList0,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList1 : List Cell := [(2,3),(2,6),(2,9),(2,12),(2,15),(2,18),(2,21),(3,2),(3,8),(3,23)]
-theorem indepList1OK : ∀ p∈indepList1,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList1OK : ∀ p∈indepList1,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList2 : List Cell := [(5,0),(5,6),(5,21),(6,2),(6,8),(6,12),(6,14),(6,23),(8,0),(8,6)]
-theorem indepList2OK : ∀ p∈indepList2,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList2OK : ∀ p∈indepList2,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList3 : List Cell := [(8,12),(8,21),(9,2),(9,8),(9,11),(9,14),(9,17),(9,23),(11,0),(11,6)]
-theorem indepList3OK : ∀ p∈indepList3,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList3OK : ∀ p∈indepList3,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList4 : List Cell := [(11,9),(11,12),(11,15),(11,17),(11,21),(12,2),(12,10),(12,14),(12,23),(13,11)]
-theorem indepList4OK : ∀ p∈indepList4,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList4OK : ∀ p∈indepList4,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList5 : List Cell := [(14,0),(14,9),(14,13),(14,21),(15,2),(15,23),(17,0),(17,21),(18,2),(18,5)]
-theorem indepList5OK : ∀ p∈indepList5,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList5OK : ∀ p∈indepList5,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList6 : List Cell := [(18,8),(18,11),(18,14),(18,17),(18,20),(18,23),(20,0),(20,3),(20,6),(20,9)]
-theorem indepList6OK : ∀ p∈indepList6,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList6OK : ∀ p∈indepList6,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList7 : List Cell := [(20,12),(20,15),(20,18),(20,21),(20,23)]
-theorem indepList7OK : ∀ p∈indepList7,p∈M11FrameADD.vs := by decide +kernel
+theorem indepList7OK : ∀ p∈indepList7,p∈PerforatedGridProofFrameADD.vs := by decide +kernel
 def indepList : List Cell := indepList0 ++ indepList1 ++ indepList2 ++ indepList3 ++ indepList4 ++ indepList5 ++ indepList6 ++ indepList7
-theorem indepListOK : ∀ p∈indepList,p∈M11FrameADD.vs := by unfold indepList; exact (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ indepList0OK indepList1OK) indepList2OK) indepList3OK) indepList4OK) indepList5OK) indepList6OK) indepList7OK)
+theorem indepListOK : ∀ p∈indepList,p∈PerforatedGridProofFrameADD.vs := by unfold indepList; exact (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ (joinAll _ _ _ indepList0OK indepList1OK) indepList2OK) indepList3OK) indepList4OK) indepList5OK) indepList6OK) indepList7OK)
 theorem indepEq : indepList.toFinset=indep := by decide +kernel
 theorem indepSubset : indep⊆block H := by
   intro p hp
@@ -243,6 +243,6 @@ theorem independent_witness :
 #print axioms vertices
 #print axioms ordinary_witness
 #print axioms independent_witness
-end M11FrameGap
+end PerforatedGridProofFrameGap
 
 end

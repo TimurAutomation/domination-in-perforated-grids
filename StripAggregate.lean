@@ -4,8 +4,8 @@ public import StripEdgeProof
 
 @[expose] public section
 
-namespace M11StripAggregate
-open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum
+namespace PerforatedGridProofStripAggregate
+open PerforatedGridProofStrip PerforatedGridProofStripDP PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum
 
 theorem mergeAll_append (a b : List Score) :
     mergeAll (a++b)=merge (mergeAll a) (mergeAll b) := by
@@ -15,7 +15,7 @@ theorem mergeAll_append (a b : List Score) :
 
 theorem get_append (a b : Plain) (q : Key) :
     get (a++b) q=merge (get a q) (get b q) := by
-  simp only [M11StripEnum.get,scoresAt,List.filter_append,List.map_append,mergeAll_append]
+  simp only [PerforatedGridProofStripEnum.get,scoresAt,List.filter_append,List.map_append,mergeAll_append]
 
 def expand (W row next : Nat) (ind : Bool) (norm : Int) (t : Plain) : Plain :=
   t.flatMap (contributions W row next ind norm)
@@ -42,7 +42,7 @@ theorem edgeScores_merge (es : List (Key × Int)) (q : Key) (a b : Score) :
 theorem contribution_scores (W row next : Nat) (ind : Bool) (norm : Int) (a : Entry) (q : Key) :
     get (contributions W row next ind norm a) q =
       edgeScores (edges W row next ind norm a.1) q (some a.2) := by
-  unfold contributions M11StripEnum.get scoresAt edgeScores
+  unfold contributions PerforatedGridProofStripEnum.get scoresAt edgeScores
   induction edges W row next ind norm a.1 with
   | nil => rfl
   | cons e es ih =>
@@ -103,9 +103,9 @@ theorem expand_compress (W row next : Nat) (ind : Bool) (norm : Int) (t : Plain)
 
 theorem step_compress_perm (W row next : Nat) (ind : Bool) (norm : Int) (t : Plain) :
     (step W row next ind norm (compress t)).Perm (compress (expand W row next ind norm t)) := by
-  apply M11StripPlain.distinct_get_perm
-  · exact M11StripPlain.step_distinct _ _ _ _ _ _
-  · exact M11StripPlain.distinct_fold _ [] (by simp [M11StripPlain.distinct])
+  apply PerforatedGridProofStripPlain.distinct_get_perm
+  · exact PerforatedGridProofStripPlain.step_distinct _ _ _ _ _ _
+  · exact PerforatedGridProofStripPlain.distinct_fold _ [] (by simp [PerforatedGridProofStripPlain.distinct])
   · intro q
     change get (compress (expand W row next ind norm (compress t))) q =
       get (compress (expand W row next ind norm t)) q
@@ -152,8 +152,8 @@ def rawRun (w : Nat) (ind : Bool) : Nat→Plain
   | n+1 => rawCycle w ind (rawRun w ind n)
 
 theorem cycle_compress_perm (w : Nat) (ind : Bool) (t : Plain) :
-    (M11StripEnum.cycle w ind (compress t)).Perm (compress (rawCycle w ind t)) := by
-  unfold M11StripEnum.cycle rawCycle
+    (PerforatedGridProofStripEnum.cycle w ind (compress t)).Perm (compress (rawCycle w ind t)) := by
+  unfold PerforatedGridProofStripEnum.cycle rawCycle
   have p:=step_compress_perm (3*w) (fullMask w) (midMask w) ind 0 t
   have p2:=step_compress_perm (3*w) (midMask w) (fullMask w) ind 0
     (expand (3*w) (fullMask w) (midMask w) ind 0 t)
@@ -161,9 +161,9 @@ theorem cycle_compress_perm (w : Nat) (ind : Bool) (t : Plain) :
     (expand (3*w) (midMask w) (fullMask w) ind 0 (expand (3*w) (fullMask w) (midMask w) ind 0 t))
   have liftStep (W row next : Nat) (norm : Int) (a b : Plain) (p:a.Perm b) :
       (step W row next ind norm a).Perm (step W row next ind norm b) := by
-    apply M11StripPlain.distinct_get_perm
-    · exact M11StripPlain.step_distinct _ _ _ _ _ _
-    · exact M11StripPlain.step_distinct _ _ _ _ _ _
+    apply PerforatedGridProofStripPlain.distinct_get_perm
+    · exact PerforatedGridProofStripPlain.step_distinct _ _ _ _ _ _
+    · exact PerforatedGridProofStripPlain.step_distinct _ _ _ _ _ _
     · intro q
       change get (compress (expand W row next ind norm a)) q =
         get (compress (expand W row next ind norm b)) q
@@ -180,13 +180,13 @@ theorem run_compress_perm (w : Nat) (ind : Bool) (h : Nat) :
     have eq : ∀ q : Key,get (run w ind n) q=get (compress (rawRun w ind n)) q := by
       intro q
       exact scoresAt_perm _ _ ih q
-    have p : (M11StripEnum.cycle w ind (run w ind n)).Perm
-        (M11StripEnum.cycle w ind (compress (rawRun w ind n))) := by
-      apply M11StripPlain.distinct_get_perm
-      · exact M11StripPlain.cycle_distinct _ _ _
-      · exact M11StripPlain.cycle_distinct _ _ _
-      · exact M11StripPlain.cycle_congr _ _ _ _ (M11StripPlain.run_distinct _ _ _)
-          (M11StripPlain.distinct_fold _ [] (by simp [M11StripPlain.distinct])) eq
+    have p : (PerforatedGridProofStripEnum.cycle w ind (run w ind n)).Perm
+        (PerforatedGridProofStripEnum.cycle w ind (compress (rawRun w ind n))) := by
+      apply PerforatedGridProofStripPlain.distinct_get_perm
+      · exact PerforatedGridProofStripPlain.cycle_distinct _ _ _
+      · exact PerforatedGridProofStripPlain.cycle_distinct _ _ _
+      · exact PerforatedGridProofStripPlain.cycle_congr _ _ _ _ (PerforatedGridProofStripPlain.run_distinct _ _ _)
+          (PerforatedGridProofStripPlain.distinct_fold _ [] (by simp [PerforatedGridProofStripPlain.distinct])) eq
     exact p.trans (cycle_compress_perm _ _ _)
 
 /-- Compressed exact evaluator agrees with explicit enumeration of all paths,
@@ -201,6 +201,6 @@ theorem run_observe_exact (w : Nat) (ind : Bool) (h : Nat) :
 #print axioms expand_add
 #print axioms step_compress_perm
 #print axioms run_observe_exact
-end M11StripAggregate
+end PerforatedGridProofStripAggregate
 
 end

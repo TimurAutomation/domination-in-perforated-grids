@@ -5,8 +5,8 @@ public import MaskGapOrdinary
 
 @[expose] public section
 
-namespace M11MaskComponents
-open M11Geometry M11General M11MaskTransfer
+namespace PerforatedGridProofMaskComponents
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofMaskTransfer
 def shiftCell (d : Int) (p : Cell) : Cell := (p.1+d,p.2)
 def shiftSet (d : Int) (V : Finset Cell) : Finset Cell := V.image (shiftCell d)
 
@@ -101,7 +101,7 @@ theorem block_shift (d : Int) (H : Finset Cell) :
 
 def copies : Nat → Finset Cell
   | 0 => ∅
-  | n+1 => copies n ∪ shiftSet (5*(n:Int)) M11MaskGap.H
+  | n+1 => copies n ∪ shiftSet (5*(n:Int)) PerforatedGridProofMaskGap.H
 
 theorem copies_bounds (n : Nat) (p : Cell) (hp:p∈copies n) :
     0≤p.1 ∧ p.1+1<5*(n:Int) := by
@@ -113,7 +113,7 @@ theorem copies_bounds (n : Nat) (p : Cell) (hp:p∈copies n) :
     · have b:=ih h
       omega
     · obtain ⟨q,hq,rfl⟩:=Finset.mem_image.mp h
-      have b:=M11MaskGap.bounds q.1 q.2 hq
+      have b:=PerforatedGridProofMaskGap.bounds q.1 q.2 hq
       simp only [shiftCell]
       omega
 
@@ -121,25 +121,25 @@ theorem copies_bounds (n : Nat) (p : Cell) (hp:p∈copies n) :
 set_option linter.constructorNameAsVariable false in
 set_option maxHeartbeats 2000000 in
 theorem copies_separated (n : Nat) :
-    separated (block (copies n)) (block (shiftSet (5*(n:Int)) M11MaskGap.H)) := by
+    separated (block (copies n)) (block (shiftSet (5*(n:Int)) PerforatedGridProofMaskGap.H)) := by
   rintro ⟨x,y⟩ hx ⟨a,b⟩ ha hhit
   have cx: (x/3,y/3)∈copies n := ((block_mem (copies n) x y).mp hx).1
   have bx : x/3+1<5*(n:Int) := (copies_bounds n (x/3,y/3) cx).2
-  have ca: (a/3,b/3)∈shiftSet (5*(n:Int)) M11MaskGap.H :=
-    ((block_mem (shiftSet (5*(n:Int)) M11MaskGap.H) a b).mp ha).1
-  have hq: (a/3-5*(n:Int),b/3)∈M11MaskGap.H :=
-    (shift_mem (5*(n:Int)) M11MaskGap.H (a/3) (b/3)).mp ca
-  have ba : 0≤a/3-5*(n:Int) := (M11MaskGap.bounds _ _ hq).1
+  have ca: (a/3,b/3)∈shiftSet (5*(n:Int)) PerforatedGridProofMaskGap.H :=
+    ((block_mem (shiftSet (5*(n:Int)) PerforatedGridProofMaskGap.H) a b).mp ha).1
+  have hq: (a/3-5*(n:Int),b/3)∈PerforatedGridProofMaskGap.H :=
+    (shift_mem (5*(n:Int)) PerforatedGridProofMaskGap.H (a/3) (b/3)).mp ca
+  have ba : 0≤a/3-5*(n:Int) := (PerforatedGridProofMaskGap.bounds _ _ hq).1
   clear hx ha cx ca hq
   have sepX : x+1<a := by omega
-  simp only [M11Geometry.hit,adjacent,Prod.mk.injEq] at hhit
+  simp only [PerforatedGridProofGeometry.hit,adjacent,Prod.mk.injEq] at hhit
   omega
 
 theorem empty_minimum (ind : Bool) : minimum ∅ ind 0 := by
   refine ⟨⟨∅,?_,by simp⟩,fun D h=>Nat.zero_le _⟩
   simp [feasible,independent]
 
-theorem copies_minimum (ind : Bool) (k : Nat) (m:minimum (block M11MaskGap.H) ind k) (n : Nat) :
+theorem copies_minimum (ind : Bool) (k : Nat) (m:minimum (block PerforatedGridProofMaskGap.H) ind k) (n : Nat) :
     minimum (block (copies n)) ind (n*k) := by
   induction n with
   | zero =>
@@ -155,9 +155,9 @@ theorem copies_minimum (ind : Bool) (k : Nat) (m:minimum (block M11MaskGap.H) in
     rw [block_shift]
     exact shift_minimum _ _ _ _ m
 
-theorem base_minimum (ind : Bool) : ∃ k : Nat,minimum (block M11MaskGap.H) ind k := by
+theorem base_minimum (ind : Bool) : ∃ k : Nat,minimum (block PerforatedGridProofMaskGap.H) ind k := by
   obtain ⟨k,n,cert,⟨D,hs,hd,hi,hk⟩,lo,cnt⟩:=
-    maskExact M11MaskGap.H 3 4 (by decide) M11MaskGap.bounds ind
+    maskExact PerforatedGridProofMaskGap.H 3 4 (by decide) PerforatedGridProofMaskGap.bounds ind
   refine ⟨D.card,⟨⟨D,⟨hs,hd,hi⟩,rfl⟩,?_⟩⟩
   intro E he
   have z:=lo E he.1 he.2.1 he.2.2
@@ -170,7 +170,7 @@ theorem gap_unbounded (n : Nat) :
       minimum (block (copies n)) true i ∧ g+n≤i := by
   obtain ⟨g,mg⟩:=base_minimum false
   obtain ⟨i,mi⟩:=base_minimum true
-  obtain ⟨⟨D,hs,hd,hk⟩,low⟩:=M11MaskGap.strictGap
+  obtain ⟨⟨D,hs,hd,hk⟩,low⟩:=PerforatedGridProofMaskGap.strictGap
   have gle:=mg.2 D ⟨hs,hd,by intro h; cases h⟩
   obtain ⟨E,he,ec⟩:=mi.1
   have ile:=low E he.1 he.2.1 (he.2.2 rfl)
@@ -178,17 +178,17 @@ theorem gap_unbounded (n : Nat) :
   refine ⟨n*g,n*i,copies_minimum false g mg n,copies_minimum true i mi n,?_⟩
   simpa [Nat.mul_add] using Nat.mul_le_mul_left n gap
 
-theorem base_ordinary_exact : minimum (block M11MaskGap.H) false 19 := by
-  obtain ⟨⟨D,hs,hd,hk⟩,lo,_⟩:=M11MaskGapOrdinary.exactOrdinary
+theorem base_ordinary_exact : minimum (block PerforatedGridProofMaskGap.H) false 19 := by
+  obtain ⟨⟨D,hs,hd,hk⟩,lo,_⟩:=PerforatedGridProofMaskGapOrdinary.exactOrdinary
   refine ⟨⟨D,⟨hs,hd,by intro h; cases h⟩,hk⟩,?_⟩
   intro E he
   exact lo E he.1 he.2.1
 
-theorem base_independent_exact : minimum (block M11MaskGap.H) true 20 := by
+theorem base_independent_exact : minimum (block PerforatedGridProofMaskGap.H) true 20 := by
   obtain ⟨k,n,cert,⟨D,hs,hd,hi,hk⟩,lo,cnt⟩:=
-    maskExact M11MaskGap.H 3 4 (by decide) M11MaskGap.bounds true
-  change M11MaskGap.board.fastEval true=some (k,n) at cert
-  have eq:(k,n)=(20,3834) := Option.some.inj (cert.symm.trans M11MaskGap.indValue)
+    maskExact PerforatedGridProofMaskGap.H 3 4 (by decide) PerforatedGridProofMaskGap.bounds true
+  change PerforatedGridProofMaskGap.board.fastEval true=some (k,n) at cert
+  have eq:(k,n)=(20,3834) := Option.some.inj (cert.symm.trans PerforatedGridProofMaskGap.indValue)
   have hk':k=20 := congrArg Prod.fst eq
   refine ⟨⟨D,⟨hs,hd,hi⟩,by omega⟩,?_⟩
   intro E he
@@ -207,6 +207,6 @@ theorem exact_family (n : Nat) :
 #print axioms copies_minimum
 #print axioms gap_unbounded
 
-end M11MaskComponents
+end PerforatedGridProofMaskComponents
 
 end

@@ -12,7 +12,7 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -37,10 +37,10 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11StripSpec
-open M11Geometry
+namespace PerforatedGridProofStripSpec
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -63,6 +63,6 @@ theorem main :
     (∀ (H : Finset Cell) (h : Nat), full H 4 h → 8≤h →
       2^((h-8)/3) ≤ (minima H false (8*h+2)).card) := by
   sorry -- challenge statement only
-end M11StripSpec
+end PerforatedGridProofStripSpec
 
 end

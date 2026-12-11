@@ -33,54 +33,54 @@ public import StripIndexed3OStep29
 
 @[expose] public section
 
-namespace M11StripIndexed3O
-open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
+namespace PerforatedGridProofStripIndexed3O
+open PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 
-theorem run0 (q:M11StripRows.Key) : get (run 3 false 0) q=get s0 q := rfl
-theorem run1 : ∀ q:M11StripRows.Key,get (run 3 false 1) q=get s3 q := by
+theorem run0 (q:PerforatedGridProofStripRows.Key) : get (run 3 false 0) q=get s0 q := rfl
+theorem run1 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 1) q=get s3 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 0)))) q=get s3 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 0)))) q=get s3 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run0 step0) step1) step2
-theorem run2 : ∀ q:M11StripRows.Key,get (run 3 false 2) q=get s6 q := by
+theorem run2 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 2) q=get s6 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 1)))) q=get s6 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 1)))) q=get s6 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run1 step3) step4) step5
-theorem run3 : ∀ q:M11StripRows.Key,get (run 3 false 3) q=get s9 q := by
+theorem run3 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 3) q=get s9 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 2)))) q=get s9 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 2)))) q=get s9 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run2 step6) step7) step8
-theorem run4 : ∀ q:M11StripRows.Key,get (run 3 false 4) q=get s12 q := by
+theorem run4 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 4) q=get s12 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 3)))) q=get s12 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 3)))) q=get s12 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run3 step9) step10) step11
-theorem run5 : ∀ q:M11StripRows.Key,get (run 3 false 5) q=get s15 q := by
+theorem run5 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 5) q=get s15 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 4)))) q=get s15 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 4)))) q=get s15 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run4 step12) step13) step14
-theorem run6 : ∀ q:M11StripRows.Key,get (run 3 false 6) q=get s18 q := by
+theorem run6 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 6) q=get s18 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 5)))) q=get s18 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 5)))) q=get s18 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run5 step15) step16) step17
-theorem run7 : ∀ q:M11StripRows.Key,get (run 3 false 7) q=get s21 q := by
+theorem run7 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 7) q=get s21 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 6)))) q=get s21 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 6)))) q=get s21 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run6 step18) step19) step20
-theorem run8 : ∀ q:M11StripRows.Key,get (run 3 false 8) q=get s24 q := by
+theorem run8 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 8) q=get s24 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 7)))) q=get s24 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 7)))) q=get s24 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run7 step21) step22) step23
-theorem run9 : ∀ q:M11StripRows.Key,get (run 3 false 9) q=get s27 q := by
+theorem run9 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 9) q=get s27 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 8)))) q=get s27 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 8)))) q=get s27 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run8 step24) step25) step26
-theorem run10 : ∀ q:M11StripRows.Key,get (run 3 false 10) q=get s30 q := by
+theorem run10 : ∀ q:PerforatedGridProofStripRows.Key,get (run 3 false 10) q=get s30 q := by
   rw [run]
-  change ∀ q:M11StripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 9)))) q=get s30 q
+  change ∀ q:PerforatedGridProofStripRows.Key,get (step 9 511 511 false 6 (step 9 365 511 false 0 (step 9 511 365 false 0 (run 3 false 9)))) q=get s30 q
   exact step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ (step_chain _ _ _ _ _ _ _ _ run9 step27) step28) step29
 theorem same : pack 9 s27=pack 9 s30 := by decide +kernel
-theorem fixed (q:M11StripRows.Key) : get (run 3 false 9) q=get (run 3 false 10) q := by
+theorem fixed (q:PerforatedGridProofStripRows.Key) : get (run 3 false 9) q=get (run 3 false 10) q := by
   rw [run9 q,run10 q]
   exact pack_eq_get 9 _ _ same q
 theorem value : observe (run 3 false 9)=some (2,7098) := (observe_get_eq _ _ run9).trans (by decide +kernel)
@@ -90,6 +90,6 @@ theorem original (H : Finset Cell) (h : Nat) (hh : 9≤h) (full:∀ x y : Int,(x
 theorem wrong : observe (run 3 false 9) ≠ some (2,7099) := by rw [value]; decide
 #print axioms original
 #print axioms wrong
-end M11StripIndexed3O
+end PerforatedGridProofStripIndexed3O
 
 end

@@ -12,7 +12,7 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -37,10 +37,10 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11CountSpec
-open M11Geometry
+namespace PerforatedGridProofCountSpec
+open PerforatedGridProofGeometry
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
 noncomputable def minimaPlusOne (H : Finset Cell) : Finset (Finset Cell) := by
@@ -53,6 +53,6 @@ theorem main (H : Finset Cell) (w h : Nat)
     (minimaPlusOne H).card =
       if w=h then 4*(w+h-3) else if w=h+1 ∨ h=w+1 then 2*(w+h-3) else 0 := by
   sorry -- independent statement oracle only
-end M11CountSpec
+end PerforatedGridProofCountSpec
 
 end

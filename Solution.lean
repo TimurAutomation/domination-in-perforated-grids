@@ -31,28 +31,28 @@ def exactMinimum (n k : ℕ) : Prop :=
   (∀ D : Finset Cell, D ⊆ cells n → dominates n D → k ≤ D.card) ∧
     ∃ D : Finset Cell, D ⊆ cells n ∧ dominates n D ∧ independent D ∧ D.card=k
 
-theorem cells_eq (n : ℕ) : cells n = M11Geometry.cells n := by
+theorem cells_eq (n : ℕ) : cells n = PerforatedGridProofGeometry.cells n := by
   induction n with
   | zero => rfl
   | succ n ih =>
     change ((cells n) ×ˢ offsets).image refineCell =
-      ((M11Geometry.cells n) ×ˢ M11Geometry.offsets).image M11Geometry.refineCell
+      ((PerforatedGridProofGeometry.cells n) ×ˢ PerforatedGridProofGeometry.offsets).image PerforatedGridProofGeometry.refineCell
     rw [ih]
     rfl
 
 theorem dominates_eq (n : ℕ) (D : Finset Cell) :
-    dominates n D ↔ M11Geometry.dominates n D := by
-  unfold dominates M11Geometry.dominates
+    dominates n D ↔ PerforatedGridProofGeometry.dominates n D := by
+  unfold dominates PerforatedGridProofGeometry.dominates
   rw [cells_eq] <;> rfl
 
 theorem exactMinimum_eq (n k : ℕ) :
-    exactMinimum n k ↔ M11Geometry.exactMinimum n k := by
-  unfold exactMinimum M11Geometry.exactMinimum
+    exactMinimum n k ↔ PerforatedGridProofGeometry.exactMinimum n k := by
+  unfold exactMinimum PerforatedGridProofGeometry.exactMinimum
   simp only [cells_eq,dominates_eq] <;> rfl
 
 theorem main : ∀ n : ℕ, 2 ≤ n → exactMinimum n (2^(3*n-2)+2) := by
   intro n hn
-  exact (exactMinimum_eq _ _).mpr (M11Geometry.main n hn)
+  exact (exactMinimum_eq _ _).mpr (PerforatedGridProofGeometry.main n hn)
 
 end OMA.S_oeis_a291775
 

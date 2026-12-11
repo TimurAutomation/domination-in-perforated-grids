@@ -4,8 +4,8 @@ public import MaskTransfer
 
 @[expose] public section
 
-namespace M11TransferSpec
-open M11Geometry M11StripDP M11StripEnum M11StripHistory M11StripPrecompute M11StripTable M11StripRows M11Strip
+namespace PerforatedGridProofTransferSpec
+open PerforatedGridProofGeometry PerforatedGridProofStripDP PerforatedGridProofStripEnum PerforatedGridProofStripHistory PerforatedGridProofStripPrecompute PerforatedGridProofStripTable PerforatedGridProofStripRows PerforatedGridProofStrip
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop :=
   ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -30,26 +30,26 @@ theorem main (H : Finset Cell) (w h : Nat) (hh:0<h)
       (∃ D : Finset Cell,D⊆graph H ∧ dominates H D ∧ (ind=true → independent D) ∧ (D.card:Int)=k) ∧
       (∀ D : Finset Cell,D⊆graph H → dominates H D → (ind=true → independent D) → k≤(D.card:Int)) ∧
       (minima H ind k).card=n := by
-  have codeEq (W : Nat) (R : Finset Int) : code W R=M11MaskTransfer.encodeMask W R := by
+  have codeEq (W : Nat) (R : Finset Int) : code W R=PerforatedGridProofMaskTransfer.encodeMask W R := by
     induction W generalizing R with
     | zero => rfl
-    | succ W ih => simp only [code,M11MaskTransfer.encodeMask,ih]
-  have execEq (ps : List Phase) (t : Plain) : execute ps t=M11MaskTransfer.applyFastPhases ps t := by
+    | succ W ih => simp only [code,PerforatedGridProofMaskTransfer.encodeMask,ih]
+  have execEq (ps : List Phase) (t : Plain) : execute ps t=PerforatedGridProofMaskTransfer.applyFastPhases ps t := by
     induction ps generalizing t with
     | nil => rfl
-    | cons p ps ih => simp only [execute,M11MaskTransfer.applyFastPhases,ih]
-  have phEq : phases H w h ind=(M11MaskTransfer.fromMask H w h hh bounds).phases ind := by
-    unfold phases M11MaskTransfer.Board.phases
+    | cons p ps ih => simp only [execute,PerforatedGridProofMaskTransfer.applyFastPhases,ih]
+  have phEq : phases H w h ind=(PerforatedGridProofMaskTransfer.fromMask H w h hh bounds).phases ind := by
+    unfold phases PerforatedGridProofMaskTransfer.Board.phases
     congr 1
     funext i
-    simp only [M11MaskTransfer.Board.phase,M11MaskTransfer.Board.mask,M11MaskTransfer.fromMask,row,codeEq]
+    simp only [PerforatedGridProofMaskTransfer.Board.phase,PerforatedGridProofMaskTransfer.Board.mask,PerforatedGridProofMaskTransfer.fromMask,row,codeEq]
     rfl
-  have solveEq : solve H w h ind=(M11MaskTransfer.fromMask H w h hh bounds).fastEval ind := by
-    unfold solve M11MaskTransfer.Board.fastEval
+  have solveEq : solve H w h ind=(PerforatedGridProofMaskTransfer.fromMask H w h hh bounds).fastEval ind := by
+    unfold solve PerforatedGridProofMaskTransfer.Board.fastEval
     rw [execEq,phEq]
   rw [solveEq]
-  exact M11MaskTransfer.maskExact H w h hh bounds ind
+  exact PerforatedGridProofMaskTransfer.maskExact H w h hh bounds ind
 #print axioms main
-end M11TransferSpec
+end PerforatedGridProofTransferSpec
 
 end

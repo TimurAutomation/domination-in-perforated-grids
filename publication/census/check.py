@@ -1,4 +1,4 @@
-"""Finite geometry and local proof checks for M11; all-n proof is in README.md."""
+"""Finite geometry and local proof checks for perforated block grids; see the mathematical article for all-order proofs."""
 from itertools import product
 import argparse
 DIRS=((0,0),(1,0),(-1,0),(0,1),(0,-1))
@@ -954,8 +954,8 @@ def row_frontier_count(rows,independent=False):
     return best,sum(c for k,c in states.values() if k==best),transitions
 
 def exact_count_regression():
-    """Worker M07-style finite state + independent exhaustive oracle,
-    M10-style equal-key merging must preserve ALL multiplicities."""
+    """Finite state + independent exhaustive oracle;
+    equal-key merging must preserve ALL multiplicities."""
     import json
     from collections import Counter
     cnt=Counter()
@@ -1468,7 +1468,7 @@ def residual_witness_regression():
 def king_strip_regression():
     """H fixed scope: king adjacency on 3 by 3h with centers (1,3j+1) deleted.
     Direct original graph brute force plus exact independent row transfer.
-    Analytic all-height proof in publication/M11-H.md; not inferred from a prefix."""
+    Analytic all-height proof in the mathematical article; not inferred from a prefix."""
     from itertools import combinations
     def vertices(h):
         return {(x,y) for x in range(3) for y in range(3*h) if not (x==1 and y%3==1)}

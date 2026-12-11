@@ -5,8 +5,8 @@ public import StripIndexed3OData16
 
 @[expose] public section
 
-namespace M11StripIndexed3O
-open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
+namespace PerforatedGridProofStripIndexed3O
+open PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 
@@ -212,11 +212,11 @@ theorem local15 : compactStep 9 511 365 false 0 gs15=s16 := by
   rw [opt15]
   simp only [List.flatMap_append, part15_0, part15_1, part15_2, part15_3, part15_4, part15_5, part15_6, part15_7, part15_8, part15_9, part15_10, part15_11, part15_12, part15_13, part15_14, part15_15, part15_16, part15_17, part15_18, part15_19, part15_20, part15_21, part15_22, part15_23, part15_24, part15_25, part15_26, part15_27, part15_28, part15_29, part15_30, part15_31, part15_32, part15_33, part15_34, part15_35, part15_36, part15_37, part15_38, part15_39, part15_40, part15_41, part15_42, part15_43, part15_44, part15_45, part15_46, part15_47, part15_48, part15_49, part15_50, part15_51, part15_52, part15_53, part15_54, part15_55, part15_56, part15_57, part15_58, part15_59, part15_60, part15_61, part15_62, part15_63]
   exact out_eq15
-theorem step15 (q:M11StripRows.Key) : get (step 9 511 365 false 0 s15) q=get s16 q := by
+theorem step15 (q:PerforatedGridProofStripRows.Key) : get (step 9 511 365 false 0 s15) q=get s16 q := by
   have h:=compact_exact_pack 9 511 365 false 0 gs15 s15 groupsGood15 groupsPerm15 q
   rw [local15] at h
   exact h.symm
 #print axioms step15
-end M11StripIndexed3O
+end PerforatedGridProofStripIndexed3O
 
 end

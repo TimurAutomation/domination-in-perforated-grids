@@ -4,8 +4,8 @@ public import DecisionElim
 
 @[expose] public section
 
-namespace M11DecisionElim
-open M11Geometry M11General
+namespace PerforatedGridProofDecisionElim
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 
 /-- Vertex numbering is arbitrary. It is an explicit list of the original
     fine-grid vertices, not a surrogate graph. -/
@@ -177,6 +177,6 @@ theorem graph_lower (vs : List Cell) (H : Finset Cell) (ind : Bool)
   exact b
 
 #print axioms graph_lower
-end M11DecisionElim
+end PerforatedGridProofDecisionElim
 
 end

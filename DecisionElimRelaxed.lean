@@ -4,8 +4,8 @@ public import DecisionElimGraph
 
 @[expose] public section
 
-namespace M11DecisionElim
-open M11Geometry M11General
+namespace PerforatedGridProofDecisionElim
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 
 /-- A boundary interface may receive arbitrary domination from outside.
 The certificate only uses cover constraints away from that interface. -/
@@ -83,6 +83,6 @@ theorem relaxed_lower (vs : List Cell) (H R : Finset Cell) (ind : Bool)
   exact b
 
 #print axioms relaxed_lower
-end M11DecisionElim
+end PerforatedGridProofDecisionElim
 
 end

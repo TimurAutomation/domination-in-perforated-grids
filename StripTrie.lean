@@ -4,8 +4,8 @@ public import StripResults
 
 @[expose] public section
 
-namespace M11StripTrie
-open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripPlain
+namespace PerforatedGridProofStripTrie
+open PerforatedGridProofStrip PerforatedGridProofStripDP PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripAggregate PerforatedGridProofStripPlain
 
 /-- Sparse binary radix tree; leaves use the existing exact merge.
     Routing need not be injective for correctness. -/
@@ -112,7 +112,7 @@ theorem fastRun_get (w : Nat) (ind : Bool) (h : Nat) :
   | zero => intro q; rfl
   | succ h ih =>
     rw [fastRun,run]
-    unfold fastCycle M11StripEnum.cycle
+    unfold fastCycle PerforatedGridProofStripEnum.cycle
     apply fastStep_congr
     apply fastStep_congr
     exact fastStep_congr _ _ _ _ _ _ _ ih
@@ -139,6 +139,6 @@ theorem future (w : Nat) (ind : Bool) (b : Nat)
 #print axioms get_insert
 #print axioms fastRun_exact
 #print axioms future
-end M11StripTrie
+end PerforatedGridProofStripTrie
 
 end

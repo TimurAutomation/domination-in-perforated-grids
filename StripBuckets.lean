@@ -4,8 +4,8 @@ public import StripPrecompute
 
 @[expose] public section
 
-namespace M11StripBuckets
-open M11Strip M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripTrie M11StripPrecompute
+namespace PerforatedGridProofStripBuckets
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripAggregate PerforatedGridProofStripTrie PerforatedGridProofStripPrecompute
 
 def contribution (row next : Nat) (ind : Bool) (norm : Int) (o : Nat × Nat) (a : Entry) : Option Entry :=
   (edgeOpt row next ind norm a.1 o).map (fun e=>(e.1,(a.2.1+e.2,a.2.2)))
@@ -89,7 +89,7 @@ theorem groupedRun_get (w : Nat) (ind : Bool) (h : Nat) :
   | zero => intro q; rfl
   | succ h ih =>
     rw [groupedRun,run]
-    unfold groupedCycle M11StripEnum.cycle
+    unfold groupedCycle PerforatedGridProofStripEnum.cycle
     apply grouped_congr
     apply grouped_congr
     exact grouped_congr _ _ _ _ _ _ _ ih
@@ -110,6 +110,6 @@ theorem groupedFuture (w : Nat) (ind : Bool) (b : Nat)
 #print axioms grouped_get
 #print axioms groupedRun_exact
 #print axioms groupedFuture
-end M11StripBuckets
+end PerforatedGridProofStripBuckets
 
 end

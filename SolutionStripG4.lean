@@ -4,8 +4,8 @@ public import StripIndexed4I
 
 @[expose] public section
 
-namespace M11StripSpecG4
-open M11Geometry
+namespace PerforatedGridProofStripSpecG4
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -22,8 +22,8 @@ def exactCount (H : Finset Cell) (ind : Bool) (k n : Nat) : Prop :=
 
 theorem main (H : Finset Cell) (h : Nat) (shape : full H 4 h) (hh : 7≤h) :
     exactCount H true (8*h+2) 4608 := by
-  exact M11StripIndexed4I.original H h hh shape
+  exact PerforatedGridProofStripIndexed4I.original H h hh shape
 #print axioms main
-end M11StripSpecG4
+end PerforatedGridProofStripSpecG4
 
 end

@@ -5,8 +5,8 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11King
-open M11Geometry
+namespace PerforatedGridProofKing
+open PerforatedGridProofGeometry
 
 def outerPair : Finset Cell := {(0,1),(2,1)}
 
@@ -186,6 +186,6 @@ theorem exact_king (h : Nat) (hh:0<h) :
 #print axioms minima_one
 #print axioms minima_count
 #print axioms exact_king
-end M11King
+end PerforatedGridProofKing
 
 end

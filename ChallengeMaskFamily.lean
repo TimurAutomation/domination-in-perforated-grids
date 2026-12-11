@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -36,10 +36,10 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11FamilySpec
-open M11Geometry
+namespace PerforatedGridProofFamilySpec
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,2),(1,0),(1,1),(1,2),(1,3),(2,1),(2,2)}
 def shiftCell (d : Int) (p : Cell) : Cell := (p.1+d,p.2)
 def shiftSet (d : Int) (V : Finset Cell) : Finset Cell := V.image (shiftCell d)
@@ -56,6 +56,6 @@ theorem main (n : Nat) :
     minimum (graph (copies n)) false (19*n) ∧
     minimum (graph (copies n)) true (20*n) := by
   sorry -- statement-only challenge
-end M11FamilySpec
+end PerforatedGridProofFamilySpec
 
 end

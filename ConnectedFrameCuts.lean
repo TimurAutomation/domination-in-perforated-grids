@@ -4,8 +4,8 @@ public import ConnectedFramePieces
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 set_option maxHeartbeats 60000
 set_option maxRecDepth 512
 set_option linter.all false
@@ -108,6 +108,6 @@ theorem port_covered_inside (n : Nat) (D : Finset Cell)
     exact False.elim (hx (Finset.mem_image.mpr ⟨j,Finset.mem_range.mpr hj,eq.symm⟩))
 
 
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end

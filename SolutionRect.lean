@@ -4,8 +4,8 @@ public import Near
 
 @[expose] public section
 
-namespace M11RectSpec
-open M11Geometry
+namespace PerforatedGridProofRectSpec
+open PerforatedGridProofGeometry
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
 theorem main (H : Finset Cell) (w h : Nat)
@@ -15,8 +15,8 @@ theorem main (H : Finset Cell) (w h : Nat)
     let k := 2*H.card+(if w≤h+1 ∧ h≤w+1 then 1 else 2)
     (∀ D : Finset Cell, D⊆graph H → dominates H D → k≤D.card) ∧
     ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=k := by
-  exact M11Near.full_rectangle_exact H w h ⟨hw,hh,bounds,fun x y hx hx' hy hy' _=>full x y hx hx' hy hy'⟩ full
+  exact PerforatedGridProofNear.full_rectangle_exact H w h ⟨hw,hh,bounds,fun x y hx hx' hy hy' _=>full x y hx hx' hy hy'⟩ full
 #print axioms main
-end M11RectSpec
+end PerforatedGridProofRectSpec
 
 end

@@ -4,8 +4,8 @@ public import MaskGap
 
 @[expose] public section
 
-namespace M11MaskComponents
-open M11Geometry M11General M11MaskTransfer
+namespace PerforatedGridProofMaskComponents
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofMaskTransfer
 
 /-- Ordinary or independent domination, directly on finite original vertices. -/
 def feasible (V D : Finset Cell) (ind : Bool) : Prop :=
@@ -121,6 +121,6 @@ theorem strict_gap_union (V W : Finset Cell) (g i k l : Nat)
 #print axioms minimum_union
 #print axioms block_union
 #print axioms strict_gap_union
-end M11MaskComponents
+end PerforatedGridProofMaskComponents
 
 end

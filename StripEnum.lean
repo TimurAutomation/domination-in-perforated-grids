@@ -4,8 +4,8 @@ public import StripReplay
 
 @[expose] public section
 
-namespace M11StripEnum
-open M11Strip M11StripRows M11StripTable M11StripBits M11StripTrace M11StripDP
+namespace PerforatedGridProofStripEnum
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripBits PerforatedGridProofStripTrace PerforatedGridProofStripDP
 
 def edgeChoice (width row nextRow : Nat) (ind : Bool) (norm : Int) (p : Key) (cur : Nat) :
     Option (Key × Int) :=
@@ -121,6 +121,6 @@ def equal (a b : Plain) : Bool :=
 
 #print axioms edges_exact
 #print axioms fold_add_get
-end M11StripEnum
+end PerforatedGridProofStripEnum
 
 end

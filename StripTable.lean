@@ -5,8 +5,8 @@ public import Std.Data.HashMap.Lemmas
 
 @[expose] public section
 
-namespace M11StripTable
-open M11Strip M11StripDP M11StripRows M11StripBits
+namespace PerforatedGridProofStripTable
+open PerforatedGridProofStrip PerforatedGridProofStripDP PerforatedGridProofStripRows PerforatedGridProofStripBits
 
 theorem merge_comm (a b : Score) : merge a b=merge b a := by
   cases a with
@@ -155,6 +155,6 @@ theorem same_lookup (a b : Table) (h:same a b=true) : ∀ q : Key,a[q]?=b[q]? :=
 #print axioms transfer_lookup
 #print axioms transfer_perm
 #print axioms same_lookup
-end M11StripTable
+end PerforatedGridProofStripTable
 
 end

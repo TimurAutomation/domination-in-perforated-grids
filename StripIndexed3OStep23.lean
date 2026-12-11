@@ -5,8 +5,8 @@ public import StripIndexed3OData24
 
 @[expose] public section
 
-namespace M11StripIndexed3O
-open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
+namespace PerforatedGridProofStripIndexed3O
+open PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 
@@ -212,11 +212,11 @@ theorem local23 : compactStep 9 511 511 false 6 gs23=s24 := by
   rw [opt23]
   simp only [List.flatMap_append, part23_0, part23_1, part23_2, part23_3, part23_4, part23_5, part23_6, part23_7, part23_8, part23_9, part23_10, part23_11, part23_12, part23_13, part23_14, part23_15, part23_16, part23_17, part23_18, part23_19, part23_20, part23_21, part23_22, part23_23, part23_24, part23_25, part23_26, part23_27, part23_28, part23_29, part23_30, part23_31, part23_32, part23_33, part23_34, part23_35, part23_36, part23_37, part23_38, part23_39, part23_40, part23_41, part23_42, part23_43, part23_44, part23_45, part23_46, part23_47, part23_48, part23_49, part23_50, part23_51, part23_52, part23_53, part23_54, part23_55, part23_56, part23_57, part23_58, part23_59, part23_60, part23_61, part23_62, part23_63]
   exact out_eq23
-theorem step23 (q:M11StripRows.Key) : get (step 9 511 511 false 6 s23) q=get s24 q := by
+theorem step23 (q:PerforatedGridProofStripRows.Key) : get (step 9 511 511 false 6 s23) q=get s24 q := by
   have h:=compact_exact_pack 9 511 511 false 6 gs23 s23 groupsGood23 groupsPerm23 q
   rw [local23] at h
   exact h.symm
 #print axioms step23
-end M11StripIndexed3O
+end PerforatedGridProofStripIndexed3O
 
 end

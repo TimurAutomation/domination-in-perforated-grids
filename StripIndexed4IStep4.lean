@@ -5,8 +5,8 @@ public import StripIndexed4IData5
 
 @[expose] public section
 
-namespace M11StripIndexed4I
-open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
+namespace PerforatedGridProofStripIndexed4I
+open PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 
@@ -62,11 +62,11 @@ theorem local4 : compactStep 12 2925 4095 true 0 gs4=s5 := by
   rw [opt4]
   simp only [List.flatMap_append, part4_0, part4_1, part4_2, part4_3, part4_4, part4_5, part4_6, part4_7, part4_8, part4_9, part4_10, part4_11, part4_12, part4_13]
   exact out_eq4
-theorem step4 (q:M11StripRows.Key) : get (step 12 2925 4095 true 0 s4) q=get s5 q := by
+theorem step4 (q:PerforatedGridProofStripRows.Key) : get (step 12 2925 4095 true 0 s4) q=get s5 q := by
   have h:=compact_exact_pack 12 2925 4095 true 0 gs4 s4 groupsGood4 groupsPerm4 q
   rw [local4] at h
   exact h.symm
 #print axioms step4
-end M11StripIndexed4I
+end PerforatedGridProofStripIndexed4I
 
 end

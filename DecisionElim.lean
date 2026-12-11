@@ -4,8 +4,8 @@ public import Generalization
 
 @[expose] public section
 
-namespace M11DecisionElim
-open M11Geometry M11General
+namespace PerforatedGridProofDecisionElim
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 
 /-- Finite algebraic decision diagrams, with nonnegative cost leaves. -/
 inductive Tree where
@@ -186,6 +186,6 @@ def Cert.group {base : Nat→Tree} (v : Nat) (cs : List (Cert base)) (t : Tree)
 
 #print axioms Cert.group
 #print axioms Cert.result
-end M11DecisionElim
+end PerforatedGridProofDecisionElim
 
 end

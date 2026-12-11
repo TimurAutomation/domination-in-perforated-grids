@@ -1,231 +1,103 @@
-{
-  "version": "v0.4",
-  "project": {
-    "name": "Domination and enumeration in perforated grids",
-    "description": "Formal development for graph domination in square grids made from centre-deleted 3-by-3 blocks. It proves exact minima for framed and rectangular masks, staircase recognition, separations between ordinary and independent domination including a connected width-11 family, counts of optimal dominating sets in fixed-width strips, and a separate periodic king-adjacency result. The original finite Sierpinski carpet formula is a known baseline, not a first-solution claim.",
-    "authors": [
-      "Timur Bakhodirkhodzhaev"
-    ],
-    "responsible_maintainers": [
-      "Timur Bakhodirkhodzhaev"
-    ],
-    "license": "Apache-2.0"
-  },
-  "classification": {
-    "arxiv": [
-      "math.CO"
-    ],
-    "msc2020": [
-      "05C69",
-      "05C30",
-      "05C85"
-    ]
-  },
-  "sources": [
-    {
-      "title": "OEIS A291775",
-      "id": "https://oeis.org/A291775",
-      "type": "web discussion",
-      "relationship": "independently-proves",
-      "note": "Known original carpet formula; extensions are distinct.",
-      "contributors": [
-        {
-          "name": "Allan Bickle",
-          "role": "problem proposer and diagonal construction"
-        }
-      ]
-    },
-    {
-      "title": "Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)",
-      "id": "https://hexagonmath.org/2612.00045v1",
-      "type": "paper",
-      "relationship": "formalizes",
-      "note": "Public structural v1, exact source at GitHub release commit 77a728125d2816c929018b99f188ec740039b09d.",
-      "authors": [
-        "Timur Bakhodirkhodzhaev"
-      ]
-    },
-    {
-      "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
-      "id": "https://doi.org/10.5281/zenodo.24699663",
-      "type": "paper",
-      "relationship": "formalizes",
-      "note": "Enumeration article, version DOI only; not the king paper.",
-      "authors": [
-        "Timur Bakhodirkhodzhaev"
-      ]
-    },
-    {
-      "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
-      "id": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/king-paper.tex",
-      "type": "paper",
-      "relationship": "formalizes",
-      "authors": [
-        "Timur Bakhodirkhodzhaev"
-      ]
-    },
-    {
-      "title": "Domination and Enumeration in Perforated Block Grids",
-      "id": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
-      "type": "paper",
-      "relationship": "formalizes",
-      "authors": [
-        "Timur Bakhodirkhodzhaev"
-      ],
-      "note": "Consolidated public v3 preprint and exact release attachments. Formalization covers the mapped declarations; known baseline, auxiliary results, and analytic claims without a separate formal target remain distinct. See publication/FORMAL-STATEMENT-INDEX.md."
-    }
-  ],
-  "status": {
-    "scope": "The original published main targets and the unified 17-target module port are distinct. All 17 exact unified targets were accepted by integrated Comparator (successful inner process; later outer receipt-read error) on 2 December 2026. Con-Leche, Con-Ron and Lean4Lean accepted the same frozen solution export. Finite censuses and analytic corollaries have separate evidence levels. Palomar registration is not yet confirmed.",
-    "sorry_count": 0,
-    "sorry_in_definitions": 0,
-    "axioms": [
-      "propext",
-      "Quot.sound",
-      "Classical.choice"
-    ]
-  },
-  "automation": {
-    "methods": [
-      {
-        "method": "agent",
-        "models": [
-          "GPT-6.2"
-        ],
-        "tool_setup": "AI-assisted mathematical arguments, computational certificates, Lean formalization, manuscript and code adaptation."
-      }
-    ],
-    "notes": "No exact global cost or time provenance reconstructed. Human responsibility and final author declarations must be confirmed before submission."
-  },
-  "review": {
-    "status": "agent-reviewed",
-    "notes": "Agent-reviewed formal statements and exact kernel acceptance evidence, with all requested supplementary checks completed 2 December 2026. No independent human peer review or Palomar registration claimed. Human author/maintainer confirmation required before submission."
-  },
-  "fidelity": {
-    "divergences": "Original carpet theorem known. Some corollaries and finite censuses are not selected Lean targets. King adjacency is a different graph. Source changes require rechecking affected proof dependencies."
-  },
-  "alignment": {
-    "statements": [
-      {
-        "source": "comparator.json",
-        "lean": "M11ConnectedFrame.main",
-        "module": "SolutionConnectedFrame",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11CountSpec.main",
-        "module": "SolutionCount",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11FrameSpec.main",
-        "module": "SolutionFrameGap",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11FSpec.main",
-        "module": "SolutionFrontier",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11GSpec.main",
-        "module": "SolutionGeneral",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11KingSpec.main",
-        "module": "SolutionKing",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11FamilySpec.main",
-        "module": "SolutionMaskFamily",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11GapCountSpec.main",
-        "module": "SolutionMaskGapCount",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11GapSpec.main",
-        "module": "SolutionMaskGap",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11TransferSpec.main",
-        "module": "SolutionMaskTransfer",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11MaskSpec.main",
-        "module": "SolutionMask",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11RectSpec.main",
-        "module": "SolutionRect",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11ResidualSpec.main",
-        "module": "SolutionResidual",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11StripSpecE.main",
-        "module": "SolutionStripE",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11StripSpecG.main",
-        "module": "SolutionStripG",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "M11StripSpecG4.main",
-        "module": "SolutionStripG4",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      },
-      {
-        "source": "comparator.json",
-        "lean": "OMA.S_oeis_a291775.main",
-        "module": "Solution",
-        "status": "Unified Comparator accepted; external registration not confirmed",
-        "note": "Exact target in ChallengeAll; proved version in SolutionAll through this module."
-      }
-    ]
-  },
-  "acknowledgements": "Lean, Mathlib, Comparator, NanoDa; GPT-6.2 assistance. Allan Bickle for the original OEIS construction."
-}
+version: v0.4
+project:
+  name: Domination and Enumeration in Perforated Block Grids
+  description: 'Replace each occupied cell of a finite square grid by an eight-vertex
+    cycle, joining neighboring blocks by three edges. Let B be the number of blocks
+    and let γ,i denote the ordinary and independent domination numbers. For full w-by-h
+    rectangles, w,h≥3, both numbers equal 2wh+1 when |w-h|≤1, and 2wh+2 otherwise.
+    A staircase criterion characterizes equality at 2B+1 for complete frames having
+    exactly one source and one sink in each diagonal orientation. A connected family
+    of complete-frame masks of fixed width 11 (without the uniqueness assumption)
+    satisfies i-γ≥⌈ n/2⌉-2 for every n≥1. An exact row-transfer recurrence computes
+    both minima and counts their attaining subsets for arbitrary finite masks.
+
+
+    For full m-by-m and m-by-(m+1) rectangles, m≥3, the numbers of minimum independent
+    dominating sets are 8m-12 and 4m-4, respectively. Counts stabilize in several
+    narrow strips; at width four the ordinary count is at least 2^(⌊(h-8)/3⌋) for
+    h≥8. Separately, a three-column perforated king strip of height 3h has γ=i=h+1
+    and exactly max(2,h) minimum sets in each mode, h≥1. The proofs combine structural
+    arguments with exact finite computations.'
+  authors: &id001
+  - Timur Bakhodirkhodzhaev
+  responsible_maintainers:
+  - Timur Bakhodirkhodzhaev
+  license: Apache-2.0
+sources:
+- title: Domination and Enumeration in Perforated Block Grids
+  authors: *id001
+  type: article
+  relationship: formalizes
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: ChatGPT
+review:
+  status: agent-reviewed
+  notes: Agent-reviewed; exact normalized proof accepted 11 December 2026. No human
+    peer review is asserted.
+status:
+  scope: 390 locked Lean modules accepted; 17 configured formal targets; positive
+    Comparator accepted, wrong statement and admitted proof rejected. Version 4; no
+    external registry acceptance.
+  main_results:
+  - declaration: PerforatedGridProofConnectedFrame.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofCountSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofFrameSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofFSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofGSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofKingSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofFamilySpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofGapCountSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofGapSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofTransferSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofMaskSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofRectSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofResidualSpec.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofStripSpecE.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofStripSpecG.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: PerforatedGridProofStripSpecG4.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+  - declaration: OMA.S_oeis_a291775.main
+    file: SolutionAll.lean
+    comparator_config: verification/comparator.json
+fidelity:
+  divergences: No new mathematical claims are introduced by metadata projection.

@@ -4,8 +4,8 @@ public import MaskGap
 
 @[expose] public section
 
-namespace M11MaskGapOrdinary
-open M11Geometry M11General M11MaskTransfer M11Strip M11StripTable M11StripRows M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripHistory M11MaskGap
+namespace PerforatedGridProofMaskGapOrdinary
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofMaskTransfer PerforatedGridProofStrip PerforatedGridProofStripTable PerforatedGridProofStripRows PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripHistory PerforatedGridProofMaskGap
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 def s0 : Plain := [((0,0),(0,1))]
@@ -746,6 +746,6 @@ theorem exactOrdinary : (∃ D : Finset Cell,D⊆block H ∧ dominatesMask H D �
   omega
 #print axioms ordValue
 #print axioms exactOrdinary
-end M11MaskGapOrdinary
+end PerforatedGridProofMaskGapOrdinary
 
 end

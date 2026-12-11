@@ -12,7 +12,7 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -37,10 +37,10 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11General
-open M11Geometry
+namespace PerforatedGridProofGeneral
+open PerforatedGridProofGeometry
 
 /-- Refine each coarse coordinate by the supplied set of offsets. -/
 def layer (H T : Finset Cell) : Finset Cell := (H ×ˢ T).image refineCell
@@ -60,15 +60,15 @@ structure Frame (H : Finset Cell) (w h : Nat) : Prop where
   border : ∀ x y : Int, 0≤x → x<(w:Int) → 0≤y → y<(h:Int) →
     (x=0 ∨ x=(w:Int)-1 ∨ y=0 ∨ y=(h:Int)-1) → (x,y)∈H
 
-end M11General
+end PerforatedGridProofGeneral
 
-namespace M11FrameGap
-open M11Geometry
+namespace PerforatedGridProofFrameGap
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(1,0),(1,2),(1,7),(2,0),(2,2),(2,4),(2,7),(3,0),(3,2),(3,3),(3,4),(3,5),(3,7),(4,0),(4,3),(4,4),(4,7),(5,0),(5,7),(6,0),(6,1),(6,2),(6,3),(6,4),(6,5),(6,6),(6,7)}
-end M11FrameGap
+end PerforatedGridProofFrameGap
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 def height (n : Nat) : Nat := 10*n+2
 def start (j : Nat) : Int := 2+10*(j:Int)
 def move (a b : Int) (p : Cell) : Cell := (p.1+a,p.2+b)
@@ -79,7 +79,7 @@ def perimeter (n : Nat) : Finset Cell :=
   (col n 0 ∪ col n 10) ∪ (row 0 ∪ row (height n-1 : Nat))
 def connectors (n : Nat) : Finset Cell :=
   (Finset.range n).image (fun j => (1,start j+1))
-def module (j : Nat) : Finset Cell := moved 2 (start j) M11FrameGap.H
+def module (j : Nat) : Finset Cell := moved 2 (start j) PerforatedGridProofFrameGap.H
 def modules (n : Nat) : Finset Cell := (Finset.range n).biUnion module
 def remainder (n : Nat) : Finset Cell := perimeter n ∪ connectors n
 def family (n : Nat) : Finset Cell := remainder n ∪ modules n
@@ -96,10 +96,10 @@ theorem main (n : Nat) (hn:1≤n) :
     (∀ D : Finset Cell, D⊆block (family n) → dominatesMask (family n) D →
       independent D → 117*n+44-n/2≤D.card) := by
   sorry -- statement-only challenge
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
-namespace M11CountSpec
-open M11Geometry
+namespace PerforatedGridProofCountSpec
+open PerforatedGridProofGeometry
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
 noncomputable def minimaPlusOne (H : Finset Cell) : Finset (Finset Cell) := by
@@ -112,10 +112,10 @@ theorem main (H : Finset Cell) (w h : Nat)
     (minimaPlusOne H).card =
       if w=h then 4*(w+h-3) else if w=h+1 ∨ h=w+1 then 2*(w+h-3) else 0 := by
   sorry -- independent statement oracle only
-end M11CountSpec
+end PerforatedGridProofCountSpec
 
-namespace M11FrameSpec
-open M11Geometry
+namespace PerforatedGridProofFrameSpec
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(1,0),(1,2),(1,7),(2,0),(2,2),(2,4),(2,7),(3,0),(3,2),(3,3),(3,4),(3,5),(3,7),(4,0),(4,3),(4,4),(4,7),(5,0),(5,7),(6,0),(6,1),(6,2),(6,3),(6,4),(6,5),(6,6),(6,7)}
 def graph : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (D : Finset Cell) : Prop := ∀ p∈graph, ∃ q∈D,p=q ∨ adjacent p q
@@ -125,10 +125,10 @@ theorem main :
     (∃ D : Finset Cell,D⊆graph ∧ dominates D ∧ independent D ∧ D.card=75) ∧
     (∀ D : Finset Cell,D⊆graph → dominates D → independent D → 75≤D.card) := by
   sorry -- statement-only challenge
-end M11FrameSpec
+end PerforatedGridProofFrameSpec
 
-namespace M11FSpec
-open M11Geometry
+namespace PerforatedGridProofFSpec
+open PerforatedGridProofGeometry
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
 noncomputable def src (H : Finset Cell) : Finset Cell := by
@@ -148,10 +148,10 @@ theorem main (H : Finset Cell) (w h : Nat)
       ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=2*H.card+2) := by
   sorry -- statement oracle only; not imported by solution
 
-end M11FSpec
+end PerforatedGridProofFSpec
 
-namespace M11GSpec
-open M11Geometry
+namespace PerforatedGridProofGSpec
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -177,10 +177,10 @@ theorem main (H : Finset Cell) (w h : Nat)
     ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=2*H.card+2 := by
   sorry -- intentional statement oracle, not imported into solution
 
-end M11GSpec
+end PerforatedGridProofGSpec
 
-namespace M11KingSpec
-open M11Geometry
+namespace PerforatedGridProofKingSpec
+open PerforatedGridProofGeometry
 
 def touches (p q : Cell) : Prop :=
   (p.1≤q.1+1 ∧ q.1≤p.1+1) ∧ (p.2≤q.2+1 ∧ q.2≤p.2+1)
@@ -196,10 +196,10 @@ theorem main (h : Nat) (hh:0<h) (G : Finset Cell)
     (∀ D : Finset Cell,D⊆G → dominates G D → h+1≤D.card) ∧
     (∀ D∈optima G h,separated D) ∧ (optima G h).card=max 2 h := by
   sorry -- independent challenge statement only
-end M11KingSpec
+end PerforatedGridProofKingSpec
 
-namespace M11FamilySpec
-open M11Geometry
+namespace PerforatedGridProofFamilySpec
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,2),(1,0),(1,1),(1,2),(1,3),(2,1),(2,2)}
 def shiftCell (d : Int) (p : Cell) : Cell := (p.1+d,p.2)
 def shiftSet (d : Int) (V : Finset Cell) : Finset Cell := V.image (shiftCell d)
@@ -215,10 +215,10 @@ theorem main (n : Nat) :
     minimum (graph (copies n)) false (19*n) ∧
     minimum (graph (copies n)) true (20*n) := by
   sorry -- statement-only challenge
-end M11FamilySpec
+end PerforatedGridProofFamilySpec
 
-namespace M11GapCountSpec
-open M11Geometry
+namespace PerforatedGridProofGapCountSpec
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,2),(1,0),(1,1),(1,2),(1,3),(2,1),(2,2)}
 def graph : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (D : Finset Cell) : Prop := ∀ p∈graph, ∃ q∈D,p=q ∨ adjacent p q
@@ -233,10 +233,10 @@ theorem main :
     (∀ D : Finset Cell,D⊆graph → dominates D → independent D → 20≤D.card) ∧
     (minima true 20).card=3834 := by
   sorry -- statement-only challenge
-end M11GapCountSpec
+end PerforatedGridProofGapCountSpec
 
-namespace M11GapSpec
-open M11Geometry
+namespace PerforatedGridProofGapSpec
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(1,0),(1,1),(2,1),(0,2),(1,2),(2,2),(1,3)}
 def graph : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (D : Finset Cell) : Prop := ∀ p∈graph, ∃ q∈D,p=q ∨ adjacent p q
@@ -244,9 +244,9 @@ theorem main :
     (∃ D : Finset Cell,D⊆graph ∧ dominates D ∧ D.card≤19) ∧
     (∀ E : Finset Cell,E⊆graph → dominates E → independent E → 20≤E.card) := by
   sorry -- statement-only challenge
-end M11GapSpec
+end PerforatedGridProofGapSpec
 
-namespace M11Strip
+namespace PerforatedGridProofStrip
 
 /-- A minimum cost and its number of attaining choices, or no feasible choice. -/
 abbrev Score := Option (Int × Nat)
@@ -259,9 +259,9 @@ def merge (a b : Score) : Score :=
   | some (x,n),some (y,m) =>
     if x<y then some (x,n) else if y<x then some (y,m) else some (x,n+m)
 
-end M11Strip
+end PerforatedGridProofStrip
 
-namespace M11StripRows
+namespace PerforatedGridProofStripRows
 
 /-- State: previous selected row and vertices that still require coverage. -/
 abbrev Key := Nat × Nat
@@ -273,18 +273,18 @@ abbrev Val := Int × Nat
 def countBits (width mask : Nat) : Nat :=
   (List.range width).foldl (fun n x => n + (if mask.testBit x then 1 else 0)) 0
 
-end M11StripRows
+end PerforatedGridProofStripRows
 
-namespace M11StripTable
-open M11StripRows
+namespace PerforatedGridProofStripTable
+open PerforatedGridProofStripRows
 
 /-- A dynamic-programming state paired with its minimum cost and count. -/
 abbrev Entry := Key × Val
 
-end M11StripTable
+end PerforatedGridProofStripTable
 
-namespace M11StripDP
-open M11Strip M11Geometry
+namespace PerforatedGridProofStripDP
+open PerforatedGridProofStrip PerforatedGridProofGeometry
 
 /-- Aggregate a list of candidate scores using exact min/count merge. -/
 def mergeAll : List Score → Score
@@ -295,18 +295,18 @@ def mergeAll : List Score → Score
 def rowOf (D : Finset Cell) (y : Int) : Finset Int :=
   (D.filter (fun p=>p.2=y)).image Prod.fst
 
-end M11StripDP
+end PerforatedGridProofStripDP
 
-namespace M11StripBits
+namespace PerforatedGridProofStripBits
 
 /-- Vertices of this row not covered by the current or previous selected row, including horizontal neighbours. -/
 def unmetMask (row prev cur : Nat) : Nat :=
   row ^^^ (row &&& (cur ||| (cur<<<1) ||| (cur>>>1) ||| prev))
 
-end M11StripBits
+end PerforatedGridProofStripBits
 
-namespace M11StripEnum
-open M11Strip M11StripRows M11StripTable M11StripDP
+namespace PerforatedGridProofStripEnum
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripDP
 
 /-- Sparse list of state entries. -/
 abbrev Plain := List Entry
@@ -328,10 +328,10 @@ def start : Plain := [((0,0),(0,1))]
 def observe (t : Plain) : Score :=
   mergeAll (t.map (fun (k,v)=>if k.2=0 then some v else none))
 
-end M11StripEnum
+end PerforatedGridProofStripEnum
 
-namespace M11StripTrie
-open M11StripRows M11StripTable M11StripEnum
+namespace PerforatedGridProofStripTrie
+open PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum
 
 /-- Binary trie for collecting entries by their encoded state. -/
 inductive Trie where
@@ -367,9 +367,9 @@ def pushTrie (W : Nat) (t : Trie) (a : Entry) : Trie :=
 def pack (W : Nat) (xs : Plain) : Plain :=
   flatten (xs.foldl (pushTrie W) .empty)
 
-end M11StripTrie
+end PerforatedGridProofStripTrie
 
-namespace M11StripHistory
+namespace PerforatedGridProofStripHistory
 
 /-- One row transition: width, current and next row masks, independence flag and cost normalization. -/
 structure Phase where
@@ -380,10 +380,10 @@ structure Phase where
   norm : Int
   deriving DecidableEq
 
-end M11StripHistory
+end PerforatedGridProofStripHistory
 
-namespace M11StripPrecompute
-open M11StripRows M11StripTable M11StripEnum M11StripTrie
+namespace PerforatedGridProofStripPrecompute
+open PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie
 
 /-- A row selection lies inside available vertices and, when requested, has no horizontal adjacent pair. -/
 def allowed (row : Nat) (ind : Bool) (cur : Nat) : Bool :=
@@ -397,7 +397,7 @@ def opts (W row : Nat) (ind : Bool) : List (Nat × Nat) :=
 def edgeOpt (row next : Nat) (ind : Bool) (norm : Int) (p : Key) (o : Nat × Nat) : Option (Key × Int) :=
   let cur:=o.1
   if p.2 &&& cur == p.2 && (!ind || p.1 &&& cur == 0) then
-    let u:=M11StripBits.unmetMask row p.1 cur
+    let u:=PerforatedGridProofStripBits.unmetMask row p.1 cur
     if u &&& next == u then some ((cur,u),(o.2:Int)-norm) else none
   else none
 
@@ -410,10 +410,10 @@ def optStep (W row next : Nat) (ind : Bool) (norm : Int) (t : Plain) : Plain :=
   let os:=opts W row ind
   pack W (t.flatMap (optContribution row next ind norm os))
 
-end M11StripPrecompute
+end PerforatedGridProofStripPrecompute
 
-namespace M11TransferSpec
-open M11Geometry M11StripDP M11StripEnum M11StripHistory M11StripPrecompute M11StripTable M11StripRows M11Strip
+namespace PerforatedGridProofTransferSpec
+open PerforatedGridProofGeometry PerforatedGridProofStripDP PerforatedGridProofStripEnum PerforatedGridProofStripHistory PerforatedGridProofStripPrecompute PerforatedGridProofStripTable PerforatedGridProofStripRows PerforatedGridProofStrip
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop :=
   ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -439,10 +439,10 @@ theorem main (H : Finset Cell) (w h : Nat) (hh:0<h)
       (∀ D : Finset Cell,D⊆graph H → dominates H D → (ind=true → independent D) → k≤(D.card:Int)) ∧
       (minima H ind k).card=n := by
   sorry -- independent challenge
-end M11TransferSpec
+end PerforatedGridProofTransferSpec
 
-namespace M11MaskSpec
-open M11Geometry
+namespace PerforatedGridProofMaskSpec
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -482,10 +482,10 @@ theorem main (H : Finset Cell) (w h : Nat)
     (∀ D : Finset Cell, D⊆graph H → dominates H D → n≤D.card) ∧
       ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=n := by
   sorry -- statement oracle only; not imported into solution
-end M11MaskSpec
+end PerforatedGridProofMaskSpec
 
-namespace M11RectSpec
-open M11Geometry
+namespace PerforatedGridProofRectSpec
+open PerforatedGridProofGeometry
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
 theorem main (H : Finset Cell) (w h : Nat)
@@ -496,10 +496,10 @@ theorem main (H : Finset Cell) (w h : Nat)
     (∀ D : Finset Cell, D⊆graph H → dominates H D → k≤D.card) ∧
     ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=k := by
   sorry -- statement oracle only
-end M11RectSpec
+end PerforatedGridProofRectSpec
 
-namespace M11ResidualSpec
-open M11Geometry
+namespace PerforatedGridProofResidualSpec
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -550,10 +550,10 @@ theorem main (H : Finset Cell) (w h : Nat)
       ∀ x y : Int, 0<x → x+1<(w:Int) → 0<y → y+1<(h:Int) →
       (x,y)∈H → (x,y-1)∉H → (x-1,y)∉H → (x+1,y)∉H → 2*H.card+2≤D.card) := by
   sorry -- independent challenge statement only
-end M11ResidualSpec
+end PerforatedGridProofResidualSpec
 
-namespace M11StripSpecE
-open M11Geometry
+namespace PerforatedGridProofStripSpecE
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -572,10 +572,10 @@ theorem main (H : Finset Cell) (h : Nat) (shape : full H 3 h) :
     (9≤h → exactCount H false (6*h+2) 7098) ∧
     (6≤h → exactCount H true (6*h+2) 1152) := by
   sorry -- challenge statement only
-end M11StripSpecE
+end PerforatedGridProofStripSpecE
 
-namespace M11StripSpecG
-open M11Geometry
+namespace PerforatedGridProofStripSpecG
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -598,10 +598,10 @@ theorem main :
     (∀ (H : Finset Cell) (h : Nat), full H 4 h → 8≤h →
       2^((h-8)/3) ≤ (minima H false (8*h+2)).card) := by
   sorry -- challenge statement only
-end M11StripSpecG
+end PerforatedGridProofStripSpecG
 
-namespace M11StripSpecG4
-open M11Geometry
+namespace PerforatedGridProofStripSpecG4
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -619,7 +619,7 @@ def exactCount (H : Finset Cell) (ind : Bool) (k n : Nat) : Prop :=
 theorem main (H : Finset Cell) (h : Nat) (shape : full H 4 h) (hh : 7≤h) :
     exactCount H true (8*h+2) 4608 := by
   sorry -- challenge statement only
-end M11StripSpecG4
+end PerforatedGridProofStripSpecG4
 
 namespace OMA.S_oeis_a291775
 

@@ -5,8 +5,8 @@ public import StripIndexed4IData12
 
 @[expose] public section
 
-namespace M11StripIndexed4I
-open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
+namespace PerforatedGridProofStripIndexed4I
+open PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 
@@ -164,11 +164,11 @@ theorem local11 : compactStep 12 4095 4095 true 8 gs11=s12 := by
   rw [opt11]
   simp only [List.flatMap_append, part11_0, part11_1, part11_2, part11_3, part11_4, part11_5, part11_6, part11_7, part11_8, part11_9, part11_10, part11_11, part11_12, part11_13, part11_14, part11_15, part11_16, part11_17, part11_18, part11_19, part11_20, part11_21, part11_22, part11_23, part11_24, part11_25, part11_26, part11_27, part11_28, part11_29, part11_30, part11_31, part11_32, part11_33, part11_34, part11_35, part11_36, part11_37, part11_38, part11_39, part11_40, part11_41, part11_42, part11_43, part11_44, part11_45, part11_46, part11_47]
   exact out_eq11
-theorem step11 (q:M11StripRows.Key) : get (step 12 4095 4095 true 8 s11) q=get s12 q := by
+theorem step11 (q:PerforatedGridProofStripRows.Key) : get (step 12 4095 4095 true 8 s11) q=get s12 q := by
   have h:=compact_exact_pack 12 4095 4095 true 8 gs11 s11 groupsGood11 groupsPerm11 q
   rw [local11] at h
   exact h.symm
 #print axioms step11
-end M11StripIndexed4I
+end PerforatedGridProofStripIndexed4I
 
 end

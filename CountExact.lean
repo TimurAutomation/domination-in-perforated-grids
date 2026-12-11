@@ -4,8 +4,8 @@ public import MaskGlobal
 
 @[expose] public section
 
-namespace M11CountExact
-open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
+namespace PerforatedGridProofCountExact
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear PerforatedGridProofCountRigidity PerforatedGridProofMaskClassifier
 
 theorem actual_threshold_support (H D : Finset Cell) (w h : Nat) (F : Frame H w h)
     (hs : D⊆block H) (hd : dominatesMask H D)
@@ -230,6 +230,6 @@ theorem normalized_cover_complete (H D : Finset Cell) (w h : Nat) (F : Frame H w
     simpa using s
 
 #print axioms normalized_cover_complete
-end M11CountExact
+end PerforatedGridProofCountExact
 
 end

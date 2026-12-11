@@ -5,8 +5,8 @@ public import Init.Data.List.Sort.Lemmas
 
 @[expose] public section
 
-namespace M11StripIndexed
-open M11Strip M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripTrie M11StripPrecompute M11StripBuckets
+namespace PerforatedGridProofStripIndexed
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripAggregate PerforatedGridProofStripTrie PerforatedGridProofStripPrecompute PerforatedGridProofStripBuckets
 
 abbrev Groups := List (Nat × Plain)
 
@@ -94,8 +94,8 @@ theorem step_chain (W row next : Nat) (ind : Bool) (norm : Int) (a b c : Plain)
 
 theorem cycle_any (w : Nat) (ind : Bool) (a b : Plain)
     (eq:∀ q:Key,get a q=get b q) :
-    ∀ q:Key,get (M11StripEnum.cycle w ind a) q=get (M11StripEnum.cycle w ind b) q := by
-  unfold M11StripEnum.cycle
+    ∀ q:Key,get (PerforatedGridProofStripEnum.cycle w ind a) q=get (PerforatedGridProofStripEnum.cycle w ind b) q := by
+  unfold PerforatedGridProofStripEnum.cycle
   apply step_any
   apply step_any
   exact step_any _ _ _ _ _ _ _ eq
@@ -153,6 +153,6 @@ theorem compact_exact_pack (W row next : Nat) (ind : Bool) (norm : Int) (gs : Gr
 #print axioms future_get
 #print axioms compact_exact
 #print axioms compact_exact_pack
-end M11StripIndexed
+end PerforatedGridProofStripIndexed
 
 end

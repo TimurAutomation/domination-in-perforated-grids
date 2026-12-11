@@ -5,8 +5,8 @@ public import Init.Data.List.OfFn
 
 @[expose] public section
 
-namespace M11StripPump
-open M11Geometry M11General M11StripRows M11StripHistory M11StripIndex M11StripGraph M11StripInverse M11StripFinal M11StripEnum M11StripTable
+namespace PerforatedGridProofStripPump
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStripRows PerforatedGridProofStripHistory PerforatedGridProofStripIndex PerforatedGridProofStripGraph PerforatedGridProofStripInverse PerforatedGridProofStripFinal PerforatedGridProofStripEnum PerforatedGridProofStripTable
 
 def lastKey (p : Key) (es : List Edge) : Key :=
   es.foldl (fun _ e=>e.1) p
@@ -63,22 +63,22 @@ def s : Key := (2124,769)
 
 set_option maxRecDepth 32768 in
 theorem prefix_ok : seg 6 (0,0) s 1 P := by
-  simp only [seg,P,s,schedule,phases,List.nil_append,List.cons_append,M11StripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
+  simp only [seg,P,s,schedule,phases,List.nil_append,List.cons_append,PerforatedGridProofStripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
   repeat' apply And.intro
   all_goals decide +kernel
 set_option maxRecDepth 32768 in
 theorem A_ok : seg 1 s s 0 A := by
-  simp only [seg,A,s,schedule,phases,List.nil_append,List.cons_append,M11StripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
+  simp only [seg,A,s,schedule,phases,List.nil_append,List.cons_append,PerforatedGridProofStripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
   repeat' apply And.intro
   all_goals decide +kernel
 set_option maxRecDepth 32768 in
 theorem B_ok : seg 3 s s 0 B := by
-  simp only [seg,B,s,schedule,phases,List.nil_append,List.cons_append,M11StripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
+  simp only [seg,B,s,schedule,phases,List.nil_append,List.cons_append,PerforatedGridProofStripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
   repeat' apply And.intro
   all_goals decide +kernel
 set_option maxRecDepth 32768 in
 theorem suffix_ok : seg 2 s (2321,0) 1 Q := by
-  simp only [seg,Q,s,schedule,phases,List.nil_append,List.cons_append,M11StripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
+  simp only [seg,Q,s,schedule,phases,List.nil_append,List.cons_append,PerforatedGridProofStripHistory.valid,outgoing,edges_exact,lastKey,List.foldl_cons,List.foldl_nil,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
   repeat' apply And.intro
   all_goals decide +kernel
 
@@ -230,6 +230,6 @@ theorem growth (h : Nat) (hh:8≤h) :
 #print axioms history_accepted
 #print axioms history_weight
 #print axioms growth
-end M11StripPump
+end PerforatedGridProofStripPump
 
 end

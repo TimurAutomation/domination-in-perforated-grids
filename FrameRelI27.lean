@@ -4,12 +4,12 @@ public import FrameRelI26
 
 @[expose] public section
 
-namespace M11FrameADDI
-open M11Geometry M11General M11DecisionElim
+namespace PerforatedGridProofFrameADDI
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 set_option linter.unusedSimpArgs false
-open M11FrameADD
+open PerforatedGridProofFrameADD
 def tr138 : Tree := .node 135 tr0 tr2
 theorem rrel9943 : Rel false tr0 tr138 tr138 := relComm false tr138 tr0 tr138 (relLeft false 135 tr0 tr2 tr0 tr0 tr2 rrel0 rrel1)
 def relSum135_0 : Cert (base vs cs) := Cert.plusRel relZero (input 135) tr138 rrel9943
@@ -1846,6 +1846,6 @@ theorem rrel11007 : Rel true tr6715 tr6721 tr6763 := relLeft true 187 tr6714 tr6
 theorem rrel11008 : Rel true tr6716 tr6723 tr6764 := relBoth true 186 tr6715 tr6710 tr6721 tr6722 tr6763 tr6758 rrel11007 rrel11002
 theorem rrel11009 : Rel true tr6717 tr6723 tr6765 := relLeft true 185 tr6711 tr6716 tr6723 tr6759 tr6764 rrel11003 rrel11008
 def g139 : Cert (base vs cs) := Cert.minRel 139 relSum139_7 tr6717 tr6723 tr6765 (by rfl) rrel11009
-end M11FrameADDI
+end PerforatedGridProofFrameADDI
 
 end

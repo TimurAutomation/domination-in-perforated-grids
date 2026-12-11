@@ -5,8 +5,8 @@ public import Mathlib.Data.Finset.Sigma
 
 @[expose] public section
 
-namespace M11StripBridge
-open M11Geometry M11General M11StripDP M11Strip M11StripRows
+namespace PerforatedGridProofStripBridge
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStripDP PerforatedGridProofStrip PerforatedGridProofStripRows
 
 /-- Each chosen vertex appears in exactly one row. This construction is
     inverse to slicing into rows, including empty rows. -/
@@ -168,6 +168,6 @@ theorem decode_injective (n : Nat) : Function.Injective (decode n) := by
 #print axioms encode_decode
 #print axioms decode_encode
 #print axioms decode_injective
-end M11StripBridge
+end PerforatedGridProofStripBridge
 
 end

@@ -4,8 +4,8 @@ public import MaskTransfer
 
 @[expose] public section
 
-namespace M11MaskGap
-open M11Geometry M11General M11MaskTransfer M11Strip M11StripTable M11StripRows M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripHistory
+namespace PerforatedGridProofMaskGap
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofMaskTransfer PerforatedGridProofStrip PerforatedGridProofStripTable PerforatedGridProofStripRows PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripHistory
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 def H : Finset Cell := {(0,0),(0,2),(1,0),(1,1),(1,2),(1,3),(2,1),(2,2)}
@@ -359,6 +359,6 @@ theorem strictGap : (∃ D : Finset Cell,D⊆block H ∧ dominatesMask H D ∧ D
 #print axioms indValue
 #print axioms witness
 #print axioms strictGap
-end M11MaskGap
+end PerforatedGridProofMaskGap
 
 end

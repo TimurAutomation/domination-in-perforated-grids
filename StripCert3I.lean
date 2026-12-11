@@ -27,8 +27,8 @@ public import StripCert3IStep23
 
 @[expose] public section
 
-namespace M11StripCert3I
-open M11StripBuckets M11StripPrecompute M11StripEnum M11StripResults M11Geometry
+namespace PerforatedGridProofStripCert3I
+open PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripEnum PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 12000000
 
@@ -78,6 +78,6 @@ theorem original (H : Finset Cell) (h : Nat) (hh : 6≤h) (full:∀ x y : Int,(x
 theorem wrong : observe (groupedRun 3 true 7) ≠ some (2,1153) := by rw [value]; decide
 #print axioms original
 #print axioms wrong
-end M11StripCert3I
+end PerforatedGridProofStripCert3I
 
 end

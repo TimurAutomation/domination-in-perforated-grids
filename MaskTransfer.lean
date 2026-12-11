@@ -6,8 +6,8 @@ public import Mathlib.Data.Finset.Max
 
 @[expose] public section
 
-namespace M11MaskTransfer
-open M11Geometry M11General M11Strip M11StripRows M11StripDP M11StripBridge M11StripTrace M11StripBits M11StripHistory M11StripIndex M11StripEdgeProof M11StripTable M11StripEnum M11StripAggregate M11StripGraph M11StripInverse M11StripFinal M11StripIndexed M11StripTrie
+namespace PerforatedGridProofMaskTransfer
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripDP PerforatedGridProofStripBridge PerforatedGridProofStripTrace PerforatedGridProofStripBits PerforatedGridProofStripHistory PerforatedGridProofStripIndex PerforatedGridProofStripEdgeProof PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripAggregate PerforatedGridProofStripGraph PerforatedGridProofStripInverse PerforatedGridProofStripFinal PerforatedGridProofStripIndexed PerforatedGridProofStripTrie
 
 /-- Arbitrary occupancy, not a periodic rectangle: every fine row is supplied
     by a bounded mask, and the row beyond the boundary is exactly empty. -/
@@ -640,7 +640,7 @@ theorem encodeMask_spec (W : Nat) (R : Finset Int)
     the already verified trie. The proof uses the same phase semantics. -/
 def applyFastPhases : List Phase → Plain → Plain
   | [], t => t
-  | ph::ps, t => applyFastPhases ps (M11StripPrecompute.optStep ph.width ph.row ph.next ph.ind ph.norm t)
+  | ph::ps, t => applyFastPhases ps (PerforatedGridProofStripPrecompute.optStep ph.width ph.row ph.next ph.ind ph.norm t)
 
 theorem applyFastPhases_get (ps : List Phase) (a b : Plain)
     (eq:∀ q:Key,get a q=get b q) :
@@ -651,7 +651,7 @@ theorem applyFastPhases_get (ps : List Phase) (a b : Plain)
     rw [applyFastPhases,applyPhases]
     apply ih
     intro q
-    rw [M11StripPrecompute.optStep_eq]
+    rw [PerforatedGridProofStripPrecompute.optStep_eq]
     exact fastStep_congr _ _ _ _ _ _ _ eq q
 
 def Board.fastEval (B : Board) (ind : Bool) : Score :=
@@ -749,6 +749,6 @@ theorem maskExact (H : Finset Cell) (w h : Nat) (hh:0<h)
 
 #print axioms maskExact
 
-end M11MaskTransfer
+end PerforatedGridProofMaskTransfer
 
 end

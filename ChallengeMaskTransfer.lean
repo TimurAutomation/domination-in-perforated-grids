@@ -12,7 +12,7 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -37,9 +37,9 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11Strip
+namespace PerforatedGridProofStrip
 
 /-- A minimum cost and its number of attaining choices, or no feasible choice. -/
 abbrev Score := Option (Int × Nat)
@@ -52,9 +52,9 @@ def merge (a b : Score) : Score :=
   | some (x,n),some (y,m) =>
     if x<y then some (x,n) else if y<x then some (y,m) else some (x,n+m)
 
-end M11Strip
+end PerforatedGridProofStrip
 
-namespace M11StripRows
+namespace PerforatedGridProofStripRows
 
 /-- State: previous selected row and vertices that still require coverage. -/
 abbrev Key := Nat × Nat
@@ -66,18 +66,18 @@ abbrev Val := Int × Nat
 def countBits (width mask : Nat) : Nat :=
   (List.range width).foldl (fun n x => n + (if mask.testBit x then 1 else 0)) 0
 
-end M11StripRows
+end PerforatedGridProofStripRows
 
-namespace M11StripTable
-open M11StripRows
+namespace PerforatedGridProofStripTable
+open PerforatedGridProofStripRows
 
 /-- A dynamic-programming state paired with its minimum cost and count. -/
 abbrev Entry := Key × Val
 
-end M11StripTable
+end PerforatedGridProofStripTable
 
-namespace M11StripDP
-open M11Strip M11Geometry
+namespace PerforatedGridProofStripDP
+open PerforatedGridProofStrip PerforatedGridProofGeometry
 
 /-- Aggregate a list of candidate scores using exact min/count merge. -/
 def mergeAll : List Score → Score
@@ -88,18 +88,18 @@ def mergeAll : List Score → Score
 def rowOf (D : Finset Cell) (y : Int) : Finset Int :=
   (D.filter (fun p=>p.2=y)).image Prod.fst
 
-end M11StripDP
+end PerforatedGridProofStripDP
 
-namespace M11StripBits
+namespace PerforatedGridProofStripBits
 
 /-- Vertices of this row not covered by the current or previous selected row, including horizontal neighbours. -/
 def unmetMask (row prev cur : Nat) : Nat :=
   row ^^^ (row &&& (cur ||| (cur<<<1) ||| (cur>>>1) ||| prev))
 
-end M11StripBits
+end PerforatedGridProofStripBits
 
-namespace M11StripEnum
-open M11Strip M11StripRows M11StripTable M11StripDP
+namespace PerforatedGridProofStripEnum
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripDP
 
 /-- Sparse list of state entries. -/
 abbrev Plain := List Entry
@@ -121,10 +121,10 @@ def start : Plain := [((0,0),(0,1))]
 def observe (t : Plain) : Score :=
   mergeAll (t.map (fun (k,v)=>if k.2=0 then some v else none))
 
-end M11StripEnum
+end PerforatedGridProofStripEnum
 
-namespace M11StripTrie
-open M11StripRows M11StripTable M11StripEnum
+namespace PerforatedGridProofStripTrie
+open PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum
 
 /-- Binary trie for collecting entries by their encoded state. -/
 inductive Trie where
@@ -160,9 +160,9 @@ def pushTrie (W : Nat) (t : Trie) (a : Entry) : Trie :=
 def pack (W : Nat) (xs : Plain) : Plain :=
   flatten (xs.foldl (pushTrie W) .empty)
 
-end M11StripTrie
+end PerforatedGridProofStripTrie
 
-namespace M11StripHistory
+namespace PerforatedGridProofStripHistory
 
 /-- One row transition: width, current and next row masks, independence flag and cost normalization. -/
 structure Phase where
@@ -173,10 +173,10 @@ structure Phase where
   norm : Int
   deriving DecidableEq
 
-end M11StripHistory
+end PerforatedGridProofStripHistory
 
-namespace M11StripPrecompute
-open M11StripRows M11StripTable M11StripEnum M11StripTrie
+namespace PerforatedGridProofStripPrecompute
+open PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie
 
 /-- A row selection lies inside available vertices and, when requested, has no horizontal adjacent pair. -/
 def allowed (row : Nat) (ind : Bool) (cur : Nat) : Bool :=
@@ -190,7 +190,7 @@ def opts (W row : Nat) (ind : Bool) : List (Nat × Nat) :=
 def edgeOpt (row next : Nat) (ind : Bool) (norm : Int) (p : Key) (o : Nat × Nat) : Option (Key × Int) :=
   let cur:=o.1
   if p.2 &&& cur == p.2 && (!ind || p.1 &&& cur == 0) then
-    let u:=M11StripBits.unmetMask row p.1 cur
+    let u:=PerforatedGridProofStripBits.unmetMask row p.1 cur
     if u &&& next == u then some ((cur,u),(o.2:Int)-norm) else none
   else none
 
@@ -203,10 +203,10 @@ def optStep (W row next : Nat) (ind : Bool) (norm : Int) (t : Plain) : Plain :=
   let os:=opts W row ind
   pack W (t.flatMap (optContribution row next ind norm os))
 
-end M11StripPrecompute
+end PerforatedGridProofStripPrecompute
 
-namespace M11TransferSpec
-open M11Geometry M11StripDP M11StripEnum M11StripHistory M11StripPrecompute M11StripTable M11StripRows M11Strip
+namespace PerforatedGridProofTransferSpec
+open PerforatedGridProofGeometry PerforatedGridProofStripDP PerforatedGridProofStripEnum PerforatedGridProofStripHistory PerforatedGridProofStripPrecompute PerforatedGridProofStripTable PerforatedGridProofStripRows PerforatedGridProofStrip
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop :=
   ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -232,6 +232,6 @@ theorem main (H : Finset Cell) (w h : Nat) (hh:0<h)
       (∀ D : Finset Cell,D⊆graph H → dominates H D → (ind=true → independent D) → k≤(D.card:Int)) ∧
       (minima H ind k).card=n := by
   sorry -- independent challenge
-end M11TransferSpec
+end PerforatedGridProofTransferSpec
 
 end

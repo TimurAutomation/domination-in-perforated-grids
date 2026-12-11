@@ -4,8 +4,8 @@ public import StripHistory
 
 @[expose] public section
 
-namespace M11StripIndex
-open M11Strip M11StripRows M11StripHistory
+namespace PerforatedGridProofStripIndex
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripHistory
 
 def emptyEdge : Edge := ((0,0),0)
 
@@ -116,7 +116,7 @@ theorem schedule_valid (w : Nat) (ind : Bool) (h : Nat) (es : List Edge) :
     rw [schedule_at]
     exact steps i (by simpa only [schedule_length] using hi)
 
-theorem finish_last (a : M11StripTable.Entry) (es : List Edge) :
+theorem finish_last (a : PerforatedGridProofStripTable.Entry) (es : List Edge) :
     (finish a es).1=if es=[] then a.1 else (atEdge es (es.length-1)).1 := by
   induction es generalizing a with
   | nil => rfl
@@ -151,6 +151,6 @@ theorem accepted_iff (w : Nat) (ind : Bool) (h : Nat) (es : List Edge) (hh:0<h) 
 #print axioms valid_index
 #print axioms schedule_at
 #print axioms accepted_iff
-end M11StripIndex
+end PerforatedGridProofStripIndex
 
 end

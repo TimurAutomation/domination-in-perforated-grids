@@ -4,8 +4,8 @@ public import StripTrie
 
 @[expose] public section
 
-namespace M11StripPrecompute
-open M11Strip M11StripDP M11StripRows M11StripTable M11StripEnum M11StripAggregate M11StripTrie
+namespace PerforatedGridProofStripPrecompute
+open PerforatedGridProofStrip PerforatedGridProofStripDP PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripAggregate PerforatedGridProofStripTrie
 
 def allowed (row : Nat) (ind : Bool) (cur : Nat) : Bool :=
   cur &&& row == cur && (!ind || cur &&& (cur <<< 1) == 0)
@@ -16,7 +16,7 @@ def opts (W row : Nat) (ind : Bool) : List (Nat × Nat) :=
 def edgeOpt (row next : Nat) (ind : Bool) (norm : Int) (p : Key) (o : Nat × Nat) : Option (Key × Int) :=
   let cur:=o.1
   if p.2 &&& cur == p.2 && (!ind || p.1 &&& cur == 0) then
-    let u:=M11StripBits.unmetMask row p.1 cur
+    let u:=PerforatedGridProofStripBits.unmetMask row p.1 cur
     if u &&& next == u then some ((cur,u),(o.2:Int)-norm) else none
   else none
 
@@ -77,11 +77,11 @@ theorem optFuture (w : Nat) (ind : Bool) (b : Nat)
     ∀ h≥b,observe (run w ind h)=s := by
   rw [optRun_eq,optRun_eq] at fix
   rw [optRun_eq] at v
-  exact M11StripTrie.future w ind b fix s v
+  exact PerforatedGridProofStripTrie.future w ind b fix s v
 
 #print axioms opts_edges
 #print axioms optRun_exact
 #print axioms optFuture
-end M11StripPrecompute
+end PerforatedGridProofStripPrecompute
 
 end

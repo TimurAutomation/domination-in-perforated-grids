@@ -4,8 +4,8 @@ public import MaskGlobal
 
 @[expose] public section
 
-namespace M11MaskSpec
-open M11Geometry
+namespace PerforatedGridProofMaskSpec
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -44,12 +44,12 @@ theorem main (H : Finset Cell) (w h : Nat)
     let n := 2*H.card+(if feasible H w h then 1 else 2)
     (∀ D : Finset Cell, D⊆graph H → dominates H D → n≤D.card) ∧
       ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=n := by
-  let F : M11General.Frame H w h := ⟨hw,hh,bounds,border⟩
-  have e := M11MaskClassifier.extrema_count_two H w h F (by
+  let F : PerforatedGridProofGeneral.Frame H w h := ⟨hw,hh,bounds,border⟩
+  have e := PerforatedGridProofMaskClassifier.extrema_count_two H w h F (by
     intro fx
     exact ext fx)
-  exact M11MaskClassifier.all_extrema_exact H w h F e
+  exact PerforatedGridProofMaskClassifier.all_extrema_exact H w h F e
 #print axioms main
-end M11MaskSpec
+end PerforatedGridProofMaskSpec
 
 end

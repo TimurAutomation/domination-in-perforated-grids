@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
 
-namespace M11Geometry
+namespace PerforatedGridProofGeometry
 
 /-- Integer lattice coordinates. -/
 abbrev Cell := Int × Int
@@ -36,10 +36,10 @@ def independent (D : Finset Cell) : Prop :=
 /-- Membership in the closed neighbourhood of the second vertex. -/
 def hit (p q : Cell) : Prop := p=q ∨ adjacent p q
 
-end M11Geometry
+end PerforatedGridProofGeometry
 
-namespace M11FrameSpec
-open M11Geometry
+namespace PerforatedGridProofFrameSpec
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(1,0),(1,2),(1,7),(2,0),(2,2),(2,4),(2,7),(3,0),(3,2),(3,3),(3,4),(3,5),(3,7),(4,0),(4,3),(4,4),(4,7),(5,0),(5,7),(6,0),(6,1),(6,2),(6,3),(6,4),(6,5),(6,6),(6,7)}
 def graph : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (D : Finset Cell) : Prop := ∀ p∈graph, ∃ q∈D,p=q ∨ adjacent p q
@@ -49,6 +49,6 @@ theorem main :
     (∃ D : Finset Cell,D⊆graph ∧ dominates D ∧ independent D ∧ D.card=75) ∧
     (∀ D : Finset Cell,D⊆graph → dominates D → independent D → 75≤D.card) := by
   sorry -- statement-only challenge
-end M11FrameSpec
+end PerforatedGridProofFrameSpec
 
 end

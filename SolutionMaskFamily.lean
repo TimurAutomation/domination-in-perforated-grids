@@ -4,8 +4,8 @@ public import MaskGapFamily
 
 @[expose] public section
 
-namespace M11FamilySpec
-open M11Geometry
+namespace PerforatedGridProofFamilySpec
+open PerforatedGridProofGeometry
 def H : Finset Cell := {(0,0),(0,2),(1,0),(1,1),(1,2),(1,3),(2,1),(2,2)}
 def shiftCell (d : Int) (p : Cell) : Cell := (p.1+d,p.2)
 def shiftSet (d : Int) (V : Finset Cell) : Finset Cell := V.image (shiftCell d)
@@ -17,20 +17,20 @@ def feasible (V D : Finset Cell) (ind : Bool) : Prop :=
 def minimum (V : Finset Cell) (ind : Bool) (k : Nat) : Prop :=
   (∃ D : Finset Cell,feasible V D ind ∧ D.card=k) ∧
   (∀ D : Finset Cell,feasible V D ind → k≤D.card)
-theorem copies_eq (n : Nat) : copies n = M11MaskComponents.copies n := by
+theorem copies_eq (n : Nat) : copies n = PerforatedGridProofMaskComponents.copies n := by
   induction n with
   | zero => rfl
   | succ n ih =>
     change copies n ∪ shiftSet (5*(n:Int)) H =
-      M11MaskComponents.copies n ∪ M11MaskComponents.shiftSet (5*(n:Int)) M11MaskGap.H
+      PerforatedGridProofMaskComponents.copies n ∪ PerforatedGridProofMaskComponents.shiftSet (5*(n:Int)) PerforatedGridProofMaskGap.H
     rw [ih]
     rfl
 theorem main (n : Nat) :
     minimum (graph (copies n)) false (19*n) ∧
     minimum (graph (copies n)) true (20*n) := by
   rw [copies_eq]
-  exact M11MaskComponents.exact_family n
+  exact PerforatedGridProofMaskComponents.exact_family n
 #print axioms main
-end M11FamilySpec
+end PerforatedGridProofFamilySpec
 
 end

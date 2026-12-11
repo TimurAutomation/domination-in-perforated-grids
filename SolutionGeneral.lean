@@ -4,8 +4,8 @@ public import Generalization
 
 @[expose] public section
 
-namespace M11GSpec
-open M11Geometry
+namespace PerforatedGridProofGSpec
+open PerforatedGridProofGeometry
 
 def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell
 def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q
@@ -29,9 +29,9 @@ theorem main (H : Finset Cell) (w h : Nat)
       (src (mirror H h)).card+(dst (mirror H h)).card=2) :
     (∀ D : Finset Cell, D⊆graph H → dominates H D → 2*H.card+2≤D.card) ∧
     ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=2*H.card+2 := by
-  exact M11General.frame_exact_either H w h ⟨hw,hh,bounds,border⟩ holes extrema
+  exact PerforatedGridProofGeneral.frame_exact_either H w h ⟨hw,hh,bounds,border⟩ holes extrema
 
 #print axioms main
-end M11GSpec
+end PerforatedGridProofGSpec
 
 end

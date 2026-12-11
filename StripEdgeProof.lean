@@ -4,8 +4,8 @@ public import StripPlain
 
 @[expose] public section
 
-namespace M11StripEdgeProof
-open M11Strip M11StripRows M11StripTable M11StripBits M11StripTrace M11StripEnum
+namespace PerforatedGridProofStripEdgeProof
+open PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripTable PerforatedGridProofStripBits PerforatedGridProofStripTrace PerforatedGridProofStripEnum
 
 /-- Distinct input choices cannot produce duplicate output-choice keys. -/
 theorem filterMap_key_nodup {α β : Type} (xs : List α) (f : α→Option β) (g : β→α)
@@ -66,6 +66,6 @@ theorem edge_legal (W row next : Nat) (ind : Bool) (norm : Int) (p q : Key) (c :
 
 #print axioms edge_choice_nodup
 #print axioms edge_legal
-end M11StripEdgeProof
+end PerforatedGridProofStripEdgeProof
 
 end

@@ -4,12 +4,12 @@ public import FrameADDBase
 
 @[expose] public section
 
-namespace M11FrameADDI
-open M11Geometry M11General M11DecisionElim
+namespace PerforatedGridProofFrameADDI
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 set_option linter.unusedSimpArgs false
-open M11FrameADD
+open PerforatedGridProofFrameADD
 def cs0 : List Constraint := [.cover 0 [0,19,28],.cover 19 [0,19,171],.cover 171 [19,88,171,172],.cover 172 [37,171,172,173],.cover 37 [37,172,175],.cover 175 [37,136,175,176],.cover 176 [39,175,176,177],.cover 39 [39,176,180],.cover 180 [39,137,180,181],.cover 181 [40,180,181,182]]
 theorem valid0 : ∀ c∈cs0,validConstraint vs true c := by decide +kernel
 def cs1 : List Constraint := [.cover 40 [40,181,185],.cover 185 [40,138,185,186],.cover 186 [42,185,186,187],.cover 42 [42,186,190],.cover 190 [42,139,190,191],.cover 191 [44,190,191,192],.cover 44 [44,191,195],.cover 195 [44,140,195,196],.cover 196 [46,195,196,197],.cover 46 [46,154,196]]
@@ -157,6 +157,6 @@ theorem valid : ∀ c∈cs,validConstraint vs true c := by
   exact (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ (joinValid _ _ valid0 valid1) valid2) valid3) valid4) valid5) valid6) valid7) valid8) valid9) valid10) valid11) valid12) valid13) valid14) valid15) valid16) valid17) valid18) valid19) valid20) valid21) valid22) valid23) valid24) valid25) valid26) valid27) valid28) valid29) valid30) valid31) valid32) valid33) valid34) valid35) valid36) valid37) valid38) valid39) valid40) valid41) valid42) valid43) valid44) valid45) valid46) valid47) valid48) valid49) valid50) valid51) valid52) valid53) valid54) valid55) valid56) valid57) valid58) valid59) valid60) valid61) valid62) valid63) valid64) valid65) valid66)
 def input (i : Nat) : Cert (base vs cs) := Cert.input _ i
 #print axioms valid
-end M11FrameADDI
+end PerforatedGridProofFrameADDI
 
 end

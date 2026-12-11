@@ -1,6 +1,6 @@
 # 穿孔块网格图的支配与计数
 
-**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI](https://doi.org/10.5281/zenodo.24794960)
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [第4版 · 2026年12月12日 · DOI](https://doi.org/10.5281/zenodo.25085095)
 
 [English](README.en.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Español](README.es.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 
@@ -47,7 +47,7 @@ $$
 对于完整框架，有 $\gamma\ge2B+1$。若每对相对的极端角中均有一个受阻角（向内的对角块缺失），则 $\gamma\ge2B+2$。在上述受阻角条件下，若 $\min(s+t,s'+t')=2$，则 $\gamma=i=2B+2$。
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66)
+形式化目标: [Lean](../../SolutionGeneral.lean#L21-L34), [Lean](../../SolutionFrontier.lean#L17-L32), [Lean](../../SolutionResidual.lean#L48-L66)
 
 ### 3. 对角极值唯一时的阶梯判据
 
@@ -57,7 +57,7 @@ $$
 设完整框架在每个对角方向上恰有一个源点和一个汇点。则 $\gamma=i\in\{2B+1,2B+2\}$，且 $\gamma=i=2B+1$ 当且仅当 4 个归一化阶梯方向中至少一个是可行的。
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52)
+形式化目标: [Lean](../../SolutionMask.lean#L37-L52)
 
 ### 4. 矩形的精确支配数
 
@@ -72,7 +72,7 @@ $$
 $$
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化目标: [Lean](../../SolutionRect.lean#L11-L19)
 
 ### 5. 精确逐行转移与计数
 
@@ -82,7 +82,7 @@ $$
 对于位于非负坐标的 $w$ 乘 $h$ 矩形内且满足 $w\ge0$、$h>0$ 的任意有限粗网格掩模，可执行的逐行转移算法返回一对 (k,c)，其中 k 是普通或独立支配模式下的精确最小值，c 是达到该最小值的原图顶点子集的数量。不需要框架或连通性的假设。返回的最小值可以达到，不存在更小的可行集合，返回的计数恰为最小集的数量。这是精确算法，而非普遍的闭式公式，也不声称宽度变化时具有多项式时间复杂度。
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52)
+形式化目标: [Lean](../../SolutionMaskTransfer.lean#L27-L52)
 
 ### 6. 固定宽度下无界的加性差距
 
@@ -101,7 +101,7 @@ $$
 因此 $i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2$。
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16)
+形式化目标: [Lean](../../SolutionConnectedFrame.lean#L9-L16)
 
 ### 7. 近正方形矩形的最小独立支配集计数
 
@@ -111,7 +111,7 @@ $$
 对完整的 $m$ 乘 $m$ 矩形，$m\ge3$，有 $c_i=8m-12$。对 $m$ 乘 $(m+1)$ 的矩形，$m\ge3$，有 $c_i=4m-4$。这里 $w,h$ 是两个粗网格尺寸，由 定理4 得最优基数为 $2wh+1$。
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化目标: [Lean](../../SolutionCount.lean#L14-L21), [Lean](../../SolutionRect.lean#L11-L19)
 
 ### 8. 宽度三时的计数稳定性
 
@@ -126,7 +126,7 @@ $$
 | 独立 | $h\geq6$ | $6h+2$ | 1152 |
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28)
+形式化目标: [Lean](../../SolutionStripE.lean#L24-L28)
 
 ### 9. 窄条带的精确稳定计数
 
@@ -144,7 +144,7 @@ $$
 | 4 | 独立 | $h\geq7$ | $8h+2$ | 4608 |
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26)
+形式化目标: [Lean](../../SolutionStripG.lean#L25-L48), [Lean](../../SolutionStripG4.lean#L23-L26)
 
 ### 10. 宽度四时的指数增长
 
@@ -154,7 +154,7 @@ $$
 对于粗网格宽度为 4 的完整矩形以及每个 $h\ge8$，普通最小支配子集的数量至少为 $2^{\lfloor(h-8)/3\rfloor}$。
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化目标: [Lean](../../SolutionStripG.lean#L25-L48), [Lean](../../SolutionRect.lean#L11-L19)
 
 ### 11. 周期穿孔国王图条带的精确最小值和计数
 
@@ -172,5 +172,5 @@ $$
 且每个最小支配集均为独立集。
 
 
-形式化目标: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29)
+形式化目标: [Lean](../../SolutionKing.lean#L18-L29)
 

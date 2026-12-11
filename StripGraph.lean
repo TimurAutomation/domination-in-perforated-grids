@@ -4,8 +4,8 @@ public import StripIndex
 
 @[expose] public section
 
-namespace M11StripGraph
-open M11Geometry M11General M11Strip M11StripRows M11StripDP M11StripBridge M11StripTrace M11StripBits M11StripHistory M11StripIndex M11StripEdgeProof M11StripTable
+namespace PerforatedGridProofStripGraph
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripDP PerforatedGridProofStripBridge PerforatedGridProofStripTrace PerforatedGridProofStripBits PerforatedGridProofStripHistory PerforatedGridProofStripIndex PerforatedGridProofStripEdgeProof PerforatedGridProofStripTable
 
 def vertices (w h : Nat) : Finset Cell :=
   assemble (3*h) (fun i=>bits (3*w) (rowMask w i))
@@ -205,6 +205,6 @@ theorem path_cover_valid (w : Nat) (ind : Bool) (h : Nat) (es : List Edge) (hh:0
 #print axioms vertices_original
 #print axioms path_legal
 #print axioms path_cover_valid
-end M11StripGraph
+end PerforatedGridProofStripGraph
 
 end

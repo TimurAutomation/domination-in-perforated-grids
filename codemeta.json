@@ -2,9 +2,9 @@
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "name": "Domination in Perforated Block Grids",
-  "description": "Formal Lean development and finite reproducibility tools for the consolidated research. The paper uses CC BY 4.0; original software and Lean source use Apache-2.0, with upstream terms retained. Software version and commit refer to the public v3 proof snapshot.",
+  "description": "Normalized Lean formalization accompanying version 4.",
   "codeRepository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
-  "version": "v3",
+  "version": "4",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": [
     {
@@ -51,9 +51,7 @@
   "citation": {
     "@type": "ScholarlyArticle",
     "name": "Domination and Enumeration in Perforated Block Grids",
-    "identifier": "10.5281/zenodo.24794960",
-    "url": "https://doi.org/10.5281/zenodo.24794960",
-    "version": "v3",
+    "version": "4",
     "author": [
       {
         "@type": "Person",
@@ -67,17 +65,15 @@
       "en",
       "ru"
     ],
-    "license": "https://creativecommons.org/licenses/by/4.0/"
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "identifier": "10.5281/zenodo.25085095",
+    "url": "https://doi.org/10.5281/zenodo.25085095"
   },
-  "downloadUrl": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/domination-source-v3.zip",
-  "datePublished": "2026-12-03",
   "developmentStatus": "https://www.repostatus.org/#active",
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "Domination and Enumeration in Perforated Block Grids",
-    "identifier": "10.5281/zenodo.24794960",
-    "url": "https://doi.org/10.5281/zenodo.24794960",
-    "version": "v3",
+    "version": "4",
     "author": [
       {
         "@type": "Person",
@@ -91,6 +87,9 @@
       "en",
       "ru"
     ],
-    "license": "https://creativecommons.org/licenses/by/4.0/"
-  }
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "identifier": "10.5281/zenodo.25085095",
+    "url": "https://doi.org/10.5281/zenodo.25085095"
+  },
+  "dateModified": "2026-12-12"
 }

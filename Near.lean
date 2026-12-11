@@ -4,8 +4,8 @@ public import Counting
 
 @[expose] public section
 
-namespace M11Near
-open M11Geometry M11General M11Frontier M11Counting
+namespace PerforatedGridProofNear
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting
 
 -- One corner and one additional cell per block, and the single extra north port at B_0.
 def first (p : Cell) : Cell :=
@@ -615,6 +615,6 @@ theorem full_rectangle_exact (H : Finset Cell) (w h : Nat) (F : Frame H w h)
 
 #print axioms full_rectangle_exact
 
-end M11Near
+end PerforatedGridProofNear
 
 end

@@ -1,0 +1,20 @@
+{
+  "title": "Domination and Enumeration in Perforated Block Grids",
+  "abstract": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let B be the number of blocks and let γ,i denote the ordinary and independent domination numbers. For full w-by-h rectangles, w,h≥3, both numbers equal 2wh+1 when |w-h|≤1, and 2wh+2 otherwise. A staircase criterion characterizes equality at 2B+1 for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies i-γ≥⌈ n/2⌉-2 for every n≥1. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full m-by-m and m-by-(m+1) rectangles, m≥3, the numbers of minimum independent dominating sets are 8m-12 and 4m-4, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least 2^(⌊(h-8)/3⌋) for h≥8. Separately, a three-column perforated king strip of height 3h has γ=i=h+1 and exactly max(2,h) minimum sets in each mode, h≥1. The proofs combine structural arguments with exact finite computations.",
+  "authors": [
+    {
+      "name": "Timur Bakhodirkhodzhaev"
+    }
+  ],
+  "rights": {
+    "original_software": "Apache-2.0"
+  },
+  "msc2020": [
+    "05C69"
+  ],
+  "version": "4",
+  "concept_doi": "10.5281/zenodo.24699662",
+  "doi": "10.5281/zenodo.25085095",
+  "previous_version_doi": "10.5281/zenodo.24794960",
+  "publication_status": "preprint"
+}

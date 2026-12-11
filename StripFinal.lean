@@ -5,8 +5,8 @@ public import Mathlib.Data.Finset.Powerset
 
 @[expose] public section
 
-namespace M11StripFinal
-open M11Geometry M11General M11Strip M11StripRows M11StripDP M11StripBridge M11StripTrace M11StripBits M11StripHistory M11StripIndex M11StripEdgeProof M11StripGraph M11StripInverse M11StripTable M11StripEnum
+namespace PerforatedGridProofStripFinal
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofStrip PerforatedGridProofStripRows PerforatedGridProofStripDP PerforatedGridProofStripBridge PerforatedGridProofStripTrace PerforatedGridProofStripBits PerforatedGridProofStripHistory PerforatedGridProofStripIndex PerforatedGridProofStripEdgeProof PerforatedGridProofStripGraph PerforatedGridProofStripInverse PerforatedGridProofStripTable PerforatedGridProofStripEnum
 
 theorem edge_sum (es : List Edge) :
     (es.map Prod.snd).sum=∑ i ∈ Finset.range es.length,(atEdge es i).2 := by
@@ -174,6 +174,6 @@ theorem graph_optimum (w h : Nat) (ind : Bool) (hh:0<h) (c : Int) (n : Nat)
 #print axioms coverList_finset
 #print axioms graph_score_exact
 #print axioms graph_optimum
-end M11StripFinal
+end PerforatedGridProofStripFinal
 
 end

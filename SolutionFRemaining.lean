@@ -5,7 +5,7 @@ public import SolutionMaskFamily
 
 @[expose] public section
 
-#print axioms M11GapCountSpec.main
-#print axioms M11FamilySpec.main
+#print axioms PerforatedGridProofGapCountSpec.main
+#print axioms PerforatedGridProofFamilySpec.main
 
 end

@@ -6,8 +6,8 @@ public import Std.Data.HashMap
 
 @[expose] public section
 
-namespace M11StripRows
-open M11Geometry M11General M11Frontier M11Strip
+namespace PerforatedGridProofStripRows
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofStrip
 
 /-- Pending domination after completing a row: self, horizontal neighbors and
     preceding row have been checked, but not the following row. -/
@@ -149,16 +149,16 @@ def check (w : Nat) (ind : Bool) (first last expectedStates expectedCount : Nat)
 #print axioms domination_rows
 #print axioms independence_rows
 #print axioms full_row_shape
-end M11StripRows
+end PerforatedGridProofStripRows
 
 def main (args : List String) : IO Unit := do
   if args.contains "narrow" then
-    M11StripRows.check 1 true 4 5 10 18
-    M11StripRows.check 1 false 4 5 13 98
-    M11StripRows.check 2 true 5 6 55 128
-    M11StripRows.check 2 false 7 8 139 992
+    PerforatedGridProofStripRows.check 1 true 4 5 10 18
+    PerforatedGridProofStripRows.check 1 false 4 5 13 98
+    PerforatedGridProofStripRows.check 2 true 5 6 55 128
+    PerforatedGridProofStripRows.check 2 false 7 8 139 992
   else
-    M11StripRows.check 3 true 7 8 325 1152
-    M11StripRows.check 3 false 9 10 1490 7098
+    PerforatedGridProofStripRows.check 3 true 7 8 325 1152
+    PerforatedGridProofStripRows.check 3 false 9 10 1490 7098
 
 end

@@ -4,8 +4,8 @@ public import KingExact
 
 @[expose] public section
 
-namespace M11KingSpec
-open M11Geometry
+namespace PerforatedGridProofKingSpec
+open PerforatedGridProofGeometry
 
 def touches (p q : Cell) : Prop :=
   (p.1≤q.1+1 ∧ q.1≤p.1+1) ∧ (p.2≤q.2+1 ∧ q.2≤p.2+1)
@@ -20,13 +20,13 @@ theorem main (h : Nat) (hh:0<h) (G : Finset Cell)
     (∃ D : Finset Cell,D⊆G ∧ dominates G D ∧ separated D ∧ D.card=h+1) ∧
     (∀ D : Finset Cell,D⊆G → dominates G D → h+1≤D.card) ∧
     (∀ D∈optima G h,separated D) ∧ (optima G h).card=max 2 h := by
-  have e:G=M11King.V h := by
+  have e:G=PerforatedGridProofKing.V h := by
     ext p
     rcases p with ⟨x,y⟩
-    rw [shape,M11King.V_mem]
+    rw [shape,PerforatedGridProofKing.V_mem]
   subst G
-  exact M11King.exact_king h hh
+  exact PerforatedGridProofKing.exact_king h hh
 #print axioms main
-end M11KingSpec
+end PerforatedGridProofKingSpec
 
 end

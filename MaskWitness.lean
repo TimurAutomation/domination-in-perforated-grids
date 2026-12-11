@@ -4,8 +4,8 @@ public import MaskClassifier
 
 @[expose] public section
 
-namespace M11MaskClassifier
-open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity
+namespace PerforatedGridProofMaskClassifier
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear PerforatedGridProofCountRigidity
 
 /-- Local cell membership for the constructed cover. -/
 theorem coverAt_local (H : Finset Cell) (k : Nat) (path : pathCell kâˆˆH)
@@ -248,6 +248,6 @@ theorem coverAt_dominates_local (H : Finset Cell) (k : Nat) (path : pathCell kâˆ
 
 #print axioms coverAt_dominates_local
 
-end M11MaskClassifier
+end PerforatedGridProofMaskClassifier
 
 end

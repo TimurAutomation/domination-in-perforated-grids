@@ -5,8 +5,8 @@ public import StripIndexed3OData29
 
 @[expose] public section
 
-namespace M11StripIndexed3O
-open M11StripTable M11StripEnum M11StripTrie M11StripBuckets M11StripPrecompute M11StripIndexed M11StripResults M11Geometry
+namespace PerforatedGridProofStripIndexed3O
+open PerforatedGridProofStripTable PerforatedGridProofStripEnum PerforatedGridProofStripTrie PerforatedGridProofStripBuckets PerforatedGridProofStripPrecompute PerforatedGridProofStripIndexed PerforatedGridProofStripResults PerforatedGridProofGeometry
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 
@@ -44,11 +44,11 @@ theorem local28 : compactStep 9 365 511 false 0 gs28=s29 := by
   rw [opt28]
   simp only [List.flatMap_append, part28_0, part28_1, part28_2, part28_3, part28_4, part28_5, part28_6, part28_7]
   exact out_eq28
-theorem step28 (q:M11StripRows.Key) : get (step 9 365 511 false 0 s28) q=get s29 q := by
+theorem step28 (q:PerforatedGridProofStripRows.Key) : get (step 9 365 511 false 0 s28) q=get s29 q := by
   have h:=compact_exact_pack 9 365 511 false 0 gs28 s28 groupsGood28 groupsPerm28 q
   rw [local28] at h
   exact h.symm
 #print axioms step28
-end M11StripIndexed3O
+end PerforatedGridProofStripIndexed3O
 
 end

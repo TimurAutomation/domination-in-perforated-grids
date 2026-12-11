@@ -4,8 +4,8 @@ public import MaskGlobal
 
 @[expose] public section
 
-namespace M11Residual
-open M11Geometry M11General M11Frontier M11Counting M11Near M11CountRigidity M11MaskClassifier
+namespace PerforatedGridProofResidual
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofFrontier PerforatedGridProofCounting PerforatedGridProofNear PerforatedGridProofCountRigidity PerforatedGridProofMaskClassifier
 
 def GoodOrientation (H : Finset Cell) (w h : Nat) (fx sw : Bool) : Prop :=
     sources (oriented H w h fx sw)={(0,0)} ∧
@@ -142,6 +142,6 @@ theorem leaf_north_excludes (H D : Finset Cell) (w h : Nat) (F : Frame H w h)
 #print axioms tight_no_inner
 #print axioms leaf_north_excludes
 
-end M11Residual
+end PerforatedGridProofResidual
 
 end

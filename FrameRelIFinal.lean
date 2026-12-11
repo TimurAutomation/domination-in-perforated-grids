@@ -4,12 +4,12 @@ public import FrameRelI60
 
 @[expose] public section
 
-namespace M11FrameADDI
-open M11Geometry M11General M11DecisionElim
+namespace PerforatedGridProofFrameADDI
+open PerforatedGridProofGeometry PerforatedGridProofGeneral PerforatedGridProofDecisionElim
 set_option maxRecDepth 32768
 set_option maxHeartbeats 18000000
 set_option linter.unusedSimpArgs false
-open M11FrameADD
+open PerforatedGridProofFrameADD
 theorem numeric : g280.tree=.leaf 75 := by decide +kernel
 def partitionSort : Nat → Nat → List Nat → List Nat
   | 0, _, xs => xs
@@ -37,6 +37,6 @@ theorem lower : ∀ D : Finset Cell,D⊆block H → dominatesMask H D →
     (true=true → independent D) → 75≤D.card :=
   graph_lower vs H true nd graphEq cs valid g280 75 numeric accounting
 #print axioms lower
-end M11FrameADDI
+end PerforatedGridProofFrameADDI
 
 end

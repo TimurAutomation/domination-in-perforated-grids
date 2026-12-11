@@ -5,8 +5,8 @@ public import ConnectedFrameCard
 
 @[expose] public section
 
-namespace M11ConnectedFrame
-open M11Geometry M11General
+namespace PerforatedGridProofConnectedFrame
+open PerforatedGridProofGeometry PerforatedGridProofGeneral
 set_option maxHeartbeats 60000
 set_option linter.all false
 set_option maxRecDepth 512
@@ -33,7 +33,7 @@ theorem perimeter_cover_card (n : Nat) :
   omega
 
 def moduleWitness (j : Nat) : Finset Cell :=
-  moved 6 (3*start j) M11FrameGap.ordinary
+  moved 6 (3*start j) PerforatedGridProofFrameGap.ordinary
 def allWitness (n : Nat) : Finset Cell :=
   (Finset.range n).biUnion moduleWitness
 noncomputable def witness (n : Nat) : Finset Cell :=
@@ -56,11 +56,11 @@ theorem moved_dom (a b : Int) (H D : Finset Cell) (h:dominatesMask H D) :
 
 theorem moduleWitness_sub (j : Nat) : moduleWitness j⊆block (module j) := by
   rw [moduleWitness,module,moved_block]
-  exact moved_mono 6 (3*start j) M11FrameGap.ordinary (block M11FrameGap.H) M11FrameGap.ordinary_witness.1
+  exact moved_mono 6 (3*start j) PerforatedGridProofFrameGap.ordinary (block PerforatedGridProofFrameGap.H) PerforatedGridProofFrameGap.ordinary_witness.1
 
 theorem moduleWitness_dom (j : Nat) : dominatesMask (module j) (moduleWitness j) := by
   unfold module moduleWitness
-  exact moved_dom 2 (start j) M11FrameGap.H M11FrameGap.ordinary M11FrameGap.ordinary_witness.2.1
+  exact moved_dom 2 (start j) PerforatedGridProofFrameGap.H PerforatedGridProofFrameGap.ordinary PerforatedGridProofFrameGap.ordinary_witness.2.1
 
 theorem perimeter_sub (n : Nat) : perimeter n⊆family n :=
   Finset.subset_union_left.trans (remainder_sub n)
@@ -88,7 +88,7 @@ theorem witness_card (n : Nat) : (witness n).card≤116*n+46 := by
     unfold allWitness
     calc
       _ ≤ ∑ j ∈ Finset.range n, (moduleWitness j).card := Finset.card_biUnion_le
-      _ = 74*n := by simp [moduleWitness,moved_card,M11FrameGap.ordinary_witness.2.2,Nat.mul_comm]
+      _ = 74*n := by simp [moduleWitness,moved_card,PerforatedGridProofFrameGap.ordinary_witness.2.2,Nat.mul_comm]
   have hc : (layer (connectors n) diagonalOffsets).card=2*n := by
     rw [layer_card _ _ diagonal_bounded,connectors_card]
     have h:diagonalOffsets.card=2 := by decide
@@ -143,7 +143,7 @@ theorem connector_dom (n j : Nat) (hj:j<n) (x y : Int)
     apply Finset.mem_biUnion.mpr
     refine ⟨j,Finset.mem_range.mpr hj,?_⟩
     apply Finset.mem_image.mpr
-    refine ⟨(0,5),by simp [M11FrameGap.ordinary],?_⟩
+    refine ⟨(0,5),by simp [PerforatedGridProofFrameGap.ordinary],?_⟩
     simp [move,b] <;> omega
   have hx' : 3≤x ∧ x≤5 := by omega
   have hy' : b≤y ∧ y≤b+2 := by dsimp [b]; omega
@@ -186,6 +186,6 @@ theorem family_upper (n : Nat) : ∃ D : Finset Cell,D⊆block (family n) ∧
   ⟨witness n,witness_subset n,witness_dom n,witness_card n⟩
 
 #print axioms family_upper
-end M11ConnectedFrame
+end PerforatedGridProofConnectedFrame
 
 end
