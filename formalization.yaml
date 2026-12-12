@@ -26,6 +26,7 @@ project:
 sources:
 - title: Domination and Enumeration in Perforated Block Grids
   authors: *id001
+  id: https://doi.org/10.5281/zenodo.25085095
   type: article
   relationship: formalizes
 classification:
@@ -100,4 +101,18 @@ status:
     file: SolutionAll.lean
     comparator_config: verification/comparator.json
 fidelity:
-  divergences: No new mathematical claims are introduced by metadata projection.
+  divergences: >-
+    The 17 compared declarations and the 11 paper theorems are not in one-to-one
+    correspondence. Paper Theorem 1 has an analytical proof and supporting Lean
+    lemmas, but no separate whole-theorem Comparator target. Theorem 2 is covered
+    by scoped frame and residual results. The connected-family result gives bounds
+    on the minima and hence a lower bound on their gap, not exact minima. The count
+    target for full rectangles counts independent dominating subsets of size 2B+1;
+    optimality in near-square cases comes from the rectangle result, and zero in
+    elongated rectangles does not count their true minima. The arbitrary finite mask
+    algorithm is an exact recurrence, not a polynomial-time claim for varying width.
+    The periodic king graph is a separate adjacency model. The Sierpinski carpet
+    formula is a known baseline, not a novelty claim. See
+    publication/FORMAL-STATEMENT-INDEX.md for every target's hypotheses and scope.
+    The recorded LeanChecker and NanoDa acceptance concerns unchanged version 4
+    proof sources and configuration, not a new Palomar verification or human peer review.

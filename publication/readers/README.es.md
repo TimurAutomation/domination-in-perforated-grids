@@ -23,7 +23,7 @@ Definiciones: $B=|H|$ cuenta las celdas de la rejilla de bloques. Un marco compl
 
 ## Índice de teoremas
 
-Los enunciados corresponden al original v3. Consúltense sus definiciones y notación; los enlaces a objetivos formales no implican que cada teorema completo constituya un único objetivo comparado.
+Los enunciados de v3 se mantienen en v4. Consúltense sus definiciones y notación; los enlaces a objetivos formales no implican que cada teorema completo constituya un único objetivo comparado.
 
 ### 1. Cotas de dominación
 

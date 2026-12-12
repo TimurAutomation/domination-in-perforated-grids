@@ -23,7 +23,7 @@ Definitions: $B=|H|$ counts coarse cells. A complete frame contains the entire b
 
 ## Theorem index
 
-Exact statements from v3. Definitions and notation are in the canonical article; linked formal targets do not imply that each whole theorem is a single compared declaration.
+Exact statements retained in v4 from v3. Definitions and notation are in the canonical article; linked formal targets do not imply that each whole theorem is a single compared declaration.
 
 ### 1. Bounds for domination and independent domination
 

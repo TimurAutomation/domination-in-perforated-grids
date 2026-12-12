@@ -49,7 +49,9 @@ FULL_VERIFICATION_PASS: 390/390 locked Lean sources; 17 configured formal target
 
 Publication metadata updated for version 4; the exact accepted Lean source lock and Comparator configurations remain unchanged. Historical independent-kernel and dependency-graph results are not newly claimed for this packet.
 
-The [formal statement index](publication/FORMAL-STATEMENT-INDEX.md) and [finite census](publication/census/README.md) distinguish formal, analytic and finite evidence. This work was carried out with substantial assistance from GPT-6.2.
+The [formal statement index](publication/FORMAL-STATEMENT-INDEX.md) gives the mathematical content and hypotheses of all 17 compared targets and their correspondence to the 11 paper theorems. In particular, Theorem 1 has no separate whole-theorem Comparator target, Theorem 2 has scoped targets, and the connected-family gap is a bound rather than exact minima. The [finite census](publication/census/README.md) is distinct evidence. This work was carried out with substantial assistance from GPT-6.2.
+
+The GitHub documentation update leaves the [published v4 snapshot](https://github.com/TimurAutomation/domination-in-perforated-grids/tree/207234081d7e02f849fc1653654dab78e98ed588), its source lock, exports and DOI unchanged. Palomar verification and registration are separate and have not been obtained.
 
 ## Reproduce the finite mathematics without Lean
 
@@ -61,7 +63,7 @@ Use the pinned Lean and Mathlib environment with the current configuration and e
 
 ## Citation and machine-readable discovery
 
-Use [CITATION.cff](CITATION.cff) for the preferred manuscript citation and [CodeMeta](codemeta.json) for research-software metadata. Author: [ORCID 0009-0009-0068-8582](https://orcid.org/0009-0009-0068-8582). The existing public research release is [v3](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3). For checked formal targets and reproducibility scope see the [maintainer verification summary](publication/verification-summary.json) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md). The summary is not a signed build attestation or independent peer review. Earlier DOI records identify earlier manuscripts; cite the exact work used.
+Use [CITATION.cff](CITATION.cff) for the preferred manuscript citation and [CodeMeta](codemeta.json) for research-software metadata. Author: [ORCID 0009-0009-0068-8582](https://orcid.org/0009-0009-0068-8582). The current manuscript release is [v4](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4); [v3](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3) is historical. For checked formal targets and reproducibility scope see the [maintainer verification summary](publication/verification-summary.json) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md). The summary is not a signed build attestation or independent peer review. Earlier DOI records identify earlier manuscripts; cite the exact work used.
 
 ## Attribution and license
 
