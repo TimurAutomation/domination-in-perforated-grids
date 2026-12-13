@@ -1,8 +1,8 @@
 # Domination and Enumeration in Perforated Block Grids
 
-**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI: 10.5281/zenodo.25085095](https://doi.org/10.5281/zenodo.25085095)
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI](https://doi.org/10.5281/zenodo.25166348) · [Research page](https://timurautomation.github.io/mathematical-proofs/domination/) · [Release v4.0.1](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4.0.1)
 
-Version 4 · 12 December 2026
+Version 4.0.1 · 13 December 2026
 
 This work studies domination, independent domination and the number of minimum dominating sets in finite perforated block grids. Each occupied coarse cell is replaced by an eight-vertex ring. The original Sierpinski-carpet formula (OEIS A291775) is a known baseline; the contribution concerns its extension to broader graph families.
 
@@ -36,7 +36,7 @@ See the paper for precise hypotheses and proofs.
 
 ## Normalized proof — 11 December 2026
 
-Version 4 (12 December 2026). Concept DOI: [10.5281/zenodo.24699662](https://doi.org/10.5281/zenodo.24699662); previous published version: [10.5281/zenodo.24794960](https://doi.org/10.5281/zenodo.24794960). DOI: [10.5281/zenodo.25085095](https://doi.org/10.5281/zenodo.25085095). No mathematical statement changed.
+Version 4.0.1 (13 December 2026). Concept [DOI](https://doi.org/10.5281/zenodo.24699662); previous published version: [DOI](https://doi.org/10.5281/zenodo.25085095). [DOI](https://doi.org/10.5281/zenodo.25166348). No mathematical statement changed.
 
 FULL_VERIFICATION_PASS: 390/390 locked Lean sources; 17 configured formal target(s); three Comparator outcomes (positive accepted, wrong statement and admitted proof rejected). The existing stock and NanoDa acceptance is reused without a new replay. The challenge/control holes are intentional and are not dependencies of the proved entry point.
 
@@ -45,13 +45,13 @@ FULL_VERIFICATION_PASS: 390/390 locked Lean sources; 17 configured formal target
 - Configuration: [verification/comparator.json](verification/comparator.json)
 - [Exact source lock](source-lock.json)
 - [Verification receipt and export manifest](publication/verification-summary.json)
-- Companion archive: Domination-Proof-Exports-v4.zip (SHA-256 9c51906fd082db0ab847762d3818d29f05d28412057894ca6cfcefbea1e9df29).
+- Companion archive: [Proof exports](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Domination-Proof-Exports-v4.zip) (SHA-256 9c51906fd082db0ab847762d3818d29f05d28412057894ca6cfcefbea1e9df29).
 
-Publication metadata updated for version 4; the exact accepted Lean source lock and Comparator configurations remain unchanged. Historical independent-kernel and dependency-graph results are not newly claimed for this packet.
+Publication metadata updated for version 4.0.1; the exact accepted Lean source lock and Comparator configurations remain unchanged. Historical independent-kernel and dependency-graph results are not newly claimed for this packet.
 
 The [formal statement index](publication/FORMAL-STATEMENT-INDEX.md) gives the mathematical content and hypotheses of all 17 compared targets and their correspondence to the 11 paper theorems. In particular, Theorem 1 has no separate whole-theorem Comparator target, Theorem 2 has scoped targets, and the connected-family gap is a bound rather than exact minima. The [finite census](publication/census/README.md) is distinct evidence. This work was carried out with substantial assistance from GPT-6.2.
 
-The GitHub documentation update leaves the [published v4 snapshot](https://github.com/TimurAutomation/domination-in-perforated-grids/tree/207234081d7e02f849fc1653654dab78e98ed588), its source lock, exports and DOI unchanged. Palomar verification and registration are separate and have not been obtained.
+The accepted proof remains byte-identical to the [published v4 snapshot](https://github.com/TimurAutomation/domination-in-perforated-grids/tree/207234081d7e02f849fc1653654dab78e98ed588), its source lock, exports and DOI unchanged. Palomar verification and registration are separate and have not been obtained.
 
 ## Reproduce the finite mathematics without Lean
 
@@ -63,7 +63,9 @@ Use the pinned Lean and Mathlib environment with the current configuration and e
 
 ## Citation and machine-readable discovery
 
-Use [CITATION.cff](CITATION.cff) for the preferred manuscript citation and [CodeMeta](codemeta.json) for research-software metadata. Author: [ORCID 0009-0009-0068-8582](https://orcid.org/0009-0009-0068-8582). The current manuscript release is [v4](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4); [v3](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3) is historical. For checked formal targets and reproducibility scope see the [maintainer verification summary](publication/verification-summary.json) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md). The summary is not a signed build attestation or independent peer review. Earlier DOI records identify earlier manuscripts; cite the exact work used.
+Use [CITATION.cff](CITATION.cff) for the preferred manuscript citation and [CodeMeta](codemeta.json) for research-software metadata. [BibTeX](publication/unified/citation.bib). Author: [ORCID](https://orcid.org/0009-0009-0068-8582). The current manuscript release is [v4.0.1](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4.0.1); [v4](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4) and [v3](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3) are historical. For checked formal targets and reproducibility scope see the [maintainer verification summary](publication/verification-summary.json) and [verification supplement](publication/VERIFICATION-SUPPLEMENT.md). The summary is not a signed build attestation or independent peer review. Earlier DOI records identify earlier manuscripts; cite the exact work used.
+
+[Source archive](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Domination-Source-v4.0.1.zip) · [Zenodo](https://zenodo.org/records/25166348)
 
 ## Attribution and license
 

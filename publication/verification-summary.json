@@ -91,14 +91,14 @@
     "scope": "Earlier immutable public release; not evidence of additional kernel runs for this candidate."
   },
   "published_manuscript": {
-    "version": "v3",
-    "doi": "10.5281/zenodo.24794960",
+    "version": "4",
+    "doi": "10.5281/zenodo.25085095",
     "concept_doi": "10.5281/zenodo.24699662",
     "pdf_tex_unchanged": false
   },
   "manuscript": {
-    "version": "4",
-    "doi": "10.5281/zenodo.25085095",
+    "version": "4.0.1",
+    "doi": "10.5281/zenodo.25166348",
     "concept_doi": "10.5281/zenodo.24699662",
     "manuscript_artifacts": [
       {
@@ -106,28 +106,16 @@
         "tex": "publication/ru/article.ru.tex",
         "pdf": "publication/ru/article.ru.pdf",
         "pages": 23,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "78264a383038f0d7c6469391555367084d41a8f3a2355f309b217445de2a7a87",
-        "pdf_sha256": "b8f640100dade64e8b3ca4ef03373c28ae2e7de788ddc191f1a3a33bba413abc"
+        "tex_sha256": "9604888452ec3d41957f0d3166f24e81725ea0e7d34fa1f3b54caa248742562e",
+        "pdf_sha256": "8b001fd96dc656328e0e7074163e5156cc4414412662ff3d2bd14c51cc306b42"
       },
       {
         "work": "Domination",
         "tex": "publication/unified/article.tex",
         "pdf": "publication/unified/article.pdf",
         "pages": 20,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6",
-        "pdf_sha256": "b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8"
+        "tex_sha256": "efb85243b28ededfea562ac176215e2fcae6b7f23d25472134f6648b9383894d",
+        "pdf_sha256": "67cbd6714fe460d8ce80530bf10a229afb3341be3b298b58a686a825f5ba7262"
       }
     ]
   }

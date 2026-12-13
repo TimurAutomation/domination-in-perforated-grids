@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: Cite the accompanying version 4 manuscript using the preferred citation.
+message: Cite the accompanying version 4.0.1 manuscript using the preferred citation.
 title: Domination and Enumeration in Perforated Block Grids
 type: software
 authors:
 - family-names: Bakhodirkhodzhaev
   given-names: Timur
   orcid: https://orcid.org/0009-0009-0068-8582
-version: '4'
+version: '4.0.1'
 repository-code: https://github.com/TimurAutomation/domination-in-perforated-grids
 license: Apache-2.0
 preferred-citation:
@@ -17,8 +17,8 @@ preferred-citation:
     given-names: Timur
     orcid: https://orcid.org/0009-0009-0068-8582
   year: 2026
-  version: '4'
-  notes: Version 4, 12 December 2026
+  version: '4.0.1'
+  notes: Version 4.0.1, 13 December 2026
   status: preprint
   abstract: 'Replace each occupied cell of a finite square grid by an eight-vertex
     cycle, joining neighboring blocks by three edges. Let B be the number of blocks
@@ -44,8 +44,8 @@ preferred-citation:
   - perforated block grids
   - minimum dominating sets
   - transfer matrices
-  doi: 10.5281/zenodo.25085095
-  url: https://doi.org/10.5281/zenodo.25085095
+  doi: 10.5281/zenodo.25166348
+  url: https://doi.org/10.5281/zenodo.25166348
 url: https://github.com/TimurAutomation/domination-in-perforated-grids
 keywords:
 - Graph theory

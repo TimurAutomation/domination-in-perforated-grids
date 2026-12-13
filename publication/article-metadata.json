@@ -139,11 +139,11 @@
     "tex_file": "unified/article.tex",
     "landing_file": "unified/index.html",
     "pages": 20,
-    "pdf_sha256": "b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8",
-    "tex_sha256": "37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6",
+    "pdf_sha256": "67cbd6714fe460d8ce80530bf10a229afb3341be3b298b58a686a825f5ba7262",
+    "tex_sha256": "efb85243b28ededfea562ac176215e2fcae6b7f23d25472134f6648b9383894d",
     "proof_commit": null,
-    "record_scope": "Version 4 of one consolidated article; earlier versions preserved.",
-    "citation_note": "Cite this single consolidated work using its DOI after registration. Historical source and version identifiers remain immutable.",
+    "record_scope": "Version 4.0.1 of one consolidated article; earlier versions preserved.",
+    "citation_note": "Cite this single consolidated work using its version DOI. Historical source and version identifiers remain immutable.",
     "authors": [
       {
         "given_name": "Timur",
@@ -152,17 +152,17 @@
       }
     ],
     "resource_type": "preprint",
-    "version": "4",
+    "version": "4.0.1",
     "manuscript_first_date": "2026-11-30",
-    "manuscript_revision_date": "2026-12-12",
+    "manuscript_revision_date": "2026-12-13",
     "publication_status": "Preprint",
-    "publication_date": null,
-    "doi": "10.5281/zenodo.25085095",
+    "publication_date": "2026-12-13",
+    "doi": "10.5281/zenodo.25166348",
     "license": "CC-BY-4.0",
     "peer_reviewed": false,
     "ai_assistance": "This work was carried out with substantial assistance from GPT-6.2.",
-    "citation": "Timur Bakhodirkhodzhaev. Domination and Enumeration in Perforated Block Grids. Version 4, 12 December 2026. DOI: 10.5281/zenodo.25085095.",
-    "bibtex": "@unpublished{Bakhodirkhodzhaev2026Domination,\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {{Domination and Enumeration in Perforated Block Grids}},\n  year = {2026},\n  note = {Version 4, 12 December 2026},\n  doi = {10.5281/zenodo.25085095},\n  url = {https://doi.org/10.5281/zenodo.25085095}\n}\n",
+    "citation": "Timur Bakhodirkhodzhaev. Domination and Enumeration in Perforated Block Grids. Version 4.0.1, 13 December 2026. DOI: 10.5281/zenodo.25166348.",
+    "bibtex": "@unpublished{Bakhodirkhodzhaev2026Domination,\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {{Domination and Enumeration in Perforated Block Grids}},\n  year = {2026},\n  note = {Version 4.0.1, 13 December 2026},\n  doi = {10.5281/zenodo.25166348},\n  url = {https://doi.org/10.5281/zenodo.25166348}\n}\n",
     "theorems": [
       {
         "number": "1",
@@ -180,13 +180,13 @@
         "number": "3",
         "page": 7,
         "label": "thm:staircase",
-        "russian_page": 9
+        "russian_page": 8
       },
       {
         "number": "4",
         "page": 9,
         "label": "thm:rect",
-        "russian_page": 10
+        "russian_page": 11
       },
       {
         "number": "5",
@@ -198,7 +198,7 @@
         "number": "6",
         "page": 12,
         "label": "thm:gap",
-        "russian_page": 15
+        "russian_page": 14
       },
       {
         "number": "7",
@@ -210,7 +210,7 @@
         "number": "8",
         "page": 16,
         "label": "thm:width-three",
-        "russian_page": 19
+        "russian_page": 18
       },
       {
         "number": "9",
@@ -228,10 +228,10 @@
         "number": "11",
         "page": 17,
         "label": "thm:king",
-        "russian_page": 21
+        "russian_page": 20
       }
     ],
-    "release_tag": null,
+    "release_tag": "v4.0.1",
     "discovery": {
       "scholar": {
         "landing_url_planned": "https://timurautomation.github.io/mathematical-proofs/domination/",
@@ -274,11 +274,11 @@
       ]
     },
     "planned_platform_versions": {
-      "GitHub": "v4",
+      "GitHub": "v4.0.1",
       "Hexagon": null,
-      "Zenodo": "4"
+      "Zenodo": "4.0.1"
     },
-    "release_url": null,
+    "release_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4.0.1",
     "base_public_release": {
       "tag": "v3",
       "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
@@ -317,9 +317,9 @@
     },
     "version_history": {
       "previous_zenodo_version": {
-        "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
-        "version": "1.1",
-        "doi": "10.5281/zenodo.24774415",
+        "title": "Domination and Enumeration in Perforated Block Grids",
+        "version": "4",
+        "doi": "10.5281/zenodo.25085095",
         "relation": "IsNewVersionOf",
         "concept_record": "24699662"
       },
@@ -332,7 +332,14 @@
           "title": "Domination and minimum dominating-set counts in a periodic perforated king graph",
           "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7/publication/king-paper.pdf"
         }
-      ]
+      ],
+      "earlier_zenodo_version": {
+        "title": "Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph",
+        "version": "1.1",
+        "doi": "10.5281/zenodo.24774415",
+        "relation": "IsNewVersionOf",
+        "concept_record": "24699662"
+      }
     },
     "localized_metadata": {
       "en": {
@@ -529,7 +536,7 @@
         ]
       }
     },
-    "version_delta": "Version 4 incorporates the normalized, independently verified Lean proof and exact exports. The mathematical article and supplement bodies are unchanged; version and citation header updated.",
+    "version_delta": "Version 4.0.1 corrects editorial presentation, links, metadata and packaging. The mathematical statements and accepted version 4 proof source remain unchanged.",
     "msc2020": [
       "05C69",
       "05C30",
@@ -544,43 +551,31 @@
       "proof": "SolutionAll.lean",
       "statement": "ChallengeAll.lean",
       "formal_targets": 17,
-      "manuscript_bytes": "Version 4 PDF/TeX with exact version DOI; scientific body unchanged",
+      "manuscript_bytes": "Version 4 proof snapshot retained; current version 4.0.1 PDF/TeX has unchanged scientific body.",
       "historical_proof_commit": "d16d6d9aad2aff3b7ff8428931f9342cad479f81",
       "previous_metadata_sha256": "775647bf4c54f5c9693af1a3ef02857f488a01a7d97c57cabf420a86ddb45640"
     },
     "concept_doi": "10.5281/zenodo.24699662",
-    "previous_version_doi": "10.5281/zenodo.24794960",
+    "previous_version_doi": "10.5281/zenodo.25085095",
     "manuscript_artifacts": [
       {
         "work": "Domination",
         "tex": "publication/ru/article.ru.tex",
         "pdf": "publication/ru/article.ru.pdf",
         "pages": 23,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "78264a383038f0d7c6469391555367084d41a8f3a2355f309b217445de2a7a87",
-        "pdf_sha256": "b8f640100dade64e8b3ca4ef03373c28ae2e7de788ddc191f1a3a33bba413abc"
+        "tex_sha256": "9604888452ec3d41957f0d3166f24e81725ea0e7d34fa1f3b54caa248742562e",
+        "pdf_sha256": "8b001fd96dc656328e0e7074163e5156cc4414412662ff3d2bd14c51cc306b42"
       },
       {
         "work": "Domination",
         "tex": "publication/unified/article.tex",
         "pdf": "publication/unified/article.pdf",
         "pages": 20,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6",
-        "pdf_sha256": "b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8"
+        "tex_sha256": "efb85243b28ededfea562ac176215e2fcae6b7f23d25472134f6648b9383894d",
+        "pdf_sha256": "67cbd6714fe460d8ce80530bf10a229afb3341be3b298b58a686a825f5ba7262"
       }
     ],
     "native_parent_id": "24699662",
-    "native_version_index": 4
+    "native_version_index": 5
   }
 }

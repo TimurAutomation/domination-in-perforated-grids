@@ -1,6 +1,6 @@
 # 穴あきブロック格子グラフの支配と数え上げ
 
-**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [第4版 · 2026年12月12日 · DOI](https://doi.org/10.5281/zenodo.25085095)
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · 2026年12月13日 · [前の公開版: DOI](https://doi.org/10.5281/zenodo.25085095) · [DOI](https://doi.org/10.5281/zenodo.25166348).
 
 [English](README.en.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Español](README.es.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 

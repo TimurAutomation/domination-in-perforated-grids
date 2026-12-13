@@ -1,6 +1,6 @@
 # Dominación y enumeración en rejillas de bloques perforados
 
-**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [Versión 4 · 12 de diciembre de 2026 · DOI](https://doi.org/10.5281/zenodo.25085095)
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · 13 de diciembre de 2026 · [Publicación anterior: DOI](https://doi.org/10.5281/zenodo.25085095) · [DOI](https://doi.org/10.5281/zenodo.25166348).
 
 [English](README.en.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Español](README.es.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 

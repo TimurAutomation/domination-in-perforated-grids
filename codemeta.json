@@ -4,7 +4,7 @@
   "name": "Domination in Perforated Block Grids",
   "description": "Normalized Lean formalization accompanying version 4.",
   "codeRepository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
-  "version": "4",
+  "version": "4.0.1",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": [
     {
@@ -51,7 +51,7 @@
   "citation": {
     "@type": "ScholarlyArticle",
     "name": "Domination and Enumeration in Perforated Block Grids",
-    "version": "4",
+    "version": "4.0.1",
     "author": [
       {
         "@type": "Person",
@@ -66,14 +66,14 @@
       "ru"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": "10.5281/zenodo.25085095",
-    "url": "https://doi.org/10.5281/zenodo.25085095"
+    "identifier": "10.5281/zenodo.25166348",
+    "url": "https://doi.org/10.5281/zenodo.25166348"
   },
   "developmentStatus": "https://www.repostatus.org/#active",
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "Domination and Enumeration in Perforated Block Grids",
-    "version": "4",
+    "version": "4.0.1",
     "author": [
       {
         "@type": "Person",
@@ -88,8 +88,8 @@
       "ru"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": "10.5281/zenodo.25085095",
-    "url": "https://doi.org/10.5281/zenodo.25085095"
+    "identifier": "10.5281/zenodo.25166348",
+    "url": "https://doi.org/10.5281/zenodo.25166348"
   },
-  "dateModified": "2026-12-12"
+  "dateModified": "2026-12-13"
 }

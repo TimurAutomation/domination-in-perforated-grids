@@ -1,6 +1,6 @@
 # Domination and Enumeration in Perforated Block Grids
 
-**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [Version 4 · 12 December 2026 · DOI](https://doi.org/10.5281/zenodo.25085095)
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · 13 December 2026 · [Previous publication: DOI](https://doi.org/10.5281/zenodo.25085095) · [DOI](https://doi.org/10.5281/zenodo.25166348).
 
 [English](README.en.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Español](README.es.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 

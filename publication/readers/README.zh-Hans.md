@@ -1,6 +1,6 @@
 # 穿孔块网格图的支配与计数
 
-**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [第4版 · 2026年12月12日 · DOI](https://doi.org/10.5281/zenodo.25085095)
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · 2026年12月13日 · [上一公开版本: DOI](https://doi.org/10.5281/zenodo.25085095) · [DOI](https://doi.org/10.5281/zenodo.25166348).
 
 [English](README.en.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Español](README.es.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 

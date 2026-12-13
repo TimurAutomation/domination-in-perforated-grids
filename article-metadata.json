@@ -12,9 +12,29 @@
   "msc2020": [
     "05C69"
   ],
-  "version": "4",
+  "version": "4.0.1",
   "concept_doi": "10.5281/zenodo.24699662",
-  "doi": "10.5281/zenodo.25085095",
-  "previous_version_doi": "10.5281/zenodo.24794960",
-  "publication_status": "preprint"
+  "doi": "10.5281/zenodo.25166348",
+  "previous_version_doi": "10.5281/zenodo.25085095",
+  "publication_status": "preprint",
+  "manuscript_revision_date": "2026-12-13",
+  "manuscript_artifacts": [
+    {
+      "work": "Domination",
+      "tex": "publication/ru/article.ru.tex",
+      "pdf": "publication/ru/article.ru.pdf",
+      "pages": 23,
+      "tex_sha256": "9604888452ec3d41957f0d3166f24e81725ea0e7d34fa1f3b54caa248742562e",
+      "pdf_sha256": "8b001fd96dc656328e0e7074163e5156cc4414412662ff3d2bd14c51cc306b42"
+    },
+    {
+      "work": "Domination",
+      "tex": "publication/unified/article.tex",
+      "pdf": "publication/unified/article.pdf",
+      "pages": 20,
+      "tex_sha256": "efb85243b28ededfea562ac176215e2fcae6b7f23d25472134f6648b9383894d",
+      "pdf_sha256": "67cbd6714fe460d8ce80530bf10a229afb3341be3b298b58a686a825f5ba7262"
+    }
+  ],
+  "publication_date": "2026-12-13"
 }
