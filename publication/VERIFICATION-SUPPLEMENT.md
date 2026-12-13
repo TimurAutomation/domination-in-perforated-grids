@@ -1,6 +1,6 @@
 # Verification supplement — version 4
 
-The normalized proof accepted on 11 December 2026 covers 390 locked Lean modules and the following 17 configured targets. The stock and NanoDa engines accepted the positive case; the wrong-statement and admitted-proof controls were rejected as expected. The original carpet result is a known baseline. The analytic corollaries and finite enumerations are distinguished from the configured formal statements. No human peer review is asserted.
+The normalized proof accepted on 11 December 2026 covers 390 locked Lean modules and the following 17 configured targets. The stock and NanoDa engines accepted the positive case; the wrong-statement and admitted-proof controls were rejected as expected. The original carpet result is a known baseline. The analytic corollaries and finite enumerations are distinguished from the configured formal statements.
 
 - [Exact verification summary and export identities](verification-summary.json)
 - [Independent statement](../ChallengeAll.lean)
