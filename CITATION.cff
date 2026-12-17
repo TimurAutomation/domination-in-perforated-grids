@@ -19,7 +19,6 @@ preferred-citation:
   year: 2026
   version: '4.0.1'
   notes: Version 4.0.1, 13 December 2026
-  status: preprint
   abstract: 'Replace each occupied cell of a finite square grid by an eight-vertex
     cycle, joining neighboring blocks by three edges. Let B be the number of blocks
     and let γ,i denote the ordinary and independent domination numbers. For full w-by-h
